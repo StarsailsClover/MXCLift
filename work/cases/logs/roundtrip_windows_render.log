@@ -1,0 +1,61 @@
+# MXCLift roundtrip_case — Windows 实机选择与渲染证据
+日期：2026-12-21（UTC+8）
+环境：Windows / Minecraft Forge 1.20.1 / YSM 3.0-snap2-forge+mc1.20.1
+实例：C:\Users\Sails\AppData\Roaming\mdl\instances\ysm-trace-1201
+游戏 Java PID：37596；BCDebugJavaAgent HTTP 127.0.0.1:25595（最终 POST /export 已执行）
+说明：本文件是精确日志片段摘录/汇总，不替代原始日志；截图均为本轮 PID 37596 的实机 PrintWindow 截图。
+
+## 1. 界面身份与选择
+- 21:24:34 按 Alt+Y 打开 PlayerModelScreen（实例配置 DisclaimerShow=false）。
+- 21:24:57 搜索框输入 roundtrip，返回 1 张结果卡（screenshots/runtime/roundtrip_case_search.png）；卡片缩略图已变为 lime 绿色玩家头像。
+- 21:25:51 按住 Shift 悬停结果卡（screenshots/runtime/roundtrip_case_shift_tooltip.png），tooltip 明确显示：
+    File: local:roundtrip_case.mxc
+    Hash: hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf
+  与 VM 侧 MxcCompile 输出的 modelId、admission probe 记录完全一致。
+- 实机观察：搜索结果卡与 tooltip 的显示名/作者文字仍为原 Default 工程元数据（Default / Default Model / 原作者信息），不是 ysm.json 中改写的 RoundtripCase/tips；但 Shift tooltip 的文件名与 modelId 已明确指向 roundtrip_case.mxc，且容器目录 blob 头为 YSGP2 / RoundtripCase。此 UI 显示名问题记录为后续元数据映射待查项，不影响本轮 roundtrip 编译→准入→选择→渲染验证。
+- 21:26:23 左键点击结果卡；21:26:45 左侧预览显示为亮 lime 绿色模型（screenshots/runtime/roundtrip_case_selected_gui.png）。
+- 21:27:08 Esc 关闭 PlayerModelScreen 回到世界：左上角玩家模型与第一人称手臂/手持部位均为亮 lime 绿色（screenshots/runtime/roundtrip_case_world.png），与 Default/preview_case 的粉发红色外观可明显区分。
+- 21:34:36 暂停菜单中仍可见亮绿色左上角模型；21:35:01 点击 Save and Quit to Title 保存并回到主菜单，随后点击 Quit Game 正常退出（PID 37596 进程退出，未强杀）。
+
+## 2. BCDebug 方法计数（PID 37596 会话）
+统计来源：bcdebug-output/bcdebug-method-stats.json（最终 POST /export 后读取）
+  entryCount=     1  com.elfmcys.ysm.client.gui.PlayerModelScreen::selectModel(Lcom/elfmcys/ysm/model/domain/ModelId;Ljava/lang/String;)V
+  entryCount=     1  com.elfmcys.ysm.model.selection.ClientSelectionOwner::selectModel(Lcom/elfmcys/ysm/model/domain/ModelId;Ljava/lang/String;)V
+  entryCount=     1  com.elfmcys.ysm.model.selection.ClientSelectionOwner::begin(Lcom/elfmcys/ysm/model/selection/SelectionTarget;Lcom/elfmcys/ysm/model/selection/ClientSelectionOwner$Kind;)V
+  entryCount=     2  com.elfmcys.ysm.model.selection.ClientSelectionOwner$CurrentSelection::<init>(Lcom/elfmcys/ysm/model/selection/SelectionTarget;JLcom/elfmcys/ysm/network/protocol/RoamingDictionary;Lcom/elfmcys/ysm/model/selection/PlayerPreferenceSession$Scope;)V
+  entryCount=     1  com.elfmcys.ysm.client.gui.PlayerModelScreen::closePage()V
+  entryCount= 18513  com.elfmcys.ysm.client.renderer.CustomPlayerRenderer::renderReplacement(Lcom/elfmcys/ysm/capability/PlayerAnimatableCapability;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILjava/lang/Runnable;)Z
+  entryCount= 18513  com.elfmcys.ysm.client.entity.AnimatableEntity::updatePose(FLcom/elfmcys/ysm/geckolib3/geo/RenderContext;Ljava/util/function/Supplier;)Lcom/elfmcys/ysm/geckolib3/geo/GeoRenderData;
+  entryCount= 53051  com.elfmcys.ysm.expression.aot.EntityExpressionRuntime::animationPassProjected(Lcom/elfmcys/ysm/expression/aot/EntityExpressionRuntime$InvocationInputs;ZLcom/elfmcys/ysm/expression/aot/EntityExpressionRuntime$Body;Lcom/elfmcys/ysm/expression/aot/EntityExpressionRuntime$ProjectionSink;)Ljava/lang/Object;
+说明：选择相关方法各 1 次，CurrentSelection.<init>=2（初始会话+本轮新选择）；CustomPlayerRenderer.renderReplacement 与 AnimatableEntity.updatePose 计数相等（18513），表明世界内替换渲染与姿态更新链持续运行；动画 AOT 投影 animationPassProjected=53051。
+
+## 3. AOT 生成类加载日志
+统计来源：bcdebug-output/bcdebug-logs.jsonl
+- 选择窗口 2026-12-21T13:26Z（本地 21:26）新增 17 个唯一 semaweave.generated.v5 类加载，root 组为 g9fa1f23142ffe726114b9cc1 与 g9ff919d023d8014c466b20a0。
+- 全会话（PID 37596）semaweave.generated 类加载行分布：13:17=45, 13:18=17, 13:24=17, 13:26=17（共 96 行；含启动扫描、GUI 预览与选择后世界渲染）。
+- bcdebug-logs.jsonl 级别统计：INFO=2709, WARN=3；3 条 WARN 均为启动期 BC agent 映射/HTTP 警告，无 ERROR。
+
+## 4. jstack 实时栈摘录
+### 4.1 Render thread（rt_jstack_scan_14.txt）
+"Render thread" #1 [35300] ... 捕获于世界内亮绿色模型显示期间：
+  at com.elfmcys.ysm.client.renderer.CustomPlayerRenderer.renderReplacement(CustomPlayerRenderer.java:62)
+  at com.elfmcys.ysm.client.event.ReplacePlayerRenderEvent.lambda$onRender$1(ReplacePlayerRenderEvent.java:46)
+  at com.elfmcys.ysm.client.event.ReplacePlayerRenderEvent.onRender(ReplacePlayerRenderEvent.java:36)
+  at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:62)
+  调用链内同时可见：
+  CustomPlayerRenderer.renderReplacement -> AnimatableEntity.consumePrepared -> AnimatableEntity.inDrawBorrow -> EntityExecutionLifecycle.inDraw -> AnimatableEntity.lambda$consumePrepared$48 -> CustomPlayerRenderer.lambda$renderReplacement$1 -> AnimatableEntity.getInstalledModelId -> ClientModelService.displayPath -> ClientCatalogProjection.displayPath -> PublishedModelId$Model.hash
+
+### 4.2 YSM Worker（rt_jstack5.txt）
+"YSM Worker" #221 ... 捕获于世界内动画执行期间：
+  at com.elfmcys.ysm.expression.aot.EntityExpressionRuntime.animationPassProjected(EntityExpressionRuntime.java:363)
+  at com.elfmcys.ysm.client.entity.AnimatableEntity.tickAnimationNow(AnimatableEntity.java:810)
+  at com.elfmcys.ysm.client.entity.AnimatableEntity.tickAnimation(AnimatableEntity.java:743)
+  at com.elfmcys.ysm.client.entity.AnimatableEntity.computePose(AnimatableEntity.java:570)
+  at com.elfmcys.ysm.client.entity.AnimatableEntity.lambda$beginAsyncUpdate$55(AnimatableEntity.java:2257)
+  at com.elfmcys.ysm.expression.aot.EntityExpressionRuntime.animationPassProjected -> EntityExpressionRuntime.runBody -> DeclarationComponentScope.evaluate -> AnimatableEntity.lambda$tickAnimationNow$8 -> AnimationProcessor.tickAnimation -> CodedAnimationController.visitBoneAnimationQueues -> AnimationProcessor.lambda$tickAnimation$1 -> SingleBoneAnimationQueue.pollRotationPoint -> Vector3v.eval -> ... -> generated.v5.g9ff919d023d8014c466b20a0.E4.executeFloat / Root.executeFloat
+
+## 5. 本轮截图与哈希
+- screenshots/runtime/roundtrip_case_search.png (70070 bytes, sha256=8b963b081252b8ca085db932bdab99000e8430dd55e6817c2d971a1aadf00384)
+- screenshots/runtime/roundtrip_case_shift_tooltip.png (94735 bytes, sha256=10e5376b9130e557bbdb5b05aa68cdf9adf2fcc46b0d9ae1b9078dda56e7d3ef)
+- screenshots/runtime/roundtrip_case_selected_gui.png (85647 bytes, sha256=ef5e8c4026ed9c8dabdcf7b60f11a9d02c1237551a4eeaeaf513d761b8c19147)
+- screenshots/runtime/roundtrip_case_world.png (783638 bytes, sha256=8b04be66a619440d834c03033f558b95d2217b66391a7c8dd57b4ecb1f9d0496)

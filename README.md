@@ -5,7 +5,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![JDK 21](https://img.shields.io/badge/JDK-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 
-> **MXL** | Empirical reverse-engineering of the Yes Steve Model 3.0 `.mxc` (Mixed Asset Container) format — a four-route survey, a Semaweave bytecode decompiler, a 30-model bake → restore → score harness, and live Minecraft runtime tracing.
+> **MXL** | Empirical reverse-engineering of the Yes Steve Model 3.0 `.mxc` (Mixed Asset Container) format — a four-route survey, a Semaweave bytecode decompiler, a 30-model bake → restore → score harness, live Minecraft runtime tracing, and a full restore → recolor → repack → live-render round-trip.
 
 > [!NOTE]
 > This repository stands on cubk's article [*Lifting the Yes Steve Model 3.0 MXC Format*](https://cubk.cn/articles/lifting-ysm-mxc-format) and the parser repository [OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser). Every number below comes from runs recorded here — cross-validated against both.
@@ -35,6 +35,7 @@ The starting point is cubk's article [*Lifting the Yes Steve Model 3.0 MXC Forma
 | Geometry | **Bone-level `name / parent / pivot / rotation` is 100% exact** (5,962 / 5,962 bones) — a measured refinement of the article's "origin / size / pivot / rotation / UV erased": only the **cube level** is erased. Cube-level 0.1-rounding multiset hit rates: `size` 81.3%, `rotation` 82.9%, `origin` 32.0%, per-face `uv` 79.1% (16,583 / 20,955; see §2.3). |
 | Four routes | ① Pre-export interception works only on the author's side; ③ render-side reverse engineering is the main line (**visually equivalent approximate reconstruction**, not a field-exact original); ② dynamic tracing verifies semantics / evaluation; ④ statistical priors only score ambiguity. See §2.2. |
 | Windows live run | Blockbench 5.2.4 imported the YSMParser-restored projects **4/4**; MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 showed the in-game evaluation hot path runs entirely through **AOT-generated classes** (`generated/v5/*.executeFloat`) and the `semaweave/interpreter` subpackage adds **0** calls in-game; 4 real `.mxc` files placed in `ysm/model/` were rejected by `DirectContainerAdmission` with *no embedded preview*; root cause is the missing `properties.thumbnail` → `manifest.info.thumbnail_source` / `thumb-button` chunk, and `preview_case.mxc` (source + thumbnail, official snap2 chain) passes the local admission probe and was accepted by a Windows live YSM Catalog Scan (`catalog.sqlite` lists `models/preview_case.mxc` + its `direct-inline-2/...` entry); it was then selected in `New World` (`PlayerModelScreen.selectModel=1`, `ClientSelectionOwner.selectModel=1`, `CurrentSelection.<init>=2`), triggered 17 `generated/v5/*` AOT class loads, and its installed player render ran through `CustomPlayerRenderer.renderReplacement -> AnimatableEntity.updatePose -> EntityExpressionRuntime.animationPassProjected` (counts `80100` / `80100` / `231912`; Render-thread jstack stack captured; final screenshot stayed on `PlayerModelScreen` and appearance matches Default, so runtime counters/stack are the evidence; `work/cases/CASES-preview.md`). |
+| Windows roundtrip closure | `roundtrip_case` closes the full loop: YSMParser 0.4.1 restored the real `default.mxc` into a 44-file YSM source project (9 models / 15 animations / 11 textures / 6 avatars / 2 lang), scripts recolored `default.png` + `blue.png` to a vivid lime ramp (alpha preserved) and added a 256×256 custom thumbnail, and the official headless `MxcCompile` repacked it (`diagnostics=0`, `ms=3371`, modelId `hash:35157880...f01baf`, 387,665 B, `thumbnail_source=1`, 29 chunks). Local admission and Windows Catalog both accept it (`sources=29`, `directories=2`; directory blob 7,183 B contains `YSGP2 ... RoundtripCase ... thumb-button`; the four old controls stay rejected). In `New World`, searching `roundtrip` returns one lime-thumbnail card whose Shift tooltip shows `File: local:roundtrip_case.mxc` + the matching hash; after selection and Esc, both the HUD player model and first-person arm render bright lime green in `screenshots/runtime/roundtrip_case_world.png` (clearly distinct from Default/preview_case), with `renderReplacement=18513`, `updatePose=18513`, `animationPassProjected=53051`, 17 `generated/v5/*` AOT class loads and both Render-thread / YSM-Worker stacks captured; the run exits cleanly. Boundary: the card label still reads `Default` because restored `lang/en_us.json` + `lang/zh_cn.json` translate `metadata.name`/`metadata.tips`; container manifest says `RoundtripCase` and identity is anchored by the tooltip File/Hash (`work/cases/CASES-roundtrip.md`). |
 | physics | The public `3.0-snapshot1` build does not serialise physics (no related proto class in the jar). `dev/1.20` (`9f11443`, `3.0-snap4`) does: a hand-assembled snap4 compiler subset (Gradle blocked by the `maven.neoforged.net` 503 on `neoform-runtime:2.0.31`) re-ran `physics_case` and landed `ModelData` field 4 `physics.main` — 3 rigid bodies, 2 joints, 1 distance joint, 3 Molang sources (`samples/mxc-cases/physics_case_snap4.mxc`, 368,555 B; `work/cases/CASES-physics-snap4.md`). |
 
 ### 2.2 The four routes
@@ -67,6 +68,7 @@ The starting point is cubk's article [*Lifting the Yes Steve Model 3.0 MXC Forma
 - Blockbench 5.2.4: default 172 cubes / 64 groups, taisho 490 / 195, 07_jk 335 / 113, 22_elf 513 / 226 — all bedrock geometry 1.12.0 with per-face UV; textures had to be bound manually by script.
 - Runtime (45 s delta after entering the world): `EntityExpressionRuntime$Evaluation.evaluate` 1,082,150 calls; a single `generated/v5/<hash>` class reached 608,269 calls (`Root.executeFloat` 145,440); `semaweave/interpreter` = **0**.
 - 4 real `.mxc` files in `ysm/model/` were rejected by `YSM Catalog Scan` — `java.io.IOException: Direct model container has no embedded preview`. Adding `properties.thumbnail` gives `preview_case.mxc`, which passes local admission and the Windows live Catalog Scan (`catalog.sqlite`; the four controls stay rejected). It was then selected from `PlayerModelScreen` and entered the real player render chain: 17 `generated/v5/*` AOT classes loaded right after the click, `CustomPlayerRenderer.renderReplacement=80100`, `AnimatableEntity.updatePose=80100`, `EntityExpressionRuntime.animationPassProjected=231912` (45 min later), with a Render-thread jstack stack `renderReplacement -> updatePose -> tickAnimationNow -> animationPassProjected -> AnimationProcessor.tickAnimation`. Boundary: the window capture stayed on the selection screen (foreground locked by the host terminal) and the clone looks identical to Default, so the proof is runtime counters/log/stack, not a distinct screenshot.
+- **Round-trip closure (`roundtrip_case`)**: started from the real `default.mxc` → YSMParser 0.4.1 restored a 44-file YSM source project → `textures/default.png` + `textures/blue.png` recolored to a vivid lime ramp (alpha kept) and a 256×256 `avatar/roundtrip.png` thumbnail added → official headless `MxcCompile` repacked `samples/mxc-cases/roundtrip_case.mxc` (`diagnostics=0`, `ms=3371`, 387,665 B, modelId `hash:35157880...f01baf`, `thumbnail_source=1`, 29 chunks). Local admission says `ADMITTED`; Windows `ysm-trace-1201` Catalog now has `sources=29` / `directories=2` and lists `models/roundtrip_case.mxc` + directory blob 7,183 B (`YSGP2 ... RoundtripCase ... thumb-button`), while the four thumbnail-less controls remain rejected and no `roundtrip_case` error appears. In `New World`, `PlayerModelScreen` search `roundtrip` shows one lime-thumbnail card; Shift tooltip gives `File: local:roundtrip_case.mxc` + matching `Hash`; clicking selects it (`selectModel=1`, `CurrentSelection.<init>=2`) and Esc back to the world shows both the HUD player model and first-person arm in bright lime green (`screenshots/runtime/roundtrip_case_world.png`). Runtime evidence: 17 new `generated/v5/*` AOT class loads at selection, `CustomPlayerRenderer.renderReplacement=18513`, `AnimatableEntity.updatePose=18513`, `EntityExpressionRuntime.animationPassProjected=53051`, plus Render-thread and YSM-Worker jstack stacks. Boundary: the card title/tooltip still reads `Default` / `Default Model` because restored `lang/en_us.json` + `lang/zh_cn.json` translate `metadata.name`/`metadata.tips`; container metadata is `RoundtripCase`, and identity is proven by the tooltip File/Hash and Catalog entry.
 
 <!-- GitH  u   b@   Star  s a   ilsCl o ve   r -->
 
@@ -92,12 +94,12 @@ MXCLift/
 │   ├── compile_all.py            wine_fox full headless compile script
 │   ├── driver/                   Official headless compile driver MxcCompile.java (+ StringUtil stub)
 │   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary)
-│   ├── cases/                    Complex cases (functions / controller / physics / opcode / preview), CASES.md + CASES-physics-snap4.md + CASES-preview.md
+│   ├── cases/                    Complex cases (functions / controller / physics / opcode / preview / roundtrip), CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
 │   └── out/                      Round 1 decode report, compile statistics
 ├── windows/                      Raw Windows-side data and scripts
 │   ├── data/                     4 method-stats snapshots + 2 run logs
 │   └── scripts/                  cdp.mjs, winauto.ps1, sysshot.ps1, stats*.py, …
-├── screenshots/                  blockbench/ ×5 + runtime/ ×3
+├── screenshots/                  blockbench/ ×5 + runtime/ ×9
 └── samples/                      SHA256SUMS + MANIFEST.md (.mxc and official jar are not committed)
 ```
 
@@ -131,8 +133,11 @@ python3 work/compile_all.py
 python3 work/harness/harness.py corpus --corpus work/harness/corpus_winefox.json --out work/harness/out
 python3 work/harness/harness.py summary --out work/harness/out
 
-# 3) Complex cases: decode verification
+# 3) Complex cases: decode verification (includes roundtrip_case admission / Windows evidence checks)
 python3 work/cases/verify_cases.py
+
+# 3a) Optional: re-run roundtrip_case preparation (needs YSMParser 0.4.1 + Pillow; then MxcCompile)
+python3 work/cases/prepare_roundtrip.py
 
 # 4) 5.3 Semaweave round-trip verification
 #    (needs the official engine jar and tools/cfr.jar; see route-53-semaweave/REPORT.md §8)
@@ -143,7 +148,7 @@ python3 route-53-semaweave/verify.py
 
 ## 5 Scope, limits and asset policy
 
-- **Assets not committed**: the YSM jar, the 30 `.mxc` samples and the restored YSMParser projects (55 MB) are official assets or direct derivatives; the repository only records their SHA-256 and how to generate them ([`samples/MANIFEST.md`](samples/MANIFEST.md)).
+- **Assets not committed**: the YSM jar, the sample `.mxc` corpus (30-model reconciliation set plus complex cases) and the restored YSMParser projects (55 MB) are official assets or direct derivatives; the repository only records their SHA-256 and how to generate them ([`samples/MANIFEST.md`](samples/MANIFEST.md)).
 - The 7 Java files under `route-53-semaweave/src/` are read-only copies of YSM upstream front-end sources (Apache-2.0), required only to build the harness and unmodified.
 - Evidence labels in the reports ("measured / source-inferred / estimated") follow the original rounds; every number comes from runs in this work, not from second-hand descriptions.
 - Route ① interception is recommended only when you own the authoring / export environment or hold authorised source models.

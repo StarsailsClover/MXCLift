@@ -1,0 +1,18 @@
+== roundtrip_case ==
+[21:11:59] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+ADMITTED samples/mxc-cases/roundtrip_case.mxc
+== preview_case (control) ==
+[21:12:01] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+ADMITTED samples/mxc-cases/preview_case.mxc
+== default.mxc (control) ==
+[21:12:03] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+REJECTED samples/mxc/default.mxc : java.io.IOException: Direct model container has no embedded preview

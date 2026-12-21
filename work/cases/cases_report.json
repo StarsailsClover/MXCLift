@@ -376,6 +376,165 @@
         "边界：最终窗口截图仍停留在 PlayerModelScreen（前台窗口被宿主终端占用导致注入输入无法关闭界面）；preview_case 复用默认模型资源，仅新增 thumbnail，画面外观与 Default 相同，无法只靠截图区分。因此渲染链验证以 BCDebug 方法计数、AOT 类加载日志与 jstack Render thread 堆栈为证据。"
       ]
     },
+    "roundtrip_case": {
+      "source_dir": "./work/cases/roundtrip_case",
+      "mxc": "./samples/mxc-cases/roundtrip_case.mxc",
+      "modelId": "hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf",
+      "size_bytes": 387665,
+      "sha256": "c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471",
+      "compile": {
+        "status": "ok",
+        "diagnostics": 0,
+        "ms": 3371
+      },
+      "preparation": {
+        "log": "work/cases/logs/roundtrip_prepare.log",
+        "present": true,
+        "ysmp_format": "blockbench",
+        "ysmp_success": true,
+        "exported_files": 44,
+        "exported_breakdown": {
+          "models": 9,
+          "animations": 15,
+          "textures": 11,
+          "avatar": 6,
+          "lang": 2
+        },
+        "ysmp_container": "0.1.2-unstable",
+        "ysmp_schema": "mixel/character",
+        "ysmp_chunks": 28,
+        "visual_modifications": [
+          "textures/default.png -> lime ramp (alpha-preserving)",
+          "textures/blue.png -> lime ramp (alpha-preserving)",
+          "avatar/roundtrip.png -> custom 256x256 thumbnail",
+          "ysm.json metadata.name/tips + properties.thumbnail"
+        ]
+      },
+      "decode": {
+        "container_verification_ok": true,
+        "chunk_count": 29,
+        "info_thumbnail_source": 1,
+        "info_icon_source": null,
+        "manifest_metadata_name": "RoundtripCase",
+        "manifest_metadata_tip": "YSMParser 0.4.1 restored project, recolored and repacked via MxcCompile",
+        "thumbnail_chunks": [
+          {
+            "type": "thumb-button",
+            "encoding": "AVIF",
+            "size": 17325,
+            "decode_size": 10223772,
+            "flags": 0,
+            "hash": "36886bcf4e73c3efba63eb2754ca4e06fdf9a5fed24f5a4334c4305af5cdb05c"
+          }
+        ],
+        "player_blob_id": 3,
+        "geo_models": [
+          "main",
+          "arm"
+        ],
+        "physics_map_keys": [],
+        "animation_file_count": 12
+      },
+      "admission": {
+        "log": "work/cases/logs/roundtrip_admission_probe.log",
+        "present": true,
+        "roundtrip_admitted": true,
+        "preview_control_admitted": true,
+        "default_control_rejected": true
+      },
+      "windows_catalog": {
+        "log": "work/cases/logs/roundtrip_windows_catalog.log",
+        "present": true,
+        "sources_total": 29,
+        "directories_total": 2,
+        "roundtrip_model": "hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf",
+        "roundtrip_container": "d8643618c0b2251ef61b5205c84c3f18fd9e2f7d8285a8c4f6a9b6c0fae84686",
+        "directory_key": "direct-inline-2/d8643618c0b2251ef61b5205c84c3f18fd9e2f7d8285a8c4f6a9b6c0fae84686",
+        "directory_blob_size": 7183,
+        "directory_blob_sha256": "2a7bf431e14b7d8692471ec2c2f1e85d299fcbf05bc76aaeaaa9aa33535b51d6",
+        "directory_contains_RoundtripCase": true,
+        "directory_contains_thumb_button": true,
+        "failed_sources": [
+          "default.mxc",
+          "wine_fox_01_taisho_maid.mxc",
+          "wine_fox_07_jk.mxc",
+          "wine_fox_22_elf.mxc"
+        ],
+        "roundtrip_case_listed": true,
+        "admitted": true
+      },
+      "windows_render": {
+        "log": "work/cases/logs/roundtrip_windows_render.log",
+        "present": true,
+        "selection_card_identity": {
+          "file": "local:roundtrip_case.mxc",
+          "hash": "hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf",
+          "verified_in_shift_tooltip": true
+        },
+        "method_counters": {
+          "PlayerModelScreen.selectModel": 1,
+          "ClientSelectionOwner.selectModel": 1,
+          "ClientSelectionOwner.begin": 1,
+          "ClientSelectionOwner$CurrentSelection.<init>": 2,
+          "PlayerModelScreen.closePage": 1,
+          "CustomPlayerRenderer.renderReplacement": 18513,
+          "AnimatableEntity.updatePose": 18513,
+          "EntityExpressionRuntime.animationPassProjected": 53051
+        },
+        "aot_generated_v5_classes_loaded": 17,
+        "aot_generated_v5_class_loads_logged": 96,
+        "render_thread_stack_has_custom_player_renderer": true,
+        "worker_stack_has_animation_pass": true,
+        "live_render_chain_verified": true,
+        "world_screenshot": {
+          "path": "screenshots/runtime/roundtrip_case_world.png",
+          "present": true,
+          "size_bytes": 783638,
+          "sha256": "8b04be66a619440d834c03033f558b95d2217b66391a7c8dd57b4ecb1f9d0496"
+        },
+        "appearance_distinct_in_world": true
+      },
+      "screenshots": {
+        "search": {
+          "path": "screenshots/runtime/roundtrip_case_search.png",
+          "present": true,
+          "size_bytes": 70070,
+          "sha256": "8b963b081252b8ca085db932bdab99000e8430dd55e6817c2d971a1aadf00384"
+        },
+        "shift_tooltip": {
+          "path": "screenshots/runtime/roundtrip_case_shift_tooltip.png",
+          "present": true,
+          "size_bytes": 94735,
+          "sha256": "10e5376b9130e557bbdb5b05aa68cdf9adf2fcc46b0d9ae1b9078dda56e7d3ef"
+        },
+        "selected_gui": {
+          "path": "screenshots/runtime/roundtrip_case_selected_gui.png",
+          "present": true,
+          "size_bytes": 85647,
+          "sha256": "ef5e8c4026ed9c8dabdcf7b60f11a9d02c1237551a4eeaeaf513d761b8c19147"
+        },
+        "world": {
+          "path": "screenshots/runtime/roundtrip_case_world.png",
+          "present": true,
+          "size_bytes": 783638,
+          "sha256": "8b04be66a619440d834c03033f558b95d2217b66391a7c8dd57b4ecb1f9d0496"
+        }
+      },
+      "evidence": [
+        "YSMParser 0.4.1 将真实 samples/mxc/default.mxc 还原为 Blockbench/YSM 源工程：v4 359 KB，44 files（models 9 / animations 15 / textures 11 / avatar 6 / lang 2），容器 0.1.2-unstable，schema mixel/character，28 chunks（日志 work/cases/logs/roundtrip_prepare.log）。",
+        "源工程改色 textures/default.png 与 textures/blue.png 为亮 lime 渐变（保留 alpha），新增 256x256 自定义缩略图 avatar/roundtrip.png，并在 ysm.json 设置 metadata.name/tips 与 properties.thumbnail；用官方 snap2 无头链 MxcCompile 编译 diagnostics=0、ms=3371，modelId=hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf。",
+        "容器解码：387,665 B，sha256 c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471，verification.ok=true，29 chunks；manifest.info.thumbnail_source=1，thumb-button AVIF 17,325 B（decode=10,223,772，hash=36886bcf...）。",
+        "本地 DirectContainerAdmission 探针：roundtrip_case.mxc 与 preview_case.mxc 均 ADMITTED，default.mxc 以 'Direct model container has no embedded preview' 被拒（日志 work/cases/logs/roundtrip_admission_probe.log）。",
+        "Windows 实机 ysm-trace-1201（MC 1.20.1 + Forge 47.3.0 + YSM snap2）Catalog Scan：sources=29、directories=2；models/roundtrip_case.mxc -> hash:351578... -> container d8643618...，directories 含 direct-inline-2/d8643618...（blob 7183 B，含 YSGP2/RoundtripCase/thumb-button）；Model source failed 仍只有旧 4 个无 preview 样本，无 roundtrip_case 错误（日志 work/cases/logs/roundtrip_windows_catalog.log）。",
+        "Windows 实机游戏内：搜索 roundtrip 返回 1 张亮绿色缩略图卡片，Shift tooltip 显示 File: local:roundtrip_case.mxc、Hash: hash:35157880...；点击后左预览变亮 lime 绿色；Esc 回到世界后左上角玩家模型与第一人称手臂均为亮绿色（screenshots/runtime/roundtrip_case_world.png）。",
+        "BCDebug 统计（PID 37596）：PlayerModelScreen.selectModel=1、ClientSelectionOwner.selectModel=1、begin=1、CurrentSelection.<init>=2、closePage=1；CustomPlayerRenderer.renderReplacement=18513、AnimatableEntity.updatePose=18513、EntityExpressionRuntime.animationPassProjected=53051；选择窗口新增 17 个 generated/v5/* AOT 类加载；jstack 同时捕获 Render thread 与 YSM Worker 渲染/动画调用链（work/cases/logs/roundtrip_windows_render.log）。"
+      ],
+      "notes": [
+        "roundtrip_case 完成了从真实 .mxc → YSMParser 0.4.1 还原 → 视觉改色 → 官方 MxcCompile 重打包 → admission → Windows Catalog → 游戏内选择 → 实际世界渲染的可区分外观闭环。",
+        "界面显示名/提示仍为 Default / Default Model：还原工程保留 lang/en_us.json 与 lang/zh_cn.json，其中 metadata.name / metadata.tips 翻译覆盖了 ysm.json 的 metadata.name/tips；容器 manifest 的 metadata.name 已是 RoundtripCase。身份以 Shift tooltip 的 File/Hash 和容器目录为准；若要 UI 显示新名字，需同步更新 lang 翻译表。",
+        "截图均为 Windows 实机 PrintWindow 捕获（1298x767，含窗口边框）；模型左上角 HUD 与第一人称手臂均为亮 lime 绿色，与 Default/preview_case 的粉发红色外观可明显区分。"
+      ]
+    },
     "functions_case": {
       "source_dir": "./work/cases/functions_case",
       "mxc": "./samples/mxc-cases/functions_case.mxc",

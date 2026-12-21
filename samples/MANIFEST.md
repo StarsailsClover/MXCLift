@@ -1,6 +1,6 @@
 # 样本清单（不随仓库分发，仅列 SHA-256 与大小）
 
-除 `physics_case_snap4.mxc` 由 YesSteveModel `dev/1.20`（`9f11443`，`3.0-snap4`）源码的手工编译子集在无头 Linux 上编译得到外，其余 `.mxc` 均由官方 3.0-snapshot1 构建的公开 jar（`ysm-3.0-snap2-forge+mc1.20.1.jar`）在无头 Linux 上编译官方内置源模型得到；源模型与 jar 属 YesSteveModel 项目（Apache-2.0），本仓库只登记哈希，不复述资产。
+除 `physics_case_snap4.mxc` 由 YesSteveModel `dev/1.20`（`9f11443`，`3.0-snap4`）源码的手工编译子集在无头 Linux 上编译得到、`roundtrip_case.mxc` 由 YSMParser 0.4.1 从 `default.mxc` 还原的源工程经 lime 改色与自定义缩略图后用官方无头链 `MxcCompile` 重打包得到外，其余 `.mxc` 均由官方 3.0-snapshot1 构建的公开 jar（`ysm-3.0-snap2-forge+mc1.20.1.jar`）在无头 Linux 上编译官方内置源模型得到；源模型与 jar 属 YesSteveModel 项目（Apache-2.0），本仓库只登记哈希，不复述资产。
 
 ## 首轮基线 4 个 (`samples/mxc/`)
 
@@ -47,7 +47,7 @@
 | `misc_3_default_boy.mxc` | 56,295 | `7f466b7bd6b611dd134b63680b2aead8e65b01230a8b1515b48b85a5b84f4e81` |
 | `misc_4_default_controllers.mxc` | 83,176 | `8e37a21a733ccb20b83f07f93e51b41df78ef95f9874d7573439f52b90355ba5` |
 
-## 复杂用例 6 个 (`samples/mxc-cases/`)
+## 复杂用例 7 个 (`samples/mxc-cases/`)
 
 | 文件 | 字节 | SHA-256 |
 |---|---:|---|
@@ -57,6 +57,7 @@
 | `physics_case.mxc` | 368,082 | `d2234260b022d6bc4804dcd9bfb431d7fcbe723379a01854199af4c4d72fd076` |
 | `physics_case_snap4.mxc` | 368,555 | `fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e` |
 | `preview_case.mxc` | 372,815 | `e355bb976de3b1f556f0bbd368fe3fb6b7f53c370a00c03c7936c744151a3583` |
+| `roundtrip_case.mxc` | 387,665 | `c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471` |
 
 ## 官方 jar（不入库）
 

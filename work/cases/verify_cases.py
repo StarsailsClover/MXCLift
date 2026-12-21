@@ -392,6 +392,222 @@ def verify_preview(name: str = "preview_case") -> dict:
     }
 
 
+def verify_roundtrip(name: str = "roundtrip_case") -> dict:
+    """验证 roundtrip_case：YSMParser 还原 → lime 改色 → MxcCompile → admission / Windows 实机。"""
+    mxc = MXC_DIR / f"{name}.mxc"
+    info = read_log(name)
+    blob = mxc.read_bytes()
+    c = M.parse_container(blob)
+    man = M.parse_manifest(M.find_chunk(c, "manifest").data)
+    thumbs = [ch for ch in c["chunks"] if ch.type in ("thumb-button", "thumb-icon")]
+    player = next(t for t in man["render_targets"] if t["target_id"] == "player")
+    pblob = M.find_chunk(c, f"blob-{player['blob_id']}")
+    md = M.parse_model_data(pblob.data)
+
+    prep_log = LOG_DIR / "roundtrip_prepare.log"
+    prep_text = prep_log.read_text(encoding="utf-8") if prep_log.exists() else ""
+    files_m = re.search(
+        r"(\d+) files: models (\d+), animations (\d+), textures (\d+), avatar (\d+), lang (\d+)",
+        prep_text)
+    container_m = re.search(r"container ([^,\s]+), schema ([^,\s]+), (\d+) chunks", prep_text)
+    preparation = {
+        "log": "work/cases/logs/roundtrip_prepare.log",
+        "present": prep_log.exists(),
+        "ysmp_format": "blockbench" if "Format    blockbench" in prep_text else None,
+        "ysmp_success": "Success   1" in prep_text and "Failed    0" in prep_text,
+        "exported_files": int(files_m.group(1)) if files_m else None,
+        "exported_breakdown": {
+            "models": int(files_m.group(2)),
+            "animations": int(files_m.group(3)),
+            "textures": int(files_m.group(4)),
+            "avatar": int(files_m.group(5)),
+            "lang": int(files_m.group(6)),
+        } if files_m else None,
+        "ysmp_container": container_m.group(1) if container_m else None,
+        "ysmp_schema": container_m.group(2) if container_m else None,
+        "ysmp_chunks": int(container_m.group(3)) if container_m else None,
+        "visual_modifications": [
+            "textures/default.png -> lime ramp (alpha-preserving)",
+            "textures/blue.png -> lime ramp (alpha-preserving)",
+            "avatar/roundtrip.png -> custom 256x256 thumbnail",
+            "ysm.json metadata.name/tips + properties.thumbnail",
+        ],
+    }
+
+    adm_log = LOG_DIR / "roundtrip_admission_probe.log"
+    adm_text = adm_log.read_text(encoding="utf-8") if adm_log.exists() else ""
+    admission = {
+        "log": "work/cases/logs/roundtrip_admission_probe.log",
+        "present": adm_log.exists(),
+        "roundtrip_admitted": f"ADMITTED samples/mxc-cases/{name}.mxc" in adm_text,
+        "preview_control_admitted": "ADMITTED samples/mxc-cases/preview_case.mxc" in adm_text,
+        "default_control_rejected": "REJECTED samples/mxc/default.mxc" in adm_text
+        and "no embedded preview" in adm_text,
+    }
+
+    win_log = LOG_DIR / "roundtrip_windows_catalog.log"
+    win_text = win_log.read_text(encoding="utf-8") if win_log.exists() else ""
+    win_failed = sorted(set(re.findall(r"Model source failed location=local:([^\s\r\n]+)", win_text)))
+    counts_m = re.search(r"sources 总数=(\d+)；directories 总数=(\d+)", win_text)
+    src_m = re.search(
+        rf"source=models/{re.escape(name)}\.mxc\s+model=(\S+)\s+container=(\S+)", win_text)
+    dir_m = re.search(
+        r"directory=(direct-inline-2/\S+)\s+blob_size=(\d+) sha256=([0-9a-f]+)\s+"
+        r"header=.*?\s+contains_RoundtripCase=(True|False) contains_thumb-button=(True|False)",
+        win_text, re.S)
+    win_catalog = {
+        "log": "work/cases/logs/roundtrip_windows_catalog.log",
+        "present": win_log.exists(),
+        "sources_total": int(counts_m.group(1)) if counts_m else None,
+        "directories_total": int(counts_m.group(2)) if counts_m else None,
+        "roundtrip_model": src_m.group(1) if src_m else None,
+        "roundtrip_container": src_m.group(2) if src_m else None,
+        "directory_key": dir_m.group(1) if dir_m else None,
+        "directory_blob_size": int(dir_m.group(2)) if dir_m else None,
+        "directory_blob_sha256": dir_m.group(3) if dir_m else None,
+        "directory_contains_RoundtripCase": (dir_m.group(4) == "True") if dir_m else False,
+        "directory_contains_thumb_button": (dir_m.group(5) == "True") if dir_m else False,
+        "failed_sources": win_failed,
+        "roundtrip_case_listed": f"source=models/{name}.mxc" in win_text,
+        "admitted": win_log.exists()
+        and f"source=models/{name}.mxc" in win_text
+        and f"{name}.mxc" not in win_failed,
+    }
+
+    render_log = LOG_DIR / "roundtrip_windows_render.log"
+    render_text = render_log.read_text(encoding="utf-8") if render_log.exists() else ""
+    counters = {}
+    for m in re.finditer(r"entryCount=\s*(\d+)\s+([\w.$]+)::([\w$<>]+)", render_text):
+        simple = m.group(2).rsplit(".", 1)[-1]
+        counters[f"{simple}.{m.group(3)}"] = int(m.group(1))
+    counter_keys = [
+        "PlayerModelScreen.selectModel",
+        "ClientSelectionOwner.selectModel",
+        "ClientSelectionOwner.begin",
+        "ClientSelectionOwner$CurrentSelection.<init>",
+        "PlayerModelScreen.closePage",
+        "CustomPlayerRenderer.renderReplacement",
+        "AnimatableEntity.updatePose",
+        "EntityExpressionRuntime.animationPassProjected",
+    ]
+    stats = {k: counters.get(k) for k in counter_keys}
+    aot_m = re.search(r"新增 (\d+) 个唯一 semaweave\.generated\.v5 类加载", render_text)
+    aot_total_m = re.search(r"共 (\d+) 行", render_text)
+    shot_bases = (
+        ROOT / "screenshots" / "runtime",
+        ROOT / "github-repo" / "MXCLift" / "screenshots" / "runtime",
+        CASES / "windows-shots",
+    )
+    shots = {}
+    for label, fn in (
+        ("search", "roundtrip_case_search.png"),
+        ("shift_tooltip", "roundtrip_case_shift_tooltip.png"),
+        ("selected_gui", "roundtrip_case_selected_gui.png"),
+        ("world", "roundtrip_case_world.png"),
+    ):
+        p = next((base / fn for base in shot_bases if (base / fn).exists()), shot_bases[0] / fn)
+        shots[label] = {
+            "path": f"screenshots/runtime/{fn}",
+            "present": p.exists(),
+            "size_bytes": p.stat().st_size if p.exists() else None,
+            "sha256": hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None,
+        }
+    win_render = {
+        "log": "work/cases/logs/roundtrip_windows_render.log",
+        "present": render_log.exists(),
+        "selection_card_identity": {
+            "file": f"local:{name}.mxc",
+            "hash": info["modelId"],
+            "verified_in_shift_tooltip": f"File: local:{name}.mxc" in render_text
+            and f"Hash: {info['modelId']}" in render_text,
+        },
+        "method_counters": stats,
+        "aot_generated_v5_classes_loaded": int(aot_m.group(1)) if aot_m else None,
+        "aot_generated_v5_class_loads_logged": int(aot_total_m.group(1)) if aot_total_m else None,
+        "render_thread_stack_has_custom_player_renderer":
+            "renderReplacement" in render_text and "Render thread" in render_text,
+        "worker_stack_has_animation_pass":
+            "animationPassProjected" in render_text and "YSM Worker" in render_text,
+        "live_render_chain_verified": bool(
+            render_log.exists()
+            and (stats["PlayerModelScreen.selectModel"] or 0) >= 1
+            and (stats["ClientSelectionOwner.selectModel"] or 0) >= 1
+            and (stats["CustomPlayerRenderer.renderReplacement"] or 0) > 0
+            and (stats["AnimatableEntity.updatePose"] or 0) > 0
+            and (stats["EntityExpressionRuntime.animationPassProjected"] or 0) > 0
+            and (aot_m and int(aot_m.group(1)) > 0)
+            and shots["world"]["present"]),
+        "world_screenshot": shots["world"],
+        "appearance_distinct_in_world": "亮 lime 绿色" in render_text,
+    }
+
+    return {
+        "source_dir": str(CASES / name),
+        "mxc": str(mxc),
+        "modelId": info["modelId"],
+        "size_bytes": len(blob),
+        "sha256": hashlib.sha256(blob).hexdigest(),
+        "compile": {"status": "ok" if info["diagnostics"] is not None else "unknown",
+                    "diagnostics": info["diagnostics"], "ms": info["ms"]},
+        "preparation": preparation,
+        "decode": {
+            "container_verification_ok": c["verification"]["ok"],
+            "chunk_count": len(c["chunks"]),
+            "info_thumbnail_source": man.get("info", {}).get("thumbnail_source"),
+            "info_icon_source": man.get("info", {}).get("icon_source"),
+            "manifest_metadata_name": man.get("info", {}).get("metadata", {}).get("name"),
+            "manifest_metadata_tip": man.get("info", {}).get("metadata", {}).get("tip"),
+            "thumbnail_chunks": [
+                {"type": ch.type, "encoding": ch.encoding, "size": ch.size,
+                 "decode_size": ch.decode_size, "flags": ch.flags, "hash": ch.hash.hex()}
+                for ch in thumbs
+            ],
+            "player_blob_id": player["blob_id"],
+            "geo_models": list(md["geo_models"].keys()),
+            "physics_map_keys": list(md["physics"].keys()),
+            "animation_file_count": len(md["animation_files"]),
+        },
+        "admission": admission,
+        "windows_catalog": win_catalog,
+        "windows_render": win_render,
+        "screenshots": shots,
+        "evidence": [
+            "YSMParser 0.4.1 将真实 samples/mxc/default.mxc 还原为 Blockbench/YSM 源工程："
+            "v4 359 KB，44 files（models 9 / animations 15 / textures 11 / avatar 6 / lang 2），"
+            "容器 0.1.2-unstable，schema mixel/character，28 chunks（日志 work/cases/logs/roundtrip_prepare.log）。",
+            "源工程改色 textures/default.png 与 textures/blue.png 为亮 lime 渐变（保留 alpha），"
+            "新增 256x256 自定义缩略图 avatar/roundtrip.png，并在 ysm.json 设置 metadata.name/tips 与 properties.thumbnail；"
+            "用官方 snap2 无头链 MxcCompile 编译 diagnostics=0、ms=3371，modelId=" + str(info["modelId"]) + "。",
+            "容器解码：387,665 B，sha256 c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471，"
+            "verification.ok=true，29 chunks；manifest.info.thumbnail_source=1，thumb-button AVIF 17,325 B"
+            "（decode=10,223,772，hash=36886bcf...）。",
+            "本地 DirectContainerAdmission 探针：roundtrip_case.mxc 与 preview_case.mxc 均 ADMITTED，"
+            "default.mxc 以 'Direct model container has no embedded preview' 被拒（日志 work/cases/logs/roundtrip_admission_probe.log）。",
+            "Windows 实机 ysm-trace-1201（MC 1.20.1 + Forge 47.3.0 + YSM snap2）Catalog Scan：sources=29、directories=2；"
+            "models/roundtrip_case.mxc -> hash:351578... -> container d8643618...，directories 含 "
+            "direct-inline-2/d8643618...（blob 7183 B，含 YSGP2/RoundtripCase/thumb-button）；"
+            "Model source failed 仍只有旧 4 个无 preview 样本，无 roundtrip_case 错误（日志 work/cases/logs/roundtrip_windows_catalog.log）。",
+            "Windows 实机游戏内：搜索 roundtrip 返回 1 张亮绿色缩略图卡片，Shift tooltip 显示 File: local:roundtrip_case.mxc、"
+            "Hash: hash:35157880...；点击后左预览变亮 lime 绿色；Esc 回到世界后左上角玩家模型与第一人称手臂均为亮绿色"
+            "（screenshots/runtime/roundtrip_case_world.png）。",
+            "BCDebug 统计（PID 37596）：PlayerModelScreen.selectModel=1、ClientSelectionOwner.selectModel=1、begin=1、"
+            "CurrentSelection.<init>=2、closePage=1；CustomPlayerRenderer.renderReplacement=18513、"
+            "AnimatableEntity.updatePose=18513、EntityExpressionRuntime.animationPassProjected=53051；"
+            "选择窗口新增 17 个 generated/v5/* AOT 类加载；jstack 同时捕获 Render thread 与 YSM Worker 渲染/动画调用链"
+            "（work/cases/logs/roundtrip_windows_render.log）。",
+        ],
+        "notes": [
+            "roundtrip_case 完成了从真实 .mxc → YSMParser 0.4.1 还原 → 视觉改色 → 官方 MxcCompile 重打包 → "
+            "admission → Windows Catalog → 游戏内选择 → 实际世界渲染的可区分外观闭环。",
+            "界面显示名/提示仍为 Default / Default Model：还原工程保留 lang/en_us.json 与 lang/zh_cn.json，"
+            "其中 metadata.name / metadata.tips 翻译覆盖了 ysm.json 的 metadata.name/tips；容器 manifest 的 metadata.name 已是 RoundtripCase。"
+            "身份以 Shift tooltip 的 File/Hash 和容器目录为准；若要 UI 显示新名字，需同步更新 lang 翻译表。",
+            "截图均为 Windows 实机 PrintWindow 捕获（1298x767，含窗口边框）；模型左上角 HUD 与第一人称手臂均为亮 lime 绿色，"
+            "与 Default/preview_case 的粉发红色外观可明显区分。",
+        ],
+    }
+
+
 def verify_functions(name: str) -> dict:
     mxc = MXC_DIR / f"{name}.mxc"
     info = read_log(name)
@@ -673,6 +889,7 @@ def main() -> None:
             "physics_case": verify_physics("physics_case"),
             "physics_case_snap4": verify_physics_snap4("physics_case"),
             "preview_case": verify_preview("preview_case"),
+            "roundtrip_case": verify_roundtrip("roundtrip_case"),
             "functions_case": verify_functions("functions_case"),
             "controller_case": verify_controller("controller_case"),
             "opcode_case": verify_opcode("opcode_case"),
@@ -696,6 +913,14 @@ def main() -> None:
                   f"chunks={dec['thumbnail_chunks']} container_ok={dec['container_verification_ok']} "
                   f"win_catalog_admitted={case['windows_catalog']['admitted']} "
                   f"win_render_verified={case['windows_render']['live_render_chain_verified']}")
+        elif name == "roundtrip_case":
+            print(f"{name}: thumbnail_source={dec['info_thumbnail_source']} "
+                  f"name={dec['manifest_metadata_name']} chunks={dec['thumbnail_chunks']} "
+                  f"container_ok={dec['container_verification_ok']} "
+                  f"admitted={case['admission']['roundtrip_admitted']} "
+                  f"win_catalog_admitted={case['windows_catalog']['admitted']} "
+                  f"win_render_verified={case['windows_render']['live_render_chain_verified']} "
+                  f"world_screenshot={case['windows_render']['world_screenshot']['present']}")
         elif name == "functions_case":
             print(f"{name}: functions={dec['user_function_count']} "
                   f"fn_calls={len(dec['animation_fn_calls'])}")

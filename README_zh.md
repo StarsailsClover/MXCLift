@@ -5,7 +5,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![JDK 21](https://img.shields.io/badge/JDK-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 
-> **MXL** | 对 Yes Steve Model 3.0 `.mxc`（Mixed Asset Container）格式的实证型逆向——四条路线调研、Semaweave 字节码反编译器、30 模型「源 → 烘焙 → 反推 → 对账」harness，以及 Minecraft 实机运行时追踪。
+> **MXL** | 对 Yes Steve Model 3.0 `.mxc`（Mixed Asset Container）格式的实证型逆向——四条路线调研、Semaweave 字节码反编译器、30 模型「源 → 烘焙 → 反推 → 对账」harness、Minecraft 实机运行时追踪，以及「还原 → 改色 → 重打包 → 实机渲染」全闭环。
 
 <!-- GitH   u   b@S   t  a rsailsCl  ov er -->
 
@@ -35,6 +35,7 @@
 | 几何 | **骨骼级 `name / parent / pivot / rotation` 100% 精确**（5,962 / 5,962 根骨骼）——这是对文章「origin/size/pivot/rotation/UV 被擦除」的实测细化：被擦除的只是 **cube 级**。cube 级 0.1 舍入多重集命中：`size` 81.3%、`rotation` 82.9%、`origin` 32.0%、per-face `uv` 79.1%（16,583 / 20,955，详见 §2.3）。 |
 | 四条路线 | ① 前置拦截只在作者侧有效；③ 渲染侧逆向是主力（**视觉等价的近似重建**，不能承诺逐字段原稿）；② 动态追踪用于语义 / 求值验证；④ 统计先验只适合做歧义打分。详见 §2.2。 |
 | Windows 实机 | Blockbench 5.2.4 导入 YSMParser 还原工程 **4/4 成功**；MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 跟踪到游戏内求值热路径全部走 **AOT 生成类**（`generated/v5/*.executeFloat`），`semaweave/interpreter` 子包在游戏内增量 **0**；4 个 `.mxc` 放入 `ysm/model/` 被 `DirectContainerAdmission` 以 *no embedded preview* 拒收；根因是缺 `properties.thumbnail` 导致 `manifest.info.thumbnail_source` / `thumb-button` chunk 缺失，`preview_case.mxc`（源 + thumbnail，官方 snap2 链）已通过本地 admission 探针，并在 Windows 实机 YSM Catalog Scan 中被接收（`catalog.sqlite` 已收录 `models/preview_case.mxc` 及其 `direct-inline-2/...` 条目）；随后在 `New World` 中从 `PlayerModelScreen` 选中该模型（`PlayerModelScreen.selectModel=1`、`ClientSelectionOwner.selectModel=1`、`CurrentSelection.<init>=2`），10 秒内触发 17 个 `generated/v5/*` AOT 类加载，其玩家渲染链执行 `CustomPlayerRenderer.renderReplacement -> AnimatableEntity.updatePose -> EntityExpressionRuntime.animationPassProjected`（计数 `80100` / `80100` / `231912`，并采到 Render thread jstack 堆栈；最终截图停在模型选择界面且外观与 Default 一致，故以运行时计数/堆栈为证据；`work/cases/CASES-preview.md`）。 |
+| Windows roundtrip 闭环 | `roundtrip_case` 补齐完整可逆闭环：YSMParser 0.4.1 将真实 `default.mxc` 还原为 44 个文件的 YSM 源工程（models 9 / animations 15 / textures 11 / avatar 6 / lang 2），脚本把 `default.png`、`blue.png` 重着色为亮 lime 渐变（保留 alpha）并生成 256×256 自定义缩略图，官方无头 `MxcCompile` 重打包（`diagnostics=0`、`ms=3371`、modelId `hash:35157880...f01baf`、387,665 B、`thumbnail_source=1`、29 chunks）。本地 admission 与 Windows Catalog 均接收（`sources=29`、`directories=2`；目录 blob 7,183 B 含 `YSGP2 ... RoundtripCase ... thumb-button`；4 个无 preview 对照仍被拒）。`New World` 中搜索 `roundtrip` 得到 1 张亮绿色缩略图卡片，Shift tooltip 显示 `File: local:roundtrip_case.mxc` 与匹配 Hash；选中后 Esc 回世界，左上角 HUD 玩家模型与第一人称手臂均呈亮 lime 绿色（`screenshots/runtime/roundtrip_case_world.png`，与 Default/preview_case 明显可区分），并采到 `renderReplacement=18513`、`updatePose=18513`、`animationPassProjected=53051`、17 个 `generated/v5/*` AOT 类加载及 Render thread / YSM Worker 双堆栈，最后通过游戏菜单正常退出。边界：卡片标题仍显示 `Default`，因为还原工程的 `lang/en_us.json` + `lang/zh_cn.json` 翻译了 `metadata.name`/`metadata.tips`；容器 manifest 已是 `RoundtripCase`，身份由 tooltip File/Hash 与 Catalog 条目锚定（`work/cases/CASES-roundtrip.md`）。 |
 | physics | `3.0-snapshot1` 公开构建不落盘 physics（jar 内无相关 proto 类）；`dev/1.20`（`9f11443`，`3.0-snap4`）源码已实现：用 snap4 源码手工编译子集（Gradle 被 `maven.neoforged.net` 503 阻塞于 `neoform-runtime:2.0.31`）复跑 `physics_case`，`.mxc` 的 ModelData 字段 4 落盘 `physics.main`——3 刚体 / 2 关节 / 1 距离约束 / 3 段 Molang source（`samples/mxc-cases/physics_case_snap4.mxc`，368,555 B；`work/cases/CASES-physics-snap4.md`）。 |
 
 ### 2.2 四条路线一览
@@ -69,6 +70,7 @@
 - Blockbench 5.2.4：default 172 cubes / 64 groups、taisho 490 / 195、07_jk 335 / 113、22_elf 513 / 226，均 bedrock geometry 1.12.0、per-face UV；贴图需脚本手动绑定。
 - 运行时（进存档后 45 s 增量）：`EntityExpressionRuntime$Evaluation.evaluate` 1,082,150 次；`generated/v5/<hash>` 单类 608,269 次（`Root.executeFloat` 145,440）；`semaweave/interpreter` = **0**。
 - 4 个真 `.mxc` 进 `ysm/model/`：`YSM Catalog Scan` 全部发现但拒收 —— `java.io.IOException: Direct model container has no embedded preview`。补上 `properties.thumbnail` 得到 `preview_case.mxc`，已通过本地 admission 与 Windows 实机 Catalog Scan（已写入 `catalog.sqlite`；4 个对照组仍被拒）。随后在 `PlayerModelScreen` 中选中该模型并进入真实玩家渲染链：点击后立即加载 17 个 `generated/v5/*` AOT 类，约 45 分钟后 `CustomPlayerRenderer.renderReplacement=80100`、`AnimatableEntity.updatePose=80100`、`EntityExpressionRuntime.animationPassProjected=231912`，Render thread jstack 堆栈为 `renderReplacement -> updatePose -> tickAnimationNow -> animationPassProjected -> AnimationProcessor.tickAnimation`。边界：窗口截图仍停在选择界面（前台被宿主终端占用）、且该克隆模型外观与 Default 相同，故验证依赖运行时计数/日志/堆栈而非可区分截图。
+- **roundtrip 全闭环（`roundtrip_case`）**：从真实 `default.mxc` 出发 → YSMParser 0.4.1 还原 44 文件 YSM 源工程 → `textures/default.png` + `textures/blue.png` 全不透明像素改为亮 lime 渐变（保留 alpha）并生成 256×256 的 `avatar/roundtrip.png` 缩略图 → 官方无头 `MxcCompile` 重打包为 `samples/mxc-cases/roundtrip_case.mxc`（`diagnostics=0`、`ms=3371`、387,665 B、modelId `hash:35157880...f01baf`、`thumbnail_source=1`、29 chunks）。本地 admission 判定 `ADMITTED`；Windows `ysm-trace-1201` Catalog 变为 `sources=29` / `directories=2`，收录 `models/roundtrip_case.mxc` 及目录 blob 7,183 B（`YSGP2 ... RoundtripCase ... thumb-button`），旧 4 个无 preview 对照仍被拒且 `roundtrip_case` 无错误行。在 `New World` 的 `PlayerModelScreen` 搜索 `roundtrip` 得到 1 张亮绿色缩略图卡片；Shift tooltip 显示 `File: local:roundtrip_case.mxc` 与匹配 Hash；点击后 `selectModel=1`、`CurrentSelection.<init>=2`，Esc 回到世界后左上角 HUD 模型与第一人称手臂均为亮 lime 绿色（`screenshots/runtime/roundtrip_case_world.png`）。运行时证据：选择窗口新增 17 个 `generated/v5/*` AOT 类加载，`CustomPlayerRenderer.renderReplacement=18513`、`AnimatableEntity.updatePose=18513`、`EntityExpressionRuntime.animationPassProjected=53051`，并采到 Render thread 与 YSM Worker 双堆栈。边界：卡片标题/普通 tooltip 仍显示 `Default` / `Default Model`，原因是还原工程 `lang/en_us.json` + `lang/zh_cn.json` 翻译了 `metadata.name`/`metadata.tips`；容器 metadata 为 `RoundtripCase`，身份以 tooltip File/Hash 和 Catalog 条目为准。
 
 ## 3 仓库地图
 
@@ -92,12 +94,12 @@ MXCLift/
 │   ├── compile_all.py            wine_fox 全量无头编译脚本
 │   ├── driver/                   官方无头编译驱动 MxcCompile.java（+ StringUtil 桩）
 │   ├── harness/                  一条命令：编译 → 解码 → YSMParser 还原 → 对账（含 summary）
-│   ├── cases/                    复杂用例（functions / controller / physics / opcode / preview）、CASES.md + CASES-physics-snap4.md + CASES-preview.md
+│   ├── cases/                    复杂用例（functions / controller / physics / opcode / preview / roundtrip）、CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
 │   └── out/                      首轮解码报告、编译统计
 ├── windows/                      Windows 侧原始数据与脚本
 │   ├── data/                     4 份 method-stats 快照 + 2 份运行日志
 │   └── scripts/                  cdp.mjs、winauto.ps1、sysshot.ps1、stats*.py 等
-├── screenshots/                  blockbench/ 5 张 + runtime/ 3 张
+├── screenshots/                  blockbench/ 5 张 + runtime/ 9 张
 └── samples/                      SHA256SUMS + MANIFEST.md（.mxc 与官方 jar 不入库）
 ```
 
@@ -130,8 +132,11 @@ python3 work/compile_all.py
 python3 work/harness/harness.py corpus --corpus work/harness/corpus_winefox.json --out work/harness/out
 python3 work/harness/harness.py summary --out work/harness/out
 
-# 3) 复杂用例解码验证
+# 3) 复杂用例解码验证（含 roundtrip_case 的 admission 与 Windows 证据检查）
 python3 work/cases/verify_cases.py
+
+# 3a) 可选：重新生成 roundtrip_case 源工程（需 YSMParser 0.4.1 + Pillow，之后用 MxcCompile 编译）
+python3 work/cases/prepare_roundtrip.py
 
 # 4) 5.3 Semaweave 往返验证（需官方引擎 jar 与 tools/cfr.jar，见 route-53-semaweave/REPORT.md §8）
 python3 route-53-semaweave/verify.py
@@ -143,7 +148,7 @@ python3 route-53-semaweave/verify.py
 
 <!-- G  i  tHu  b   @Star sai l  s Clover -->
 
-- **不入库的资产**：YSM jar、30 个 `.mxc` 样本、YSMParser 还原工程（55 MB）都属于官方资产或直接派生产物，仓库只登记 SHA-256 与生成方式（[`samples/MANIFEST.md`](samples/MANIFEST.md)）。
+- **不入库的资产**：YSM jar、样本 `.mxc` 语料（30 模型对账集 + 复杂用例）与 YSMParser 还原工程（55 MB）都属于官方资产或直接派生产物，仓库只登记 SHA-256 与生成方式（[`samples/MANIFEST.md`](samples/MANIFEST.md)）。
 - `route-53-semaweave/src/` 下 7 个 Java 文件是 YSM 上游前端源码的只读副本（Apache-2.0），仅为编译 harness 所需，未作修改。
 - 报告里的「已实测 / 源码推断 / 估计」标注沿用各轮原文；所有数字来自本轮实跑，未从二手描述照抄。
 - 路线① 的前置拦截仅建议在拥有作者导出环境 / 授权源模型时使用。
