@@ -35,7 +35,7 @@ The starting point is cubk's article [*Lifting the Yes Steve Model 3.0 MXC Forma
 | Geometry | **Bone-level `name / parent / pivot / rotation` is 100% exact** (5,962 / 5,962 bones) — a measured refinement of the article's "origin / size / pivot / rotation / UV erased": only the **cube level** is erased. Cube-level 0.1-rounding multiset hit rates: `size` 81.3%, `rotation` 82.9%, `origin` 32.0%, per-face `uv` 79.1% (16,583 / 20,955; see §2.3). |
 | Four routes | ① Pre-export interception works only on the author's side; ③ render-side reverse engineering is the main line (**visually equivalent approximate reconstruction**, not a field-exact original); ② dynamic tracing verifies semantics / evaluation; ④ statistical priors only score ambiguity. See §2.2. |
 | Windows live run | Blockbench 5.2.4 imported the YSMParser-restored projects **4/4**; MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 showed the in-game evaluation hot path runs entirely through **AOT-generated classes** (`generated/v5/*.executeFloat`) and the `semaweave/interpreter` subpackage adds **0** calls in-game; 4 real `.mxc` files placed in `ysm/model/` were rejected by `DirectContainerAdmission` with *no embedded preview*. |
-| physics | The public `3.0-snapshot1` build does not serialise physics (no related proto class in the jar); cases and decoder are ready for a build that ships `PhysicsModelProto`. |
+| physics | The public `3.0-snapshot1` build does not serialise physics (no related proto class in the jar). `dev/1.20` (`9f11443`, `3.0-snap4`) does: a hand-assembled snap4 compiler subset (Gradle blocked by the `maven.neoforged.net` 503 on `neoform-runtime:2.0.31`) re-ran `physics_case` and landed `ModelData` field 4 `physics.main` — 3 rigid bodies, 2 joints, 1 distance joint, 3 Molang sources (`samples/mxc-cases/physics_case_snap4.mxc`, 368,555 B; `work/cases/CASES-physics-snap4.md`). |
 
 ### 2.2 The four routes
 
@@ -92,7 +92,7 @@ MXCLift/
 │   ├── compile_all.py            wine_fox full headless compile script
 │   ├── driver/                   Official headless compile driver MxcCompile.java (+ StringUtil stub)
 │   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary)
-│   ├── cases/                    Complex cases (functions / controller / physics) and CASES.md
+│   ├── cases/                    Complex cases (functions / controller / physics / opcode), CASES.md and CASES-physics-snap4.md
 │   └── out/                      Round 1 decode report, compile statistics
 ├── windows/                      Raw Windows-side data and scripts
 │   ├── data/                     4 method-stats snapshots + 2 run logs

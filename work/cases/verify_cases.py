@@ -85,22 +85,8 @@ def decompile_safe(bc: bytes):
         return None, f"{type(e).__name__}: {e}"
 
 
-def verify_physics(name: str) -> dict:
-    mxc = MXC_DIR / f"{name}.mxc"
-    info = read_log(name)
-    blob = mxc.read_bytes()
-    c = M.parse_container(blob)
-    man = M.parse_manifest(M.find_chunk(c, "manifest").data)
-    player = next(t for t in man["render_targets"] if t["target_id"] == "player")
-    pblob = M.find_chunk(c, f"blob-{player['blob_id']}")
-    fields = M.pb_fields(pblob.data)
-    top = {}
-    for f, w, v in fields:
-        top[f] = top.get(f, 0) + 1
-    md = M.parse_model_data(pblob.data)
-    phys = md["physics"]
-
-    # 解析源 physics/main.json 计划负载
+def planned_physics_source(name: str) -> dict:
+    """解析源 physics/main.json 计划负载（不依赖 .mxc 产物）。"""
     src = json.loads((CASES / name / "physics" / "main.json").read_text(encoding="utf-8"))
     molang_sources = []
     for body in src.get("rigid_bodies", []):
@@ -121,7 +107,7 @@ def verify_physics(name: str) -> dict:
             if isinstance(d.get(field), str):
                 molang_sources.append({"location": f"distance_joints[{d.get('name')}]",
                                        "field": field, "expression": d[field]})
-    planned = {
+    return {
         "rigid_bodies": len(src.get("rigid_bodies", [])),
         "joints": len(src.get("joints", [])),
         "distance_joints": len(src.get("distance_joints", [])),
@@ -132,6 +118,24 @@ def verify_physics(name: str) -> dict:
              "bone": b.get("bone")} for b in src.get("rigid_bodies", [])
         ],
     }
+
+
+def verify_physics(name: str) -> dict:
+    mxc = MXC_DIR / f"{name}.mxc"
+    info = read_log(name)
+    blob = mxc.read_bytes()
+    c = M.parse_container(blob)
+    man = M.parse_manifest(M.find_chunk(c, "manifest").data)
+    player = next(t for t in man["render_targets"] if t["target_id"] == "player")
+    pblob = M.find_chunk(c, f"blob-{player['blob_id']}")
+    fields = M.pb_fields(pblob.data)
+    top = {}
+    for f, w, v in fields:
+        top[f] = top.get(f, 0) + 1
+    md = M.parse_model_data(pblob.data)
+    phys = md["physics"]
+
+    planned = planned_physics_source(name)
 
     present = "main" in phys and len(phys["main"].get("rigid_bodies", [])) > 0
     result = {
@@ -165,6 +169,98 @@ def verify_physics(name: str) -> dict:
         ],
     }
     return result
+
+
+def verify_physics_snap4(name: str = "physics_case") -> dict:
+    """dev/1.20 (9f11443, 3.0-snap4) 手工编译子集上的 physics 落盘验证。"""
+    mxc = MXC_DIR / "physics_case_snap4.mxc"
+    info = read_log("physics_case_snap4")
+    blob = mxc.read_bytes()
+    c = M.parse_container(blob)
+    man = M.parse_manifest(M.find_chunk(c, "manifest").data)
+    player = next(t for t in man["render_targets"] if t["target_id"] == "player")
+    pblob = M.find_chunk(c, f"blob-{player['blob_id']}")
+    fields = M.pb_fields(pblob.data)
+    top = {}
+    for f, w, v in fields:
+        top[f] = top.get(f, 0) + 1
+    md = M.parse_model_data(pblob.data)
+    phys = md["physics"]
+    main = phys.get("main", {})
+    present = "main" in phys and len(main.get("rigid_bodies", [])) > 0
+
+    planned = planned_physics_source(name)
+    decoded_sources = []
+    for s in main.get("sources", []):
+        body = s.get("program") or {}
+        bc = body.get("bytecode") or b""
+        text, err = decompile_safe(bc)
+        decoded_sources.append({
+            "quantity": s.get("quantity"),
+            "quantity_name": s.get("quantity_name"),
+            "targets": s.get("targets"),
+            "bytecode_len": len(bc),
+            "decompiled": text,
+            "decode_error": err,
+        })
+
+    return {
+        "source_dir": str(CASES / name),
+        "mxc": str(mxc),
+        "modelId": info["modelId"],
+        "size_bytes": len(blob),
+        "sha256": hashlib.sha256(blob).hexdigest(),
+        "compile": {"status": "ok" if info["diagnostics"] is not None else "unknown",
+                    "diagnostics": info["diagnostics"], "ms": info["ms"]},
+        "decode": {
+            "player_blob_id": player["blob_id"],
+            "player_blob_top_fields": top,
+            "physics_map_keys": list(phys.keys()),
+            "physics_main_present": present,
+            "baseline_geo_models": list(md["geo_models"].keys()),
+            "baseline_animation_files": list(md["animation_files"].keys()),
+            "gravity": main.get("gravity"),
+            "rigid_body_count": len(main.get("rigid_bodies", [])),
+            "rigid_bodies": [
+                {"name": b.get("name"), "mode": b.get("mode"), "mode_name": b.get("mode_name"),
+                 "shape": b.get("shape"), "bone": b.get("bone")}
+                for b in main.get("rigid_bodies", [])
+            ],
+            "joint_count": len(main.get("joints", [])),
+            "joints": main.get("joints", []),
+            "distance_joint_count": len(main.get("distance_joints", [])),
+            "distance_joints": main.get("distance_joints", []),
+            "source_count": len(decoded_sources),
+            "sources": decoded_sources,
+        },
+        "planned_source_physics": planned,
+        "evidence": [
+            "编译日志 diagnostics=0（见 work/cases/logs/physics_case_snap4.log）："
+            "modelId=hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972，"
+            "368555 B，sha256=fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e；"
+            "连续两次编译 outputs 字节一致。",
+            "解码 player ModelData blob（blob-3）顶层字段为 {1:2, 2:12, 4:1}："
+            "新增字段 4(physics) map，键为 main。",
+            "physics.main 解码：gravity=[0,-9.81,0]；3 个 rigid_bodies（anchor_torso=MODE_0_BONE / "
+            "pendulum_head=MODE_1_PHYSICS sphere / hanging_capsule=MODE_1_PHYSICS capsule）；"
+            "2 个 joints（neck_ball_joint、arm_cone_joint）；1 个 distance_joint（head_distance_link）；"
+            "3 个 sources，分别指向 LINEAR_DAMPING(body 1)、MIN_DISTANCE(distance 0)、MAX_DISTANCE(distance 0)。",
+            "sources[].program 字节码用 semaw_dec 反编译成功："
+            "0.05 + 0.01 * math.sin(q.anim_time * 60) / 0.1 / 0.55，与源 physics/main.json 中 Molang 表达式意图一致。",
+            "编译方式：公开 release 仍为 3.0-snapshot1（snap2 jar，不含 PhysicsModelProto）；"
+            "从 dev/1.20 源码（HEAD 9f11443，mod_version=3.0-snap4-forge+mc1.20.1）用 protoc+quickbuf 生成 "
+            "proto，并对 parser/schema/vfs/expression 子集做与 release jar 相同的包名重定位后手工编译，"
+            "套入 snap2 jar 基础类与 native libysm.so 运行官方 MxcCompile 流程；详见 work/cases/CASES-physics-snap4.md。",
+        ],
+        "notes": [
+            "这是对 dev/1.20 源码的手工编译子集验证，不是官方发布的 snap4 jar；"
+            "编译时绕过了 maven.neoforged.net 503（neoform-runtime:2.0.31 无法解析）的 Gradle 阻塞。",
+            "旧样本 samples/mxc-cases/physics_case.mxc 仍为公开 snapshot1 构建产物（无 physics 字段），"
+            "保留作为阻断基线；本文件为同一源 physics_case 在含 PhysicsModelProto 源码链上的复跑结果。",
+            "physics.main 中的 rigid_bodies/joints/distance_joints 仅解码核对名称、索引与基本形状；"
+            "完整运行时物理解算未验证。",
+        ],
+    }
 
 
 def verify_functions(name: str) -> dict:
@@ -446,6 +542,7 @@ def main() -> None:
     report = {
         "cases": {
             "physics_case": verify_physics("physics_case"),
+            "physics_case_snap4": verify_physics_snap4("physics_case"),
             "functions_case": verify_functions("functions_case"),
             "controller_case": verify_controller("controller_case"),
             "opcode_case": verify_opcode("opcode_case"),
@@ -458,6 +555,11 @@ def main() -> None:
         dec = case["decode"]
         if name == "physics_case":
             print(f"{name}: physics_main_present={dec['physics_main_present']} "
+                  f"top_fields={dec['player_blob_top_fields']}")
+        elif name == "physics_case_snap4":
+            print(f"{name}: physics_main_present={dec['physics_main_present']} "
+                  f"bodies={dec['rigid_body_count']} joints={dec['joint_count']} "
+                  f"distance={dec['distance_joint_count']} sources={dec['source_count']} "
                   f"top_fields={dec['player_blob_top_fields']}")
         elif name == "functions_case":
             print(f"{name}: functions={dec['user_function_count']} "

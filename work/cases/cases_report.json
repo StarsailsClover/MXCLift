@@ -88,6 +88,207 @@
         "结论：该快照编译链不读取 files.player.physics、也不落盘物理定义；源 physics/main.json 按 PhysicsRawParser 接受字段与 PhysicsDefinitionValidator 约束构造，但负载未进入 .mxc，physics 端到端解码在本链上无法验证。"
       ]
     },
+    "physics_case_snap4": {
+      "source_dir": "./work/cases/physics_case",
+      "mxc": "./samples/mxc-cases/physics_case_snap4.mxc",
+      "modelId": "hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972",
+      "size_bytes": 368555,
+      "sha256": "fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e",
+      "compile": {
+        "status": "ok",
+        "diagnostics": 0,
+        "ms": 2223
+      },
+      "decode": {
+        "player_blob_id": 3,
+        "player_blob_top_fields": {
+          "1": 2,
+          "2": 12,
+          "4": 1
+        },
+        "physics_map_keys": [
+          "main"
+        ],
+        "physics_main_present": true,
+        "baseline_geo_models": [
+          "main",
+          "arm"
+        ],
+        "baseline_animation_files": [
+          "slashblade",
+          "carryon",
+          "tac",
+          "parcool",
+          "fp_arm",
+          "immersive_melodies",
+          "tlm",
+          "arm",
+          "extra",
+          "main",
+          "swem",
+          "irons_spell_books"
+        ],
+        "gravity": [
+          0.0,
+          -9.8100004196167,
+          0.0
+        ],
+        "rigid_body_count": 3,
+        "rigid_bodies": [
+          {
+            "name": "anchor_torso",
+            "mode": 0,
+            "mode_name": "MODE_0_BONE",
+            "shape": "none",
+            "bone": "UpperBody"
+          },
+          {
+            "name": "pendulum_head",
+            "mode": 1,
+            "mode_name": "MODE_1_PHYSICS",
+            "shape": "sphere",
+            "bone": "Head"
+          },
+          {
+            "name": "hanging_capsule",
+            "mode": 1,
+            "mode_name": "MODE_1_PHYSICS",
+            "shape": "capsule",
+            "bone": "LeftArm"
+          }
+        ],
+        "joint_count": 2,
+        "joints": [
+          {
+            "name": "neck_ball_joint",
+            "body_a": 0,
+            "body_b": 1
+          },
+          {
+            "name": "arm_cone_joint",
+            "body_a": 0,
+            "body_b": 2
+          }
+        ],
+        "distance_joint_count": 1,
+        "distance_joints": [
+          {
+            "name": "head_distance_link",
+            "body_a": 0,
+            "body_b": 1
+          }
+        ],
+        "source_count": 3,
+        "sources": [
+          {
+            "quantity": 5,
+            "quantity_name": "LINEAR_DAMPING",
+            "targets": [
+              {
+                "kind": 2,
+                "kind_name": "BODY",
+                "index": 1,
+                "field": 5,
+                "axis": null,
+                "base": null
+              }
+            ],
+            "bytecode_len": 54,
+            "decompiled": "0.05 + 0.01 * math.sin(q.anim_time * 60);",
+            "decode_error": null
+          },
+          {
+            "quantity": 20,
+            "quantity_name": "MIN_DISTANCE",
+            "targets": [
+              {
+                "kind": 4,
+                "kind_name": "DISTANCE",
+                "index": 0,
+                "field": 20,
+                "axis": null,
+                "base": null
+              }
+            ],
+            "bytecode_len": 6,
+            "decompiled": "0.1;",
+            "decode_error": null
+          },
+          {
+            "quantity": 21,
+            "quantity_name": "MAX_DISTANCE",
+            "targets": [
+              {
+                "kind": 4,
+                "kind_name": "DISTANCE",
+                "index": 0,
+                "field": 21,
+                "axis": null,
+                "base": null
+              }
+            ],
+            "bytecode_len": 6,
+            "decompiled": "0.55;",
+            "decode_error": null
+          }
+        ]
+      },
+      "planned_source_physics": {
+        "rigid_bodies": 3,
+        "joints": 2,
+        "distance_joints": 1,
+        "molang_source_count": 3,
+        "molang_sources": [
+          {
+            "location": "rigid_bodies[pendulum_head]",
+            "field": "linear_damping",
+            "expression": "0.05 + 0.01 * math.sin(query.anim_time * 60)"
+          },
+          {
+            "location": "distance_joints[head_distance_link]",
+            "field": "min_distance",
+            "expression": "0.1"
+          },
+          {
+            "location": "distance_joints[head_distance_link]",
+            "field": "max_distance",
+            "expression": "0.55"
+          }
+        ],
+        "bodies": [
+          {
+            "name": "anchor_torso",
+            "mode": "MODE_0_BONE",
+            "shape": "NONE",
+            "bone": "UpperBody"
+          },
+          {
+            "name": "pendulum_head",
+            "mode": "MODE_1_PHYSICS",
+            "shape": "SPHERE",
+            "bone": "Head"
+          },
+          {
+            "name": "hanging_capsule",
+            "mode": "MODE_1_PHYSICS",
+            "shape": "CAPSULE",
+            "bone": "LeftArm"
+          }
+        ]
+      },
+      "evidence": [
+        "编译日志 diagnostics=0（见 work/cases/logs/physics_case_snap4.log）：modelId=hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972，368555 B，sha256=fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e；连续两次编译 outputs 字节一致。",
+        "解码 player ModelData blob（blob-3）顶层字段为 {1:2, 2:12, 4:1}：新增字段 4(physics) map，键为 main。",
+        "physics.main 解码：gravity=[0,-9.81,0]；3 个 rigid_bodies（anchor_torso=MODE_0_BONE / pendulum_head=MODE_1_PHYSICS sphere / hanging_capsule=MODE_1_PHYSICS capsule）；2 个 joints（neck_ball_joint、arm_cone_joint）；1 个 distance_joint（head_distance_link）；3 个 sources，分别指向 LINEAR_DAMPING(body 1)、MIN_DISTANCE(distance 0)、MAX_DISTANCE(distance 0)。",
+        "sources[].program 字节码用 semaw_dec 反编译成功：0.05 + 0.01 * math.sin(q.anim_time * 60) / 0.1 / 0.55，与源 physics/main.json 中 Molang 表达式意图一致。",
+        "编译方式：公开 release 仍为 3.0-snapshot1（snap2 jar，不含 PhysicsModelProto）；从 dev/1.20 源码（HEAD 9f11443，mod_version=3.0-snap4-forge+mc1.20.1）用 protoc+quickbuf 生成 proto，并对 parser/schema/vfs/expression 子集做与 release jar 相同的包名重定位后手工编译，套入 snap2 jar 基础类与 native libysm.so 运行官方 MxcCompile 流程；详见 work/cases/CASES-physics-snap4.md。"
+      ],
+      "notes": [
+        "这是对 dev/1.20 源码的手工编译子集验证，不是官方发布的 snap4 jar；编译时绕过了 maven.neoforged.net 503（neoform-runtime:2.0.31 无法解析）的 Gradle 阻塞。",
+        "旧样本 samples/mxc-cases/physics_case.mxc 仍为公开 snapshot1 构建产物（无 physics 字段），保留作为阻断基线；本文件为同一源 physics_case 在含 PhysicsModelProto 源码链上的复跑结果。",
+        "physics.main 中的 rigid_bodies/joints/distance_joints 仅解码核对名称、索引与基本形状；完整运行时物理解算未验证。"
+      ]
+    },
     "functions_case": {
       "source_dir": "./work/cases/functions_case",
       "mxc": "./samples/mxc-cases/functions_case.mxc",

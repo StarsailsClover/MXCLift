@@ -1,0 +1,9 @@
+[18:34:23] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512
+native loaded: work/native/META-INF/native/libysm.so
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+modelId=hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972
+staged=./work/mxc-cases-tmp/physics_case_snap4/6f5f43a7713607e0e552223fa504c6ea7fa1af6d4b911d791efe0413da57bec8.mxc
+diagnostics=0
+ms=2223

@@ -1,0 +1,9 @@
+geometry bones=64
+diagnostics=0
+gravity=yes
+rigid_bodies=3
+joints=2
+distance_joints=1
+sources=3
+unanchored=0
+bytes=895

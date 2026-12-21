@@ -14,6 +14,8 @@
 
 **一句话结论**：functions、controller 两类负载已在官方无头编译链下端到端编译并被现有 Python 工具解码验证；physics 类负载在本快照编译链上**无法进入 `.mxc`**——已按 `PhysicsRawParser`/`PhysicsDefinitionValidator` 规则构造源并保留日志，但打包链不读取、也不落盘物理定义（证据见 §3.3）。
 
+> 后续（2026-12-21）：已从 `dev/1.20`（`9f11443`，snap4 源码）手工编译子集复跑同一 `physics_case`，确认 `.mxc` 的 player ModelData 字段 4 落盘 `physics.main`，详见 §9 与 `CASES-physics-snap4.md`。
+
 ## 2. 工具链、目录与约束
 
 ### 2.1 编译命令（官方无头链）
@@ -90,6 +92,7 @@ Molang 字符串驱动的参数（在源码中将生成 `PhysicsSource` 程序�
 
 - 需在含 `PhysicsModelProto` 的构建中重新编译，再核对：rigid_bodies / joints / distance_joints / sources 数量，以及 `sources[].program.bytecode` 反编译 Molang（proto 字段：`PhysicsModel` 1 gravity、2 rigid_bodies、3 joints、4 distance_joints、5 sources；`PhysicsSource` 1 program、2 quantity、3 targets）。
 - 本用例未使用 Mode 2（父支点锚点校验最复杂）；如后续补 Mode 2，需满足父支点容差 0.00001 m 的静态检查。
+- **更新（2026-12-21）**：在 `dev/1.20`（`9f11443`）snap4 源码的手工编译子集上复跑通过，已新增 `samples/mxc-cases/physics_case_snap4.mxc`；结果见 §9 与 `CASES-physics-snap4.md`。
 
 ## 4. 用例二：`functions_case`
 
@@ -210,7 +213,7 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
 3. **physics 负载在快照链上不落盘**
    - 现象：`files.player.physics` 已引用，编译 diagnostics=0，但解码 ModelData 无 physics 字段。
    - 根因：本快照 jar 的 `PlayerModelFiles` / `ModelDataProto` 均无 physics 槽位，也无 physics 序列化类（§3.3 证据链）。
-   - 解决：源按 `PhysicsRawParser`/`PhysicsDefinitionValidator` 规则构造并保留日志；如实报告该类负载在本链上无法端到端验证，未伪造解码结果。
+   - 解决：源按 `PhysicsRawParser`/`PhysicsDefinitionValidator` 规则构造并保留日志；如实报告该类负载在本链上无法端到端验证，未伪造解码结果。后续在含 physics 落盘逻辑的 `dev/1.20` snap4 源码上手编子集复跑成功（§9）。
 
 4. **proto 直读时的两个解析细节**
    - `blend_transition` 关键点为 repeated 子消息；空子消息（默认值被裁剪）需跳过，避免对 `None` 解包 f32。
@@ -223,6 +226,7 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
 - `./samples/mxc-cases/physics_case.mxc`
 - `./samples/mxc-cases/functions_case.mxc`
 - `./samples/mxc-cases/controller_case.mxc`
+- `./samples/mxc-cases/physics_case_snap4.mxc`（snap4 源码子集复跑产物）
 
 ### 7.2 源用例（`work/cases/`）
 
@@ -241,8 +245,18 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
   - `./work/cases/logs/physics_case.log`
   - `./work/cases/logs/functions_case.log`
   - `./work/cases/logs/controller_case.log`
+  - `./work/cases/logs/physics_case_snap4.log`
+  - `./work/cases/logs/physics_probe_snap4.log`
 - 编译中间目录：`./work/mxc-cases-tmp/`（三个子目录，各含 staged `<hash>.mxc`）。
 
 ## 8. 补充：opcode_case（2026-12-21）
 
 补齐真实编译产物缺失的 3 个 Semaweave 节点 **Loop / ForEach / WithContext**，真实编译链覆盖 14/18 → **17/18**（仅 Math 仍为前端不可达，由合成 IR 验证）。详见 `work/cases/CASES-opcode.md`；产物 `samples/mxc-cases/opcode_case.mxc`（368,863 B，sha256 `8cc33236dbf8f447337b1f5ef51d124e3621d0c0483b73dd1c446aadb0263a2e`）。
+
+## 9. 补充：physics_case 在 snap4 源码链复跑（2026-12-21）
+
+公开 `3.0-snapshot1` 仍只有旧 jar；但 `dev/1.20`（HEAD `9f11443`，`mod_version=3.0-snap4-forge+mc1.20.1`）已实现 `ModelData.physics = 4` map 与 `RawModelAssembler → putPhysics("main", ...)`。因 Gradle 在 `:createMinecraftArtifacts` 解析 `net.neoforged:neoform-runtime:2.0.31` 时遭 `maven.neoforged.net` 503 阻塞，改用 protoc + quickbuf 生成 snap4 proto，重定位包名并手工编译 parser/schema/vfs/expression 子集（113 个源文件）后，以同一 `MxcCompile` 入口重编 `work/cases/physics_case`。
+
+- 产物：`samples/mxc-cases/physics_case_snap4.mxc`，368,555 B，sha256 `fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e`；modelId `hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972`；两次编译逐字节一致。
+- 解码：player ModelData 顶层字段 `{1:2, 2:12, 4:1}`；`physics.main` 含 gravity `[0,-9.81,0]`、3 rigid_bodies、2 joints、1 distance_joint、3 sources；3 段字节码反编译为 `0.05 + 0.01 * math.sin(q.anim_time * 60);`、`0.1;`、`0.55;`。
+- 旧产物 `samples/mxc-cases/physics_case.mxc` 保留为公开 snapshot1 阻断基线；新报告：`work/cases/CASES-physics-snap4.md`；机器可读数据：`work/cases/cases_report.json` → `cases.physics_case_snap4`。
