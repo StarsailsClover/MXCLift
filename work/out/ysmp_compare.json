@@ -1,0 +1,90 @@
+{
+ "default/main": {
+  "src_bones": 64,
+  "rec_bones": 64,
+  "common_names": 64,
+  "pivot_match_0.02": 64,
+  "rot_match_0.5deg": 64,
+  "max_pivot_diff": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "src_cubes": 172,
+  "rec_cubes": 172
+ },
+ "default/arm": {
+  "src_bones": 6,
+  "rec_bones": 6,
+  "common_names": 6,
+  "pivot_match_0.02": 6,
+  "rot_match_0.5deg": 6,
+  "max_pivot_diff": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "src_cubes": 10,
+  "rec_cubes": 10
+ },
+ "wine_fox_01_taisho_maid/main": {
+  "src_bones": 195,
+  "rec_bones": 195,
+  "common_names": 195,
+  "pivot_match_0.02": 195,
+  "rot_match_0.5deg": 195,
+  "max_pivot_diff": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "src_cubes": 490,
+  "rec_cubes": 490
+ },
+ "wine_fox_01_taisho_maid/arm": {
+  "src_bones": 16,
+  "rec_bones": 16,
+  "common_names": 16,
+  "pivot_match_0.02": 16,
+  "rot_match_0.5deg": 16,
+  "max_pivot_diff": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "src_cubes": 36,
+  "rec_cubes": 36
+ },
+ "wine_fox_07_jk/main": {
+  "src_bones": 113,
+  "rec_bones": 113,
+  "common_names": 113,
+  "pivot_match_0.02": 113,
+  "rot_match_0.5deg": 113,
+  "max_pivot_diff": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "src_cubes": 335,
+  "rec_cubes": 335
+ },
+ "wine_fox_07_jk/arm": {
+  "src_bones": 8,
+  "rec_bones": 8,
+  "common_names": 8,
+  "pivot_match_0.02": 8,
+  "rot_match_0.5deg": 8,
+  "max_pivot_diff": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "src_cubes": 12,
+  "rec_cubes": 12
+ },
+ "wine_fox_22_elf/main": {
+  "src_bones": 226,
+  "rec_bones": 226,
+  "common_names": 226,
+  "pivot_match_0.02": 226,
+  "rot_match_0.5deg": 226,
+  "max_pivot_diff": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "src_cubes": 513,
+  "rec_cubes": 513
+ },
+ "wine_fox_22_elf/arm": {
+  "src_bones": 16,
+  "rec_bones": 16,
+  "common_names": 16,
+  "pivot_match_0.02": 16,
+  "rot_match_0.5deg": 16,
+  "max_pivot_diff": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "src_cubes": 36,
+  "rec_cubes": 36
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "name": "wine_fox_03_astronaut",
+ "src": "work/models/assets/ysm/builtin/wine_fox/03_astronaut",
+ "mxc_path": "samples/mxc-all/wine_fox_03_astronaut.mxc",
+ "ysmp_out": "work/harness/ysmp/wine_fox_03_astronaut",
+ "compile": {
+  "skipped": true,
+  "mxc": "samples/mxc-all/wine_fox_03_astronaut.mxc",
+  "size": 135470,
+  "sha256": "367ecb2aef8f56c8a4e6e7d8529d32cfd3204517280b5460a2a166767898c9c3"
+ },
+ "decode": {
+  "mxc": "samples/mxc-all/wine_fox_03_astronaut.mxc",
+  "size": 135470,
+  "summary": "宇航员酒狐",
+  "containerId": "bc82d181439f6e7f04a4f54cbbf7bf614c5d6bc2a821d5184b35ace7cccaa0d0",
+  "targets": {
+   "player": {
+    "kind": "player",
+    "programs": 624,
+    "decoded": 624,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 149,
+     "arm": 11
+    },
+    "anims": 5,
+    "controllers": 1,
+    "physics": null,
+    "user_functions": 0
+   }
+  },
+  "programs": 624,
+  "decoded": 624,
+  "failed": 0,
+  "errors": [],
+  "opcodes": {
+   "Assignment": 47,
+   "Binary": 1119,
+   "Bool": 14,
+   "Conditional": 54,
+   "F32": 1609,
+   "Member": 47,
+   "String": 179,
+   "Symbol": 1096,
+   "Unary": 458
+  },
+  "physics": {},
+  "user_functions": [],
+  "controllers": {},
+  "animation_controllers": 1,
+  "model_data_targets": 1
+ },
+ "ysmp": {
+  "ok": true,
+  "ms": 202,
+  "out_dir": "work/harness/ysmp/wine_fox_03_astronaut",
+  "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  16 files: models 2, animations 5, textures 1, controller 1, avatar 4, lang 2\n  Time      0.18s\n  Speed     5.5 files/s, 727 KB/s\n  Output    ./work/harness/ysmp/wine_fox_03_astronaut\n",
+  "stderr_tail": "YSMParser 0.4.1\n\n  Input     ./work/harness/ysmp-in-n1iqxn_c\n  Output    ./work/harness/ysmp/wine_fox_03_astronaut\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_03_astronaut.mxc  v4     132 KB    0.17s\n        parse 0.07s | export 0.09s | container 0.1.2-unstable, schema mixel/character, 9 chunks\n        16 files: models 2, animations 5, textures 1, controller 1, avatar 4, lang 2\n",
+  "project_dir": "work/harness/ysmp/wine_fox_03_astronaut/wine_fox_03_astronaut",
+  "project_name": "wine_fox_03_astronaut",
+  "files": 16,
+  "models": 2
+ },
+ "compare": {
+  "geometries": {
+   "arm.json": {
+    "src_bones": 11,
+    "rec_bones": 11,
+    "common_names": 11,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 11,
+    "pivot_match_0.02": 11,
+    "rot_match_0.5deg": 11,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 11,
+    "src_cubes": 20,
+    "rec_cubes": 20,
+    "cube_origin_hit_0.1": 12,
+    "cube_size_hit_0.1": 16,
+    "cube_rotation_hit_0.1": 20,
+    "cube_uv_hit_0.1": 0,
+    "uv_comparable": 0,
+    "src_uv_per_face_cubes": 0,
+    "src_uv_box_uv_cubes": 20,
+    "src_rotated_cubes": 12
+   },
+   "main.json": {
+    "src_bones": 149,
+    "rec_bones": 149,
+    "common_names": 149,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 149,
+    "pivot_match_0.02": 149,
+    "rot_match_0.5deg": 149,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 149,
+    "src_cubes": 552,
+    "rec_cubes": 552,
+    "cube_origin_hit_0.1": 141,
+    "cube_size_hit_0.1": 413,
+    "cube_rotation_hit_0.1": 500,
+    "cube_uv_hit_0.1": 0,
+    "uv_comparable": 3,
+    "src_uv_per_face_cubes": 3,
+    "src_uv_box_uv_cubes": 549,
+    "src_rotated_cubes": 409
+   }
+  },
+  "totals": {
+   "src_bones": 160,
+   "common_names": 160,
+   "parent_match": 160,
+   "pivot_match": 160,
+   "rot_match": 160,
+   "src_cubes": 572,
+   "rec_cubes": 572,
+   "cube_origin_hit": 153,
+   "cube_size_hit": 429,
+   "cube_rotation_hit": 520,
+   "cube_uv_hit": 0,
+   "uv_comparable": 3,
+   "src_uv_box_uv_cubes": 569,
+   "bone_cube_count_match": 160
+  },
+  "textures": {
+   "ysm_json": true,
+   "referenced": 1,
+   "missing": []
+  }
+ }
+}

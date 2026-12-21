@@ -1,0 +1,17 @@
+{
+  "total_occ": 49328,
+  "known_builtin_occ": 26408,
+  "user_var_occ": 22296,
+  "known_occ_share": 0.5353551735322738,
+  "user_occ_share": 0.45199481024975674,
+  "by_domain_occ": {
+    "v": 22283,
+    "ysm": 14772,
+    "q": 1580,
+    "math": 8766,
+    "query": 1907,
+    "fn": 7,
+    "t": 13
+  },
+  "unique_identifiers": 735
+}

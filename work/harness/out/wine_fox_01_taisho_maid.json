@@ -1,0 +1,320 @@
+{
+ "name": "wine_fox_01_taisho_maid",
+ "src": "work/models/assets/ysm/builtin/wine_fox/01_taisho_maid",
+ "mxc_path": "samples/mxc-all/wine_fox_01_taisho_maid.mxc",
+ "ysmp_out": "work/harness/ysmp/wine_fox_01_taisho_maid",
+ "compile": {
+  "skipped": true,
+  "mxc": "samples/mxc-all/wine_fox_01_taisho_maid.mxc",
+  "size": 1546432,
+  "sha256": "813e25e85af91f1a8639c29a5f4ee24289ff1095a225e3b2645de8d55e5ff76e"
+ },
+ "decode": {
+  "mxc": "samples/mxc-all/wine_fox_01_taisho_maid.mxc",
+  "size": 1546432,
+  "summary": "Wine Fox（酒狐）",
+  "containerId": "ab94f98d6d5e08461fce059dd208b8e426016a13cec75a200e11b14e7561fef0",
+  "targets": {
+   "player": {
+    "kind": "player",
+    "programs": 862,
+    "decoded": 862,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 195,
+     "arm": 16
+    },
+    "anims": 6,
+    "controllers": 1,
+    "physics": null,
+    "user_functions": 0
+   },
+   "projectile/0000": {
+    "kind": "projectile",
+    "programs": 1,
+    "decoded": 1,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 15
+    },
+    "anims": 1,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 0
+   },
+   "projectile/0001": {
+    "kind": "projectile",
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 1
+    },
+    "anims": 0,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 0
+   },
+   "vehicle/0000": {
+    "kind": "vehicle",
+    "programs": 9,
+    "decoded": 9,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 89
+    },
+    "anims": 1,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 0
+   },
+   "vehicle/0001": {
+    "kind": "vehicle",
+    "programs": 9,
+    "decoded": 9,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 89
+    },
+    "anims": 1,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 0
+   },
+   "vehicle/0002": {
+    "kind": "vehicle",
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 7
+    },
+    "anims": 0,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 0
+   },
+   "vehicle/0003": {
+    "kind": "vehicle",
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 4
+    },
+    "anims": 0,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 0
+   }
+  },
+  "programs": 881,
+  "decoded": 881,
+  "failed": 0,
+  "errors": [],
+  "opcodes": {
+   "Assignment": 222,
+   "Binary": 1619,
+   "Bool": 194,
+   "Coalesce": 1,
+   "Conditional": 328,
+   "F32": 2685,
+   "String": 98,
+   "Symbol": 1961,
+   "Unary": 563,
+   "Unset": 20
+  },
+  "physics": {},
+  "user_functions": [],
+  "controllers": {},
+  "animation_controllers": 1,
+  "model_data_targets": 7
+ },
+ "ysmp": {
+  "ok": true,
+  "ms": 544,
+  "out_dir": "work/harness/ysmp/wine_fox_01_taisho_maid",
+  "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  46 files: models 8, animations 9, textures 10, sounds 5, controller 1, avatar 10, lang 2\n  Time      0.52s\n  Speed     1.9 files/s, 2.86 MB/s\n  Output    ./work/harness/ysmp/wine_fox_01_taisho_maid\n",
+  "stderr_tail": "YSMParser 0.4.1\n\n  Input     ./work/harness/ysmp-in-978miqgm\n  Output    ./work/harness/ysmp/wine_fox_01_taisho_maid\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_01_taisho_maid.mxc  v4    1.47 MB    0.50s\n        parse 0.21s | export 0.26s | container 0.1.2-unstable, schema mixel/character, 58 chunks\n        46 files: models 8, animations 9, textures 10, sounds 5, controller 1, avatar 10, lang 2\n",
+  "project_dir": "work/harness/ysmp/wine_fox_01_taisho_maid/wine_fox_01_taisho_maid",
+  "project_name": "wine_fox_01_taisho_maid",
+  "files": 46,
+  "models": 8
+ },
+ "compare": {
+  "geometries": {
+   "arm.json": {
+    "src_bones": 16,
+    "rec_bones": 16,
+    "common_names": 16,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 16,
+    "pivot_match_0.02": 16,
+    "rot_match_0.5deg": 16,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 16,
+    "src_cubes": 36,
+    "rec_cubes": 36,
+    "cube_origin_hit_0.1": 14,
+    "cube_size_hit_0.1": 22,
+    "cube_rotation_hit_0.1": 36,
+    "cube_uv_hit_0.1": 2,
+    "uv_comparable": 2,
+    "src_uv_per_face_cubes": 2,
+    "src_uv_box_uv_cubes": 34,
+    "src_rotated_cubes": 22
+   },
+   "arrow.json": {
+    "src_bones": 15,
+    "rec_bones": 15,
+    "common_names": 15,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 15,
+    "pivot_match_0.02": 15,
+    "rot_match_0.5deg": 15,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 15,
+    "src_cubes": 53,
+    "rec_cubes": 53,
+    "cube_origin_hit_0.1": 11,
+    "cube_size_hit_0.1": 46,
+    "cube_rotation_hit_0.1": 51,
+    "cube_uv_hit_0.1": 51,
+    "uv_comparable": 53,
+    "src_uv_per_face_cubes": 53,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 47
+   },
+   "boat.json": {
+    "src_bones": 4,
+    "rec_bones": 4,
+    "common_names": 4,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 4,
+    "pivot_match_0.02": 4,
+    "rot_match_0.5deg": 4,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 4,
+    "src_cubes": 32,
+    "rec_cubes": 32,
+    "cube_origin_hit_0.1": 11,
+    "cube_size_hit_0.1": 20,
+    "cube_rotation_hit_0.1": 28,
+    "cube_uv_hit_0.1": 28,
+    "uv_comparable": 32,
+    "src_uv_per_face_cubes": 32,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 23
+   },
+   "horse.json": {
+    "note": "no source file with same name"
+   },
+   "main.json": {
+    "src_bones": 195,
+    "rec_bones": 195,
+    "common_names": 195,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 195,
+    "pivot_match_0.02": 195,
+    "rot_match_0.5deg": 195,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 195,
+    "src_cubes": 490,
+    "rec_cubes": 490,
+    "cube_origin_hit_0.1": 89,
+    "cube_size_hit_0.1": 272,
+    "cube_rotation_hit_0.1": 444,
+    "cube_uv_hit_0.1": 2,
+    "uv_comparable": 2,
+    "src_uv_per_face_cubes": 2,
+    "src_uv_box_uv_cubes": 488,
+    "src_rotated_cubes": 375
+   },
+   "minecart.json": {
+    "src_bones": 7,
+    "rec_bones": 7,
+    "common_names": 7,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 7,
+    "pivot_match_0.02": 7,
+    "rot_match_0.5deg": 7,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 7,
+    "src_cubes": 133,
+    "rec_cubes": 133,
+    "cube_origin_hit_0.1": 30,
+    "cube_size_hit_0.1": 133,
+    "cube_rotation_hit_0.1": 80,
+    "cube_uv_hit_0.1": 42,
+    "uv_comparable": 133,
+    "src_uv_per_face_cubes": 133,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 115
+   },
+   "mule.json": {
+    "note": "no source file with same name"
+   },
+   "trident.json": {
+    "src_bones": 1,
+    "rec_bones": 1,
+    "common_names": 1,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 1,
+    "pivot_match_0.02": 1,
+    "rot_match_0.5deg": 1,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 1,
+    "src_cubes": 9,
+    "rec_cubes": 9,
+    "cube_origin_hit_0.1": 3,
+    "cube_size_hit_0.1": 7,
+    "cube_rotation_hit_0.1": 9,
+    "cube_uv_hit_0.1": 9,
+    "uv_comparable": 9,
+    "src_uv_per_face_cubes": 9,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 5
+   }
+  },
+  "totals": {
+   "src_bones": 238,
+   "common_names": 238,
+   "parent_match": 238,
+   "pivot_match": 238,
+   "rot_match": 238,
+   "src_cubes": 753,
+   "rec_cubes": 753,
+   "cube_origin_hit": 158,
+   "cube_size_hit": 500,
+   "cube_rotation_hit": 648,
+   "cube_uv_hit": 134,
+   "uv_comparable": 231,
+   "src_uv_box_uv_cubes": 522,
+   "bone_cube_count_match": 238
+  },
+  "textures": {
+   "ysm_json": true,
+   "referenced": 2,
+   "missing": []
+  }
+ }
+}

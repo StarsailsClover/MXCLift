@@ -1,0 +1,1714 @@
+{
+  "meta": {
+    "generated_at": "2026-12-21 13:41:54 +0800",
+    "root": ".",
+    "source_root": "work/models/assets/ysm/builtin/wine_fox",
+    "total": 22,
+    "success": 22,
+    "failed": 0,
+    "total_size_bytes": 19171933,
+    "official_jar": "samples/ysm-3.0-snap2-forge+mc1.20.1.jar",
+    "native": "work/native/META-INF/native/libysm.so"
+  },
+  "determinism": {
+    "01_taisho_maid": {
+      "existing_mxc": "samples/mxc/wine_fox_01_taisho_maid.mxc",
+      "existing_sha256": "813e25e85af91f1a8639c29a5f4ee24289ff1095a225e3b2645de8d55e5ff76e",
+      "rebuilt_sha256": "813e25e85af91f1a8639c29a5f4ee24289ff1095a225e3b2645de8d55e5ff76e",
+      "byte_identical": true,
+      "note": null
+    },
+    "07_jk": {
+      "existing_mxc": "samples/mxc/wine_fox_07_jk.mxc",
+      "existing_sha256": "2243781953181f924985567e171caafd5203964eae4bc8849f3c009af9c0c948",
+      "rebuilt_sha256": "2243781953181f924985567e171caafd5203964eae4bc8849f3c009af9c0c948",
+      "byte_identical": true,
+      "note": null
+    },
+    "22_elf": {
+      "existing_mxc": "samples/mxc/wine_fox_22_elf.mxc",
+      "existing_sha256": "cccff62080258d3e573a8d251d027eac7e3994c1c29b9d9faf195741e96feef4",
+      "rebuilt_sha256": "cccff62080258d3e573a8d251d027eac7e3994c1c29b9d9faf195741e96feef4",
+      "byte_identical": true,
+      "note": null
+    }
+  },
+  "models": [
+    {
+      "subdir": "01_taisho_maid",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/01_taisho_maid",
+      "mxc_path": "samples/mxc-all/wine_fox_01_taisho_maid.mxc",
+      "size_bytes": 1546432,
+      "sha256": "813e25e85af91f1a8639c29a5f4ee24289ff1095a225e3b2645de8d55e5ff76e",
+      "modelId": "hash:d7f5dcab932774001381895f52936b455c67b77a5df907574d86660ef7550dd2",
+      "staged": "./work/mxc-all-tmp/01_taisho_maid/deece7580686eaae141f11ee0b5cfe6b08e0b66bc6019d7c461e62376e83133c.mxc",
+      "elapsed_ms": 5195,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:39:59] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:d7f5dcab932774001381895f52936b455c67b77a5df907574d86660ef7550dd2",
+        "staged=./work/mxc-all-tmp/01_taisho_maid/deece7580686eaae141f11ee0b5cfe6b08e0b66bc6019d7c461e62376e83133c.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=5195"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [
+          "controller/wine_fox.animation_controllers.json"
+        ],
+        "controller_refs": [
+          "controller/wine_fox.animation_controllers.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 58,
+        "blob_count": 56,
+        "render_targets": 7,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 2,
+          "vehicle": 4
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin",
+              "skin_white"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:arrow"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "projectile/0001",
+            "kind": "projectile",
+            "match": [
+              "minecraft:trident"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0000",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:horse"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0001",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:mule"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0002",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:minecart"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0003",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:boat"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "02_new_year",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/02_new_year",
+      "mxc_path": "samples/mxc-all/wine_fox_02_new_year.mxc",
+      "size_bytes": 122153,
+      "sha256": "4637d9a73d320a12ae962803bf2304c396ff6a0336bd3f9de4b41d6700466d0a",
+      "modelId": "hash:1abad85310e7cc12b19bb0652a5424877b619d6ae5bc388910e1dfe7ae90aa36",
+      "staged": "./work/mxc-all-tmp/02_new_year/d9c347859abe9f6450e3989db0457d9fb27c20e9afd54d74461f9a0371d43a4a.mxc",
+      "elapsed_ms": 3575,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:05] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:1abad85310e7cc12b19bb0652a5424877b619d6ae5bc388910e1dfe7ae90aa36",
+        "staged=./work/mxc-all-tmp/02_new_year/d9c347859abe9f6450e3989db0457d9fb27c20e9afd54d74461f9a0371d43a4a.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=3575"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 7,
+        "blob_count": 5,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "03_astronaut",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/03_astronaut",
+      "mxc_path": "samples/mxc-all/wine_fox_03_astronaut.mxc",
+      "size_bytes": 135470,
+      "sha256": "367ecb2aef8f56c8a4e6e7d8529d32cfd3204517280b5460a2a166767898c9c3",
+      "modelId": "hash:f8a9fb21860bdcd4943dbcad3a9fe8c0f2264ce161b4a242db24975631d4c463",
+      "staged": "./work/mxc-all-tmp/03_astronaut/0756cb075feffd6908b0fd5795d52545a018cf9152aaad61597dede79a0564b6.mxc",
+      "elapsed_ms": 3319,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:10] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:f8a9fb21860bdcd4943dbcad3a9fe8c0f2264ce161b4a242db24975631d4c463",
+        "staged=./work/mxc-all-tmp/03_astronaut/0756cb075feffd6908b0fd5795d52545a018cf9152aaad61597dede79a0564b6.mxc",
+        "diagnostics=0",
+        "ms=3319"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [
+          "controller/controller.json"
+        ],
+        "controller_refs": [
+          "controller/controller.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 9,
+        "blob_count": 7,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "04_kongfu",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/04_kongfu",
+      "mxc_path": "samples/mxc-all/wine_fox_04_kongfu.mxc",
+      "size_bytes": 186009,
+      "sha256": "84077bf710d7b08b6e115aa49db54c5c43700f46d8c5b24174998c2e005d2fff",
+      "modelId": "hash:e7139bdbde8f8b272b00b166f851ea926cf77e4373afc83e31094d9b1c0df0ec",
+      "staged": "./work/mxc-all-tmp/04_kongfu/ace022a86bca825108331994e1d203125017ecc4c3d56b2f3e46ef7d7e8332c3.mxc",
+      "elapsed_ms": 3523,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:14] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:e7139bdbde8f8b272b00b166f851ea926cf77e4373afc83e31094d9b1c0df0ec",
+        "staged=./work/mxc-all-tmp/04_kongfu/ace022a86bca825108331994e1d203125017ecc4c3d56b2f3e46ef7d7e8332c3.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=3523"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 11,
+        "blob_count": 9,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "yellow",
+              "red_more",
+              "default_red",
+              "black",
+              "default",
+              "red"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "05_magical",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/05_magical",
+      "mxc_path": "samples/mxc-all/wine_fox_05_magical.mxc",
+      "size_bytes": 262879,
+      "sha256": "39edd7bf0177bb80d008db5e899bf14ef8cf211e6d0e9a26c3f9651e4dbc001a",
+      "modelId": "hash:411bcada9a6309a957143a88f8aa8668c8aff91c68e5a550dd9d4504a174746a",
+      "staged": "./work/mxc-all-tmp/05_magical/d0da79c80cad0af628cecc847eb456e80b5d2c0a5913d9452b7c4aed5c443804.mxc",
+      "elapsed_ms": 3837,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:18] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:411bcada9a6309a957143a88f8aa8668c8aff91c68e5a550dd9d4504a174746a",
+        "staged=./work/mxc-all-tmp/05_magical/d0da79c80cad0af628cecc847eb456e80b5d2c0a5913d9452b7c4aed5c443804.mxc",
+        "diagnostics=0",
+        "ms=3837"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [
+          "controller/wine_fox.animation_controllers.json"
+        ],
+        "controller_refs": [
+          "controller/wine_fox.animation_controllers.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 12,
+        "blob_count": 10,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "water",
+              "blood",
+              "flower",
+              "winefox",
+              "ice",
+              "magic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "06_hanfu",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/06_hanfu",
+      "mxc_path": "samples/mxc-all/wine_fox_06_hanfu.mxc",
+      "size_bytes": 152776,
+      "sha256": "09390c54592ddd8c44f50cd5f341cb5c6f2759bfe0c1f817be93b6db6c58eab0",
+      "modelId": "hash:196d390040052a3657b848315eaccd956fa62f37348b37bb1f1f62bcbc10206f",
+      "staged": "./work/mxc-all-tmp/06_hanfu/08c211c5336e268b5f8a4bf16aa9c736fa833070ab5b0917b5b78172d2bd51f6.mxc",
+      "elapsed_ms": 3453,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:22] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:196d390040052a3657b848315eaccd956fa62f37348b37bb1f1f62bcbc10206f",
+        "staged=./work/mxc-all-tmp/06_hanfu/08c211c5336e268b5f8a4bf16aa9c736fa833070ab5b0917b5b78172d2bd51f6.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=3453"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 6,
+        "blob_count": 4,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "07_jk",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/07_jk",
+      "mxc_path": "samples/mxc-all/wine_fox_07_jk.mxc",
+      "size_bytes": 830266,
+      "sha256": "2243781953181f924985567e171caafd5203964eae4bc8849f3c009af9c0c948",
+      "modelId": "hash:346b6d2d7c31c3ef9a1df9bb92545a04258ae0bb0d0d6e5399fbec0d80ccc68b",
+      "staged": "./work/mxc-all-tmp/07_jk/aca2f9feedb0cb4399b1a9a4a771c5f644ca7b4422e07c46268eeb9acd5f8933.mxc",
+      "elapsed_ms": 5833,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:27] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:346b6d2d7c31c3ef9a1df9bb92545a04258ae0bb0d0d6e5399fbec0d80ccc68b",
+        "staged=./work/mxc-all-tmp/07_jk/aca2f9feedb0cb4399b1a9a4a771c5f644ca7b4422e07c46268eeb9acd5f8933.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=5833"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 23,
+        "blob_count": 21,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "08_sta",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/08_sta",
+      "mxc_path": "samples/mxc-all/wine_fox_08_sta.mxc",
+      "size_bytes": 1352564,
+      "sha256": "c564b1d55718cc81535ff5c0d04c138eef2a53fdf3309729c466ed6e3d12ca34",
+      "modelId": "hash:9d2674fc84d815d5805658a543772a6e4ab47b7d996241a359600acf0d8efd60",
+      "staged": "./work/mxc-all-tmp/08_sta/345f3bf9437681511388f20cb13373a48e345cbf1bead83ec1d6fbdb3bfe5fcb.mxc",
+      "elapsed_ms": 5478,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:33] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:9d2674fc84d815d5805658a543772a6e4ab47b7d996241a359600acf0d8efd60",
+        "staged=./work/mxc-all-tmp/08_sta/345f3bf9437681511388f20cb13373a48e345cbf1bead83ec1d6fbdb3bfe5fcb.mxc",
+        "diagnostics=0",
+        "ms=5478"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [
+          "controller/main.animation_controllers.json"
+        ],
+        "controller_refs": [
+          "controller/main.animation_controllers.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 25,
+        "blob_count": 23,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "texture"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "09_hailuo",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/09_hailuo",
+      "mxc_path": "samples/mxc-all/wine_fox_09_hailuo.mxc",
+      "size_bytes": 148347,
+      "sha256": "7677690dda53ede251d0cedd34d3d3f951cdb86523f83912ddd664d8269132b0",
+      "modelId": "hash:fddf0a425ae4fce197b2d4f2917720db6a7e5b477d3e0117aad3ae14bc36abb6",
+      "staged": "./work/mxc-all-tmp/09_hailuo/733cfb976728667ef510423bbf6cf50aea4a0d86969a1e517111fb3dd6e6d1a0.mxc",
+      "elapsed_ms": 3207,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:40] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:fddf0a425ae4fce197b2d4f2917720db6a7e5b477d3e0117aad3ae14bc36abb6",
+        "staged=./work/mxc-all-tmp/09_hailuo/733cfb976728667ef510423bbf6cf50aea4a0d86969a1e517111fb3dd6e6d1a0.mxc",
+        "diagnostics=0",
+        "ms=3207"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 9,
+        "blob_count": 7,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "texture"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "10_zhiban",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/10_zhiban",
+      "mxc_path": "samples/mxc-all/wine_fox_10_zhiban.mxc",
+      "size_bytes": 192541,
+      "sha256": "0d5bac465364a81c463910fcfa428e85c9e8458e8f1844bea238a8121d2c0bf4",
+      "modelId": "hash:e2aafc30396cfc835b06e8ac3c165778900f301567a6604e0da7512558e97816",
+      "staged": "./work/mxc-all-tmp/10_zhiban/a64d2a2808cda1f81afe38fa4c5294a7a7701f9072ed1225048a7d59693e6aba.mxc",
+      "elapsed_ms": 3113,
+      "diagnostics_count": 10,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=234, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=245, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=256, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=267, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=278, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=300, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=311, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=322, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=333, sourceOffset=18, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=344, sourceOffset=18, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:44] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:e2aafc30396cfc835b06e8ac3c165778900f301567a6604e0da7512558e97816",
+        "staged=./work/mxc-all-tmp/10_zhiban/a64d2a2808cda1f81afe38fa4c5294a7a7701f9072ed1225048a7d59693e6aba.mxc",
+        "diagnostics=10",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=234, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=245, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=256, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=267, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=278, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=300, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=311, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=322, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=333, sourceOffset=18, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/timeline/0], segmentIndex=344, sourceOffset=18, detail=expected ';' or end of source]]",
+        "ms=3113"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 7,
+        "blob_count": 5,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "11_salesperson",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/11_salesperson",
+      "mxc_path": "samples/mxc-all/wine_fox_11_salesperson.mxc",
+      "size_bytes": 104409,
+      "sha256": "f3a8dc39bbe7bf6b42745c3758f4ed0670f891a3464b4f272417b59e516c0aee",
+      "modelId": "hash:f2fc1079cf5b7b3fc4fe5a9f41238d2d9dfa67454058b27bbbdf07846c6a3178",
+      "staged": "./work/mxc-all-tmp/11_salesperson/5bb01d0079e30a6b4af79880ed0b22668936505679870f3646328c9f7492b044.mxc",
+      "elapsed_ms": 3530,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:48] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:f2fc1079cf5b7b3fc4fe5a9f41238d2d9dfa67454058b27bbbdf07846c6a3178",
+        "staged=./work/mxc-all-tmp/11_salesperson/5bb01d0079e30a6b4af79880ed0b22668936505679870f3646328c9f7492b044.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=3530"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 9,
+        "blob_count": 7,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "blue",
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "12_little",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/12_little",
+      "mxc_path": "samples/mxc-all/wine_fox_12_little.mxc",
+      "size_bytes": 141056,
+      "sha256": "4e62ceb17b3d8b67601df23515e9ca4658b3c41cea8b76d463497f33d9807396",
+      "modelId": "hash:2c9a7c7bc75ca16cd08868082b77af351cb201d4cffd3625aa15ed1bfc59f133",
+      "staged": "./work/mxc-all-tmp/12_little/1e4148d10d5e06e13412380d6d97fb7d0f9bc4d48ad0b8c35e800b32a5e75a3b.mxc",
+      "elapsed_ms": 3397,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:52] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:2c9a7c7bc75ca16cd08868082b77af351cb201d4cffd3625aa15ed1bfc59f133",
+        "staged=./work/mxc-all-tmp/12_little/1e4148d10d5e06e13412380d6d97fb7d0f9bc4d48ad0b8c35e800b32a5e75a3b.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=3397"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 10,
+        "blob_count": 8,
+        "render_targets": 2,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:arrow"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "13_matured",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/13_matured",
+      "mxc_path": "samples/mxc-all/wine_fox_13_matured.mxc",
+      "size_bytes": 475902,
+      "sha256": "632c04acfb7178c5497fdeefabe88b490ccfa139c9b16ba7cfa4ca328c023469",
+      "modelId": "hash:76afb570bdd88363d4376d424b5b5c6281322771741fdaea56571e1dbc4762e1",
+      "staged": "./work/mxc-all-tmp/13_matured/b5d79c932641462bbf2f564c19ebcfb9309fd3a04befdb7519ca4577f39d73bb.mxc",
+      "elapsed_ms": 4481,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:40:56] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:76afb570bdd88363d4376d424b5b5c6281322771741fdaea56571e1dbc4762e1",
+        "staged=./work/mxc-all-tmp/13_matured/b5d79c932641462bbf2f564c19ebcfb9309fd3a04befdb7519ca4577f39d73bb.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=4481"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 6,
+        "blob_count": 4,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "14_momo",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/14_momo",
+      "mxc_path": "samples/mxc-all/wine_fox_14_momo.mxc",
+      "size_bytes": 3412582,
+      "sha256": "fdf800abc5f7db7259b1249dd55ab7917599b7c5449faf270c1dc49b464b1145",
+      "modelId": "hash:9e807e3f3de953cd6661a4236c027364da1b171462b5952730c16846d4794389",
+      "staged": "./work/mxc-all-tmp/14_momo/088fa0149d8d7071649d2ead628f06040f2c9c440d4826fd196420339e155d2c.mxc",
+      "elapsed_ms": 7455,
+      "diagnostics_count": 5,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=controller%2Fparallel.animation_controllers.json/controller/player.parallel_3/state/default/transition/2], segmentIndex=0, sourceOffset=33, detail=only named symbols may be invoked]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:01] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:9e807e3f3de953cd6661a4236c027364da1b171462b5952730c16846d4794389",
+        "staged=./work/mxc-all-tmp/14_momo/088fa0149d8d7071649d2ead628f06040f2c9c440d4826fd196420339e155d2c.mxc",
+        "diagnostics=5",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=controller%2Fparallel.animation_controllers.json/controller/player.parallel_3/state/default/transition/2], segmentIndex=0, sourceOffset=33, detail=only named symbols may be invoked]]",
+        "ms=7455"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [
+          "controller/armor.animation_controllers.json",
+          "controller/parallel.animation_controllers.json"
+        ],
+        "controller_refs": [
+          "controller/parallel.animation_controllers.json",
+          "controller/armor.animation_controllers.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 85,
+        "blob_count": 83,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin_pink",
+              "skin_green"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "15_kluonoa",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/15_kluonoa",
+      "mxc_path": "samples/mxc-all/wine_fox_15_kluonoa.mxc",
+      "size_bytes": 1233477,
+      "sha256": "46a766aaaedffb510c9466c59a1c331dd83ddce261089c17fa4d650a4ec8d213",
+      "modelId": "hash:3d5d5cf04b080f2b6cf49f5dfad6f71c9e28a9179a4d08bbfab75ab6b3cd9386",
+      "staged": "./work/mxc-all-tmp/15_kluonoa/bdbc07127fa9b788867e5aca3c30fd104dbf246f61fd2b146e700d146d8c3f1b.mxc",
+      "elapsed_ms": 4542,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:09] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:3d5d5cf04b080f2b6cf49f5dfad6f71c9e28a9179a4d08bbfab75ab6b3cd9386",
+        "staged=./work/mxc-all-tmp/15_kluonoa/bdbc07127fa9b788867e5aca3c30fd104dbf246f61fd2b146e700d146d8c3f1b.mxc",
+        "diagnostics=0",
+        "ms=4542"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [
+          "functions/@player_ctrl_pre_main.molang",
+          "functions/car_stuff@player_ctrl_parallel_6.molang",
+          "functions/eventsubscriber@sync.molang",
+          "functions/halo_battery_indicator.molang"
+        ],
+        "molang_count": 4,
+        "controller_files": [
+          "controller/主动画修改.json",
+          "controller/并行动画修改.json",
+          "controller/车辆动画相关.json"
+        ],
+        "controller_refs": [
+          "controller/主动画修改.json",
+          "controller/并行动画修改.json",
+          "controller/车辆动画相关.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 42,
+        "blob_count": 40,
+        "render_targets": 1,
+        "kind_distribution": {
+          "player": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "texture"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "16_tactics",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/16_tactics",
+      "mxc_path": "samples/mxc-all/wine_fox_16_tactics.mxc",
+      "size_bytes": 1427914,
+      "sha256": "792edf7d593b58679688ba7b1081caaa74efc668ad0db71c77b777abbd5f68b7",
+      "modelId": "hash:e5c407bba6c1fb59e375a5127d487d9d825f3a91cbb2cef739087889947ffcb7",
+      "staged": "./work/mxc-all-tmp/16_tactics/93deccfa0c40b9d6ca4efca302a6df4030594293812c4b95213da8e7f565b991.mxc",
+      "elapsed_ms": 5016,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:15] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:e5c407bba6c1fb59e375a5127d487d9d825f3a91cbb2cef739087889947ffcb7",
+        "staged=./work/mxc-all-tmp/16_tactics/93deccfa0c40b9d6ca4efca302a6df4030594293812c4b95213da8e7f565b991.mxc",
+        "diagnostics=0",
+        "ms=5016"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [
+          "controller/animation_controllers.json",
+          "controller/wine_fox.animation_controllers.json"
+        ],
+        "controller_refs": [
+          "controller/wine_fox.animation_controllers.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 47,
+        "blob_count": 45,
+        "render_targets": 6,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 2,
+          "vehicle": 3
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "tactics"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:arrow"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "projectile/0001",
+            "kind": "projectile",
+            "match": [
+              "minecraft:trident"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0000",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:horse"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0001",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:minecart"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0002",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:boat"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "17_mini",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/17_mini",
+      "mxc_path": "samples/mxc-all/wine_fox_17_mini.mxc",
+      "size_bytes": 177940,
+      "sha256": "ec522a3f74f613b74893e49ba8573ef9f1f6a950b8e7077e7b7a4ec3d58e9853",
+      "modelId": "hash:d2be3ac5d410243481fab113cda69c0a80a4dd67ea1c499d4764cf7b42d38b23",
+      "staged": "./work/mxc-all-tmp/17_mini/32cdc116de1b8dc70ecd1258bcb852ac497903516e954aa50484d4a74bdddf81.mxc",
+      "elapsed_ms": 3595,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:21] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:d2be3ac5d410243481fab113cda69c0a80a4dd67ea1c499d4764cf7b42d38b23",
+        "staged=./work/mxc-all-tmp/17_mini/32cdc116de1b8dc70ecd1258bcb852ac497903516e954aa50484d4a74bdddf81.mxc",
+        "diagnostics=0",
+        "ms=3595"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 12,
+        "blob_count": 10,
+        "render_targets": 3,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 1,
+          "vehicle": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "texture"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:arrow"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0000",
+            "kind": "vehicle",
+            "match": [
+              "immersive_aircraft:biplane"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "18_wedding",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/18_wedding",
+      "mxc_path": "samples/mxc-all/wine_fox_18_wedding.mxc",
+      "size_bytes": 1779366,
+      "sha256": "ddf961d23550358ea1fe320004a335b1dcd760f78b178304855f522795399e5d",
+      "modelId": "hash:7815cc0b4823e357bf20791fe941aa06f023fb2b497091ae33801f26597c51de",
+      "staged": "./work/mxc-all-tmp/18_wedding/a489ecfd03e2a7055d229aefe78bdb2a013a4f4a777085b1467e0ba1bc88415e.mxc",
+      "elapsed_ms": 5382,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:25] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:7815cc0b4823e357bf20791fe941aa06f023fb2b497091ae33801f26597c51de",
+        "staged=./work/mxc-all-tmp/18_wedding/a489ecfd03e2a7055d229aefe78bdb2a013a4f4a777085b1467e0ba1bc88415e.mxc",
+        "diagnostics=0",
+        "ms=5382"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [
+          "functions/motorSynth.molang",
+          "functions/move@player_update.molang",
+          "functions/印度格挡（格挡连招控制器）@player_ctrl_use.molang",
+          "functions/更随机的眨眼@player_ctrl_pre_parallel_3.molang",
+          "functions/碰墙抬手@player_ctrl_parallel_5.molang",
+          "functions/碰墙抬手初始化@player_init.molang",
+          "functions/简单万用BC动画控制器@player_ctrl_swing.molang",
+          "functions/简单倒走动画@player_ctrl_main.molang",
+          "functions/随机眨眼初始化@player_init.molang"
+        ],
+        "molang_count": 9,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 48,
+        "blob_count": 46,
+        "render_targets": 4,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 1,
+          "vehicle": 2
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:arrow"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0000",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:horse"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0001",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:boat"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "19_nine_tailed",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/19_nine_tailed",
+      "mxc_path": "samples/mxc-all/wine_fox_19_nine_tailed.mxc",
+      "size_bytes": 1452076,
+      "sha256": "7fd4aa72a10c9784880b61fadac063f2d627b84b0038f86789a4b79aa823f2ed",
+      "modelId": "hash:7fa62bde88ba8fc8a7515892f2600dfca3892ec60f6976352f4df0f49166f468",
+      "staged": "./work/mxc-all-tmp/19_nine_tailed/4937c69221b7e30c0b11015f0f8f321694799dc09bc6e578972bd26d0adda544.mxc",
+      "elapsed_ms": 5067,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:32] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:7fa62bde88ba8fc8a7515892f2600dfca3892ec60f6976352f4df0f49166f468",
+        "staged=./work/mxc-all-tmp/19_nine_tailed/4937c69221b7e30c0b11015f0f8f321694799dc09bc6e578972bd26d0adda544.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=5067"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [
+          "controller/wine_fox.animation_controllers.json"
+        ],
+        "controller_refs": [
+          "controller/wine_fox.animation_controllers.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 55,
+        "blob_count": 53,
+        "render_targets": 6,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 2,
+          "vehicle": 3
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin",
+              "skin_white"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:arrow"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "projectile/0001",
+            "kind": "projectile",
+            "match": [
+              "minecraft:trident"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0000",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:horse"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0001",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:minecart"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "vehicle/0002",
+            "kind": "vehicle",
+            "match": [
+              "minecraft:boat"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "20_survivor",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/20_survivor",
+      "mxc_path": "samples/mxc-all/wine_fox_20_survivor.mxc",
+      "size_bytes": 895867,
+      "sha256": "2e9c5fbd33522b2d826eee3f826196b12b4d16657f01cd544e43fb847788dfc6",
+      "modelId": "hash:4c947ad130a291b136e97df85efd8ebc5d400dd4ec62a9329fec1f07cacebd2e",
+      "staged": "./work/mxc-all-tmp/20_survivor/68f7a8070e1b55b6a1469efe51319002e7749621c51556aa16a6df256a152892.mxc",
+      "elapsed_ms": 3874,
+      "diagnostics_count": 0,
+      "diagnostics": [],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:38] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:4c947ad130a291b136e97df85efd8ebc5d400dd4ec62a9329fec1f07cacebd2e",
+        "staged=./work/mxc-all-tmp/20_survivor/68f7a8070e1b55b6a1469efe51319002e7749621c51556aa16a6df256a152892.mxc",
+        "diagnostics=0",
+        "ms=3874"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [],
+        "controller_refs": []
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 22,
+        "blob_count": 20,
+        "render_targets": 2,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "mitao"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:trident"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "21_saint",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/21_saint",
+      "mxc_path": "samples/mxc-all/wine_fox_21_saint.mxc",
+      "size_bytes": 1634168,
+      "sha256": "e192868321fcd1647f93eb344d4124dd7abbf6d3e217d9d399bc54af712a6d4a",
+      "modelId": "hash:84ff05cd8f308f4a30e124cbbc670b5b7683f33c50d0f336910f438c7ed8aaed",
+      "staged": "./work/mxc-all-tmp/21_saint/1a4636961e12301249886577a414f067d3d73843cbfde0d3465e4f3e82bac292.mxc",
+      "elapsed_ms": 5757,
+      "diagnostics_count": 5,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/bone/ysmGlowHalo/position/0/pre/0], segmentIndex=0, sourceOffset=27, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:42] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:84ff05cd8f308f4a30e124cbbc670b5b7683f33c50d0f336910f438c7ed8aaed",
+        "staged=./work/mxc-all-tmp/21_saint/1a4636961e12301249886577a414f067d3d73843cbfde0d3465e4f3e82bac292.mxc",
+        "diagnostics=5",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Fmain.animation.json/animation/parallel0/bone/ysmGlowHalo/position/0/pre/0], segmentIndex=0, sourceOffset=27, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=5757"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [
+          "functions/ArrowShoot@player_ctrl_use.molang"
+        ],
+        "molang_count": 1,
+        "controller_files": [
+          "controller/attack_controllers.json",
+          "controller/wine_fox.animation_controllers.json"
+        ],
+        "controller_refs": [
+          "controller/wine_fox.animation_controllers.json",
+          "controller/attack_controllers.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 55,
+        "blob_count": 53,
+        "render_targets": 3,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 2
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin",
+              "skinBlack"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:arrow"
+            ],
+            "textures": [
+              "default"
+            ]
+          },
+          {
+            "id": "projectile/0001",
+            "kind": "projectile",
+            "match": [
+              "minecraft:trident"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "subdir": "22_elf",
+      "source_dir": "work/models/assets/ysm/builtin/wine_fox/22_elf",
+      "mxc_path": "samples/mxc-all/wine_fox_22_elf.mxc",
+      "size_bytes": 1507739,
+      "sha256": "cccff62080258d3e573a8d251d027eac7e3994c1c29b9d9faf195741e96feef4",
+      "modelId": "hash:be1fddaf8c71e287bf86bd306f113f89cb026e68560c429886389c567f5fd41f",
+      "staged": "./work/mxc-all-tmp/22_elf/9f9642e9325ffaddc409032497581392d16d074fb449dcdc5a8d531d214a86b1.mxc",
+      "elapsed_ms": 5062,
+      "diagnostics_count": 4,
+      "diagnostics": [
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]"
+      ],
+      "success": true,
+      "error": null,
+      "stdout_tail": [
+        "[13:41:49] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2",
+        "native loaded: ./work/native/META-INF/native/libysm.so",
+        "modelId=hash:be1fddaf8c71e287bf86bd306f113f89cb026e68560c429886389c567f5fd41f",
+        "staged=./work/mxc-all-tmp/22_elf/9f9642e9325ffaddc409032497581392d16d074fb449dcdc5a8d531d214a86b1.mxc",
+        "diagnostics=4",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:aim:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:fire:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "  diag: RawModelDiagnostic[kind=MOLANG_SYNTAX_DEGRADED, sourceFailure=SourceFailure[location=SourceLocation[value=animations%2Ftac.animation.json/animation/tac:hold:pistol/bone/Head/rotation/0/pre/0], segmentIndex=0, sourceOffset=29, detail=expected ';' or end of source]]",
+        "ms=5062"
+      ],
+      "stderr_tail": [
+        "SLF4J: No SLF4J providers were found.",
+        "SLF4J: Defaulting to no-operation (NOP) logger implementation",
+        "SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details."
+      ],
+      "source": {
+        "physics_flag": {},
+        "physics_files": [],
+        "molang_files": [],
+        "molang_count": 0,
+        "controller_files": [
+          "controller/wine_fox.animation_controllers.json"
+        ],
+        "controller_refs": [
+          "controller/wine_fox.animation_controllers.json"
+        ]
+      },
+      "container": {
+        "parse_error": null,
+        "chunk_count": 43,
+        "blob_count": 41,
+        "render_targets": 2,
+        "kind_distribution": {
+          "player": 1,
+          "projectile": 1
+        },
+        "targets": [
+          {
+            "id": "player",
+            "kind": "player",
+            "match": [],
+            "textures": [
+              "skin"
+            ]
+          },
+          {
+            "id": "projectile/0000",
+            "kind": "projectile",
+            "match": [
+              "minecraft:arrow"
+            ],
+            "textures": [
+              "default"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

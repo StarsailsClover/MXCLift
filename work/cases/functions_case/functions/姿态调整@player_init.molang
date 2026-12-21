@@ -1,0 +1,5 @@
+// 姿态调整@player_init.molang
+// 非标识符名（中文）用户函数：词法分析只接受 ASCII 标识符，因此无法从 Molang 调用；
+// 仅保留定义，验证非 ASCII 函数名在 StringData 中的落盘与解码（运行时按前缀哈希建符号）。
+v.pose_offset = args[1] * 0.5;
+return v.pose_offset;

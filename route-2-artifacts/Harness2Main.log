@@ -1,0 +1,3 @@
+===== Harness2Main =====
+[A] snapshot frozen: providers=0 functions=0 types=0
+[B] InterpreterEnvironment constructed: dev.semaweave.interpreter.InterpreterEnvironment

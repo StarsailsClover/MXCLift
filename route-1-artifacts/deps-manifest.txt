@@ -1,0 +1,21 @@
+Headless probe classpath resolution (Route 1 artifact)
+=====================================================
+Mod jar (own classes + relocated quickbuf/semaweave/janino/commons-compiler + intellij annotations + natives):
+  ../../../samples/ysm-3.0-snap2-forge+mc1.20.1.jar  (extracted to jar-extracted/)
+
+Fetched from Maven Central (repo1.maven.org) into libs/:
+  gson-2.10.1.jar              com.google.code.gson:gson:2.10.1
+  fastutil-8.5.9.jar           it.unimi.dsi:fastutil:8.5.9
+  commons-lang3-3.14.0.jar     org.apache.commons:commons-lang3:3.14.0
+  joml-1.10.5.jar              org.joml:joml:1.10.5  (version assumption; source imports org.joml.Vector2f/3f, Math)
+  snakeyaml-2.2.jar            org.yaml:snakeyaml:2.2
+  commons-compiler-3.1.12.jar  org.codehaus.janino:commons-compiler:3.1.12
+  maven-artifact-3.9.6.jar     org.apache.maven:maven-artifact:3.9.6  (supplies DefaultArtifactVersion)
+
+NOT available in this VM (next blockers, in observed order):
+  - net.minecraftforge.fml.config.IConfigSpec  (Forge config; pulled via YesSteveModel.ModContainer/ModConfig)
+  - net.minecraft.* / net.minecraftforge.* full classpath (Minecraft + Forge moddev)
+  - JNI native libysm.so registration (libysm.so present in jar, x86-64 ELF; expected UnsatisfiedLinkError once
+    parser reaches Image.probe / NativeBuffer / NativeArchive / Blake3)
+  - gson/fastutil/joml/commons-lang3/quickbuf are NOT bundled in the release mod jar; they are expected
+    from the Forge/Minecraft runtime classpath.

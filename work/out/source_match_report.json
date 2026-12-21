@@ -1,0 +1,30 @@
+[
+ {
+  "sample": "default",
+  "prog_count": 1388,
+  "exact_match_original": 1124,
+  "rate": 0.81,
+  "source_expr_pool": 516
+ },
+ {
+  "sample": "wine_fox_01_taisho_maid",
+  "prog_count": 846,
+  "exact_match_original": 470,
+  "rate": 0.556,
+  "source_expr_pool": 457
+ },
+ {
+  "sample": "wine_fox_07_jk",
+  "prog_count": 779,
+  "exact_match_original": 461,
+  "rate": 0.592,
+  "source_expr_pool": 440
+ },
+ {
+  "sample": "wine_fox_22_elf",
+  "prog_count": 1414,
+  "exact_match_original": 713,
+  "rate": 0.504,
+  "source_expr_pool": 618
+ }
+]

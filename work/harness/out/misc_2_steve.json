@@ -1,0 +1,138 @@
+{
+ "name": "misc_2_steve",
+ "src": "recon/ysm-src/src/main/resources/assets/ysm/builtin/misc/2_steve",
+ "mxc_path": "samples/mxc-misc/misc_2_steve.mxc",
+ "ysmp_out": "work/harness/ysmp/misc_2_steve",
+ "compile": {
+  "ok": true,
+  "ms": 3491,
+  "diagnostics": [],
+  "stdout": "[13:43:27] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: ./work/native/META-INF/native/libysm.so\nmodelId=hash:6ed0b78c6b00b108e395ebd7054a95ddd83b5d4ddd29cd51c7c8df5bd2dda8ee\nstaged=./work/harness/mxc-compile-ssjs1b65/5ea2b5b24522ff30da2a72b10f054fd2fd2e44e1bafc0daf91a54bafc6a949e7.mxc\ndiagnostics=0\nms=2892\nSLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n",
+  "modelId": "hash:6ed0b78c6b00b108e395ebd7054a95ddd83b5d4ddd29cd51c7c8df5bd2dda8ee",
+  "diagnostic_count": 0,
+  "mxc": "samples/mxc-misc/misc_2_steve.mxc",
+  "size": 48326,
+  "sha256": "f1a59dd81c944e207fe387243eeb5ed50ee4d574c928b5462ef8eea2a43496a1"
+ },
+ "decode": {
+  "mxc": "samples/mxc-misc/misc_2_steve.mxc",
+  "size": 48326,
+  "summary": "Steve （史蒂夫）",
+  "containerId": "0a00013b29280ae675d92e8eab846941d207eed50a7a6673b69f196ead8f221a",
+  "targets": {
+   "player": {
+    "kind": "player",
+    "programs": 315,
+    "decoded": 315,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 61,
+     "arm": 14
+    },
+    "anims": 2,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 0
+   }
+  },
+  "programs": 315,
+  "decoded": 315,
+  "failed": 0,
+  "errors": [],
+  "opcodes": {
+   "Binary": 652,
+   "Conditional": 49,
+   "F32": 659,
+   "Symbol": 426,
+   "Unary": 218
+  },
+  "physics": {},
+  "user_functions": [],
+  "controllers": {},
+  "animation_controllers": 0,
+  "model_data_targets": 1
+ },
+ "ysmp": {
+  "ok": true,
+  "ms": 141,
+  "out_dir": "work/harness/ysmp/misc_2_steve",
+  "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  11 files: models 2, animations 2, textures 1, avatar 3, lang 2\n  Time      0.12s\n  Speed     8.2 files/s, 387 KB/s\n  Output    ./work/harness/ysmp/misc_2_steve\n",
+  "stderr_tail": "YSMParser 0.4.1\n\n  Input     ./work/harness/ysmp-in-5lrsa1np\n  Output    ./work/harness/ysmp/misc_2_steve\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    misc_2_steve.mxc  v4    47.2 KB    0.11s\n        parse 0.03s | export 0.07s | container 0.1.2-unstable, schema mixel/character, 8 chunks\n        11 files: models 2, animations 2, textures 1, avatar 3, lang 2\n",
+  "project_dir": "work/harness/ysmp/misc_2_steve/misc_2_steve",
+  "project_name": "misc_2_steve",
+  "files": 11,
+  "models": 2
+ },
+ "compare": {
+  "geometries": {
+   "arm.json": {
+    "src_bones": 14,
+    "rec_bones": 14,
+    "common_names": 14,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 14,
+    "pivot_match_0.02": 14,
+    "rot_match_0.5deg": 14,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 14,
+    "src_cubes": 12,
+    "rec_cubes": 12,
+    "cube_origin_hit_0.1": 4,
+    "cube_size_hit_0.1": 4,
+    "cube_rotation_hit_0.1": 12,
+    "cube_uv_hit_0.1": 12,
+    "uv_comparable": 12,
+    "src_uv_per_face_cubes": 12,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 2
+   },
+   "main.json": {
+    "src_bones": 61,
+    "rec_bones": 61,
+    "common_names": 61,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 61,
+    "pivot_match_0.02": 61,
+    "rot_match_0.5deg": 61,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 61,
+    "src_cubes": 46,
+    "rec_cubes": 46,
+    "cube_origin_hit_0.1": 29,
+    "cube_size_hit_0.1": 30,
+    "cube_rotation_hit_0.1": 46,
+    "cube_uv_hit_0.1": 46,
+    "uv_comparable": 46,
+    "src_uv_per_face_cubes": 46,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 4
+   }
+  },
+  "totals": {
+   "src_bones": 75,
+   "common_names": 75,
+   "parent_match": 75,
+   "pivot_match": 75,
+   "rot_match": 75,
+   "src_cubes": 58,
+   "rec_cubes": 58,
+   "cube_origin_hit": 33,
+   "cube_size_hit": 34,
+   "cube_rotation_hit": 58,
+   "cube_uv_hit": 58,
+   "uv_comparable": 58,
+   "src_uv_box_uv_cubes": 0,
+   "bone_cube_count_match": 75
+  },
+  "textures": {
+   "ysm_json": true,
+   "referenced": 1,
+   "missing": []
+  }
+ }
+}

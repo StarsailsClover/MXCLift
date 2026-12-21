@@ -1,0 +1,4 @@
+===== Harness3Main =====
+[1] encoded payloadBytes=13
+[2] prepared program: dev.semaweave.interpreter.InterpreterProgram warnings=0
+[3] executeFloat result = 3.0

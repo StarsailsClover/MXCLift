@@ -1,0 +1,20 @@
+[
+ {
+  "name": "physics_case",
+  "src": "work/cases/physics_case",
+  "mxc": "samples/mxc-cases/physics_case.mxc",
+  "ysmp_out": "work/harness/ysmp/physics_case"
+ },
+ {
+  "name": "functions_case",
+  "src": "work/cases/functions_case",
+  "mxc": "samples/mxc-cases/functions_case.mxc",
+  "ysmp_out": "work/harness/ysmp/functions_case"
+ },
+ {
+  "name": "controller_case",
+  "src": "work/cases/controller_case",
+  "mxc": "samples/mxc-cases/controller_case.mxc",
+  "ysmp_out": "work/harness/ysmp/controller_case"
+ }
+]

@@ -1,0 +1,9 @@
+[13:43:27] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2
+native loaded: ./work/native/META-INF/native/libysm.so
+modelId=hash:6ed0b78c6b00b108e395ebd7054a95ddd83b5d4ddd29cd51c7c8df5bd2dda8ee
+staged=./work/harness/mxc-compile-ssjs1b65/5ea2b5b24522ff30da2a72b10f054fd2fd2e44e1bafc0daf91a54bafc6a949e7.mxc
+diagnostics=0
+ms=2892
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.

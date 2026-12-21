@@ -1,0 +1,138 @@
+{
+ "name": "wine_fox_14_momo",
+ "src": "work/models/assets/ysm/builtin/wine_fox/14_momo",
+ "mxc_path": "samples/mxc-all/wine_fox_14_momo.mxc",
+ "ysmp_out": "work/harness/ysmp/wine_fox_14_momo",
+ "compile": {
+  "skipped": true,
+  "mxc": "samples/mxc-all/wine_fox_14_momo.mxc",
+  "size": 3412582,
+  "sha256": "fdf800abc5f7db7259b1249dd55ab7917599b7c5449faf270c1dc49b464b1145"
+ },
+ "decode": {
+  "mxc": "samples/mxc-all/wine_fox_14_momo.mxc",
+  "size": 3412582,
+  "summary": "MoMo Wine Fox",
+  "containerId": "bbae686a7c3074f3a1db0a480f32de6919f1990a6cdd30aa0e84f291c5e601bf",
+  "targets": {
+   "player": {
+    "kind": "player",
+    "programs": 1092,
+    "decoded": 1092,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 300,
+     "arm": 13
+    },
+    "anims": 6,
+    "controllers": 2,
+    "physics": null,
+    "user_functions": 0
+   }
+  },
+  "programs": 1092,
+  "decoded": 1092,
+  "failed": 0,
+  "errors": [],
+  "opcodes": {
+   "Assignment": 307,
+   "Binary": 1683,
+   "Bool": 233,
+   "Coalesce": 9,
+   "Conditional": 408,
+   "F32": 2947,
+   "String": 120,
+   "Symbol": 2177,
+   "Unary": 562,
+   "Unset": 19
+  },
+  "physics": {},
+  "user_functions": [],
+  "controllers": {},
+  "animation_controllers": 2,
+  "model_data_targets": 1
+ },
+ "ysmp": {
+  "ok": true,
+  "ms": 358,
+  "out_dir": "work/harness/ysmp/wine_fox_14_momo",
+  "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  21 files: models 2, animations 6, textures 2, sounds 4, controller 2, avatar 2, lang 2\n  Time      0.33s\n  Speed     3.0 files/s, 9.75 MB/s\n  Output    ./work/harness/ysmp/wine_fox_14_momo\n",
+  "stderr_tail": "YSMParser 0.4.1\n\n  Input     ./work/harness/ysmp-in-22s_h6na\n  Output    ./work/harness/ysmp/wine_fox_14_momo\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_14_momo.mxc  v4    3.25 MB    0.33s\n        parse 0.15s | export 0.15s | container 0.1.2-unstable, schema mixel/character, 85 chunks\n        21 files: models 2, animations 6, textures 2, sounds 4, controller 2, avatar 2, lang 2\n",
+  "project_dir": "work/harness/ysmp/wine_fox_14_momo/wine_fox_14_momo",
+  "project_name": "wine_fox_14_momo",
+  "files": 21,
+  "models": 2
+ },
+ "compare": {
+  "geometries": {
+   "arm.json": {
+    "src_bones": 13,
+    "rec_bones": 13,
+    "common_names": 13,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 13,
+    "pivot_match_0.02": 13,
+    "rot_match_0.5deg": 13,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 13,
+    "src_cubes": 34,
+    "rec_cubes": 34,
+    "cube_origin_hit_0.1": 14,
+    "cube_size_hit_0.1": 22,
+    "cube_rotation_hit_0.1": 34,
+    "cube_uv_hit_0.1": 0,
+    "uv_comparable": 0,
+    "src_uv_per_face_cubes": 0,
+    "src_uv_box_uv_cubes": 34,
+    "src_rotated_cubes": 22
+   },
+   "main.json": {
+    "src_bones": 300,
+    "rec_bones": 300,
+    "common_names": 300,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 300,
+    "pivot_match_0.02": 300,
+    "rot_match_0.5deg": 300,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 300,
+    "src_cubes": 523,
+    "rec_cubes": 523,
+    "cube_origin_hit_0.1": 122,
+    "cube_size_hit_0.1": 329,
+    "cube_rotation_hit_0.1": 479,
+    "cube_uv_hit_0.1": 66,
+    "uv_comparable": 66,
+    "src_uv_per_face_cubes": 66,
+    "src_uv_box_uv_cubes": 457,
+    "src_rotated_cubes": 371
+   }
+  },
+  "totals": {
+   "src_bones": 313,
+   "common_names": 313,
+   "parent_match": 313,
+   "pivot_match": 313,
+   "rot_match": 313,
+   "src_cubes": 557,
+   "rec_cubes": 557,
+   "cube_origin_hit": 136,
+   "cube_size_hit": 351,
+   "cube_rotation_hit": 513,
+   "cube_uv_hit": 66,
+   "uv_comparable": 66,
+   "src_uv_box_uv_cubes": 491,
+   "bone_cube_count_match": 313
+  },
+  "textures": {
+   "ysm_json": true,
+   "referenced": 2,
+   "missing": []
+  }
+ }
+}

@@ -1,0 +1,5 @@
+// @player_init.molang
+// 非标识符名（以 @ 开头）用户函数：按前端规则无法被 fn.<name>(...) 调用，
+// 此处仅作为定义保留，验证哈希/重命名路径下的函数体落盘与解码。
+v.init_flag = 1;
+return v.init_flag;

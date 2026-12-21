@@ -1,0 +1,343 @@
+{
+  "engine": "semaweave-engine-0.1.0-SNAPSHOT",
+  "codec": "PortableProgramCodecs.v1",
+  "mode": "reencode",
+  "results": [
+    {
+      "id": "article_sample",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010b090705010f5f5f79736d5f726f616d696e675f610001000000000b09070501027761000100000040010000803f04010000803f",
+      "reencodedHex": "010b090705010f5f5f79736d5f726f616d696e675f610001000000000b09070501027761000100000040010000803f04010000803f"
+    },
+    {
+      "id": "add_mul",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0109090501016100090b05010162000100000040",
+      "reencodedHex": "0109090501016100090b05010162000100000040"
+    },
+    {
+      "id": "sin_compare",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010b09050503086d6174683a73696e0101090b05030f71756572793a616e696d5f74696d6500010000b442010000003f010000803f0100000000",
+      "reencodedHex": "010b09050503086d6174683a73696e0101090b05030f71756572793a616e696d5f74696d6500010000b442010000003f010000803f0100000000"
+    },
+    {
+      "id": "unary_neg",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0108020501016100",
+      "reencodedHex": "0108020501016100"
+    },
+    {
+      "id": "unary_not",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0108010501016200",
+      "reencodedHex": "0108010501016200"
+    },
+    {
+      "id": "unary_pos",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0108030501016300",
+      "reencodedHex": "0108030501016300"
+    },
+    {
+      "id": "member_nested",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0105010f5f5f79736d5f726f616d696e675f7800",
+      "reencodedHex": "0105010f5f5f79736d5f726f616d696e675f7800"
+    },
+    {
+      "id": "index",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01070501016100050308676c6f62616c3a6200",
+      "reencodedHex": "01070501016100050308676c6f62616c3a6200"
+    },
+    {
+      "id": "ternary",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010b09050501016100010000803f01000000400100004040",
+      "reencodedHex": "010b09050501016100010000803f01000000400100004040"
+    },
+    {
+      "id": "ternary_open",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010b09050501016100010000803f010000004004",
+      "reencodedHex": "010b09050501016100010000803f010000004004"
+    },
+    {
+      "id": "assign",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010c0501016100010000a040",
+      "reencodedHex": "010c0501016100010000a040"
+    },
+    {
+      "id": "block",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010d020c0501016100010000803f0c05010162000100000040",
+      "reencodedHex": "010d020c0501016100010000803f0c05010162000100000040"
+    },
+    {
+      "id": "loop",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010f01000020410d010c05030d79736d2e636f6e746578743a7800090905030d79736d2e636f6e746578743a7800010000803f",
+      "reencodedHex": "010f01000020410d010c05030d79736d2e636f6e746578743a7800090905030d79736d2e636f6e746578743a7800010000803f"
+    },
+    {
+      "id": "foreach",
+      "ok": true,
+      "stable": true,
+      "originalHex": "011002046974656d0501046c697374000d010c05030d79736d2e636f6e746578743a79000502046974656d00",
+      "reencodedHex": "011002046974656d0501046c697374000d010c05030d79736d2e636f6e746578743a79000502046974656d00"
+    },
+    {
+      "id": "fn_call",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0105041579736d2e757365722d66756e6374696f6e3a666f6f0102010000803f0100000040",
+      "reencodedHex": "0105041579736d2e757365722d66756e6374696f6e3a666f6f0102010000803f0100000040"
+    },
+    {
+      "id": "ext_call",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0105030a6d6174683a636c616d70010305030b71756572793a7370656564000100000000010000803f",
+      "reencodedHex": "0105030a6d6174683a636c616d70010305030b71756572793a7370656564000100000000010000803f"
+    },
+    {
+      "id": "coalesce",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010a05030771756572793a61000501016200",
+      "reencodedHex": "010a05030771756572793a61000501016200"
+    },
+    {
+      "id": "arrow",
+      "ok": true,
+      "stable": true,
+      "originalHex": "011105010161000501016200",
+      "reencodedHex": "011105010161000501016200"
+    },
+    {
+      "id": "bool_true",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010201",
+      "reencodedHex": "010201"
+    },
+    {
+      "id": "bool_false",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010200",
+      "reencodedHex": "010200"
+    },
+    {
+      "id": "string_lit",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01030568656c6c6f",
+      "reencodedHex": "01030568656c6c6f"
+    },
+    {
+      "id": "null_lit",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0104",
+      "reencodedHex": "0104"
+    },
+    {
+      "id": "logic_and_or",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0109020901090305010161000501016200090305010162000501016300090605010164000100000000",
+      "reencodedHex": "0109020901090305010161000501016200090305010162000501016300090605010164000100000000"
+    },
+    {
+      "id": "assign_member",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010c0605010161000162010000803f",
+      "reencodedHex": "010c0605010161000162010000803f"
+    },
+    {
+      "id": "assign_index",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010c07050101610001000000000100000040",
+      "reencodedHex": "010c07050101610001000000000100000040"
+    },
+    {
+      "id": "local_assign",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010c050203746d70000100004040",
+      "reencodedHex": "010c050203746d70000100004040"
+    },
+    {
+      "id": "ext_context",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0105030d79736d2e636f6e746578743a7800",
+      "reencodedHex": "0105030d79736d2e636f6e746578743a7800"
+    },
+    {
+      "id": "ext_query",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0105030f71756572793a7961775f737065656400",
+      "reencodedHex": "0105030f71756572793a7961775f737065656400"
+    },
+    {
+      "id": "ext_ysm",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0105031079736d3a7365636f6e645f6f7264657200",
+      "reencodedHex": "0105031079736d3a7365636f6e645f6f7264657200"
+    },
+    {
+      "id": "neq",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01090805010161000501016200",
+      "reencodedHex": "01090805010161000501016200"
+    },
+    {
+      "id": "sub_left_assoc",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01090a090a050101610005010162000501016300",
+      "reencodedHex": "01090a090a050101610005010162000501016300"
+    },
+    {
+      "id": "division",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01090c05010161000501016200",
+      "reencodedHex": "01090c05010161000501016200"
+    },
+    {
+      "id": "math_pi",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0101db0f4940",
+      "reencodedHex": "0101db0f4940"
+    },
+    {
+      "id": "eq_string",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01090705030a71756572793a6e616d6500030178",
+      "reencodedHex": "01090705030a71756572793a6e616d6500030178"
+    },
+    {
+      "id": "return_instr",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010e0101010000803f",
+      "reencodedHex": "010e0101010000803f"
+    },
+    {
+      "id": "break_instr",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010e02",
+      "reencodedHex": "010e02"
+    },
+    {
+      "id": "continue_instr",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010e03",
+      "reencodedHex": "010e03"
+    },
+    {
+      "id": "multi_stmt",
+      "ok": true,
+      "stable": true,
+      "originalHex": "030c0501016100010000803f0c050101620009090501016100010000803f0b09050501016200010000000001000000400100000000",
+      "reencodedHex": "030c0501016100010000803f0c050101620009090501016100010000803f0b09050501016200010000000001000000400100000000"
+    },
+    {
+      "id": "nested_ternary",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010b05010161000b0501016200010000803f01000000400100004040",
+      "reencodedHex": "010b05010161000b0501016200010000803f01000000400100004040"
+    },
+    {
+      "id": "neg_mul",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01090b080205010161000501016200",
+      "reencodedHex": "01090b080205010161000501016200"
+    },
+    {
+      "id": "math_abs",
+      "ok": true,
+      "stable": true,
+      "originalHex": "0112010108020100006040",
+      "reencodedHex": "0112010108020100006040"
+    },
+    {
+      "id": "math_clamp",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01120203013333333f0100000000010000803f",
+      "reencodedHex": "01120203013333333f0100000000010000803f"
+    },
+    {
+      "id": "math_sin_deg",
+      "ok": true,
+      "stable": true,
+      "originalHex": "01120d01090b05030f71756572793a616e696d5f74696d6500010000b442",
+      "reencodedHex": "01120d01090b05030f71756572793a616e696d5f74696d6500010000b442"
+    },
+    {
+      "id": "math_lerp",
+      "ok": true,
+      "stable": true,
+      "originalHex": "011206030100000000010000803f010000003f",
+      "reencodedHex": "011206030100000000010000803f010000003f"
+    },
+    {
+      "id": "synthetic_foreach",
+      "ok": true,
+      "stable": true,
+      "originalHex": "011002046974656d0501046c697374000502046974656d00",
+      "reencodedHex": "011002046974656d0501046c697374000502046974656d00"
+    },
+    {
+      "id": "with_context",
+      "ok": true,
+      "stable": true,
+      "originalHex": "011105010161000501016200",
+      "reencodedHex": "011105010161000501016200"
+    },
+    {
+      "id": "control_return",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010e0101010000803f",
+      "reencodedHex": "010e0101010000803f"
+    },
+    {
+      "id": "control_break",
+      "ok": true,
+      "stable": true,
+      "originalHex": "010e02",
+      "reencodedHex": "010e02"
+    }
+  ]
+}

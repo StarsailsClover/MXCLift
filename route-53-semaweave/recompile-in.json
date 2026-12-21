@@ -1,0 +1,242 @@
+[
+  {
+    "id": "article_sample",
+    "source": "v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "add_mul",
+    "source": "v.a + v.b * 2",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "sin_compare",
+    "source": "math.sin(q.anim_time * 90) > 0.5 ? 1 : 0",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "unary_neg",
+    "source": "-v.a",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "unary_not",
+    "source": "!v.b",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "unary_pos",
+    "source": "+v.c",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "member_nested",
+    "source": "v.roaming.x",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "index",
+    "source": "v.a[b]",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "ternary",
+    "source": "v.a > 1 ? 2 : 3",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "ternary_open",
+    "source": "v.a > 1 ? 2",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "assign",
+    "source": "v.a = 5",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "block",
+    "source": "{v.a = 1; v.b = 2;}",
+    "mode": "INSTRUCTION"
+  },
+  {
+    "id": "loop",
+    "source": "loop(10, {c.x = c.x + 1;})",
+    "mode": "INSTRUCTION"
+  },
+  {
+    "id": "foreach",
+    "source": "for_each(t.item, v.list, {c.y = t.item;})",
+    "mode": "INSTRUCTION"
+  },
+  {
+    "id": "fn_call",
+    "source": "fn.foo(1, 2)",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "ext_call",
+    "source": "math.clamp(q.speed, 0, 1)",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "coalesce",
+    "source": "q.a ?? v.b",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "arrow",
+    "source": "v.a->v.b",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "bool_true",
+    "source": "true",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "bool_false",
+    "source": "false",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "string_lit",
+    "source": "'hello'",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "null_lit",
+    "source": "null",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "logic_and_or",
+    "source": "v.a < v.b && v.b < v.c || v.d >= 0",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "assign_member",
+    "source": "v.a.b = 1",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "assign_index",
+    "source": "v.a[0] = 2",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "local_assign",
+    "source": "t.tmp = 3",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "ext_context",
+    "source": "c.x",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "ext_query",
+    "source": "q.yaw_speed",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "ext_ysm",
+    "source": "ysm.second_order",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "neq",
+    "source": "v.a != v.b",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "sub_left_assoc",
+    "source": "v.a - v.b - v.c",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "division",
+    "source": "v.a / v.b",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "math_pi",
+    "source": "3.14159274",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "eq_string",
+    "source": "q.name == 'x'",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "return_instr",
+    "source": "return 1",
+    "mode": "INSTRUCTION"
+  },
+  {
+    "id": "break_instr",
+    "source": "break",
+    "mode": "INSTRUCTION"
+  },
+  {
+    "id": "continue_instr",
+    "source": "continue",
+    "mode": "INSTRUCTION"
+  },
+  {
+    "id": "multi_stmt",
+    "source": " v.a = 1; v.b = v.a + 1; v.b > 0 ? 2 : 0;",
+    "mode": "INSTRUCTION"
+  },
+  {
+    "id": "nested_ternary",
+    "source": "v.a ? v.b ? 1 : 2 : 3",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "neg_mul",
+    "source": "-v.a * v.b",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "math_abs",
+    "source": "math.abs(-3.5)",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "math_clamp",
+    "source": "math.clamp(0.699999988, 0, 1)",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "math_sin_deg",
+    "source": "math.sin(q.anim_time * 90)",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "math_lerp",
+    "source": "math.lerp(0, 1, 0.5)",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "synthetic_foreach",
+    "source": "for_each(t.item, v.list, t.item)",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "with_context",
+    "source": "v.a->v.b",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "control_return",
+    "source": "return 1",
+    "mode": "EXPRESSION"
+  },
+  {
+    "id": "control_break",
+    "source": "break",
+    "mode": "EXPRESSION"
+  }
+]

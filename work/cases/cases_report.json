@@ -1,0 +1,380 @@
+{
+  "cases": {
+    "physics_case": {
+      "source_dir": "./work/cases/physics_case",
+      "mxc": "./samples/mxc-cases/physics_case.mxc",
+      "modelId": "hash:43e9ee6ec5af44c1265e2fdbf2954a7e349376ecd3716bd656da1d9482ea69b5",
+      "size_bytes": 368082,
+      "sha256": "d2234260b022d6bc4804dcd9bfb431d7fcbe723379a01854199af4c4d72fd076",
+      "compile": {
+        "status": "ok",
+        "diagnostics": 0,
+        "ms": 4171
+      },
+      "decode": {
+        "player_blob_id": 3,
+        "player_blob_top_fields": {
+          "1": 2,
+          "2": 12
+        },
+        "physics_map_keys": [],
+        "physics_main_present": false,
+        "baseline_geo_models": [
+          "main",
+          "arm"
+        ],
+        "baseline_animation_files": [
+          "slashblade",
+          "carryon",
+          "tac",
+          "parcool",
+          "fp_arm",
+          "immersive_melodies",
+          "tlm",
+          "arm",
+          "extra",
+          "main",
+          "swem",
+          "irons_spell_books"
+        ]
+      },
+      "planned_source_physics": {
+        "rigid_bodies": 3,
+        "joints": 2,
+        "distance_joints": 1,
+        "molang_source_count": 3,
+        "molang_sources": [
+          {
+            "location": "rigid_bodies[pendulum_head]",
+            "field": "linear_damping",
+            "expression": "0.05 + 0.01 * math.sin(query.anim_time * 60)"
+          },
+          {
+            "location": "distance_joints[head_distance_link]",
+            "field": "min_distance",
+            "expression": "0.1"
+          },
+          {
+            "location": "distance_joints[head_distance_link]",
+            "field": "max_distance",
+            "expression": "0.55"
+          }
+        ],
+        "bodies": [
+          {
+            "name": "anchor_torso",
+            "mode": "MODE_0_BONE",
+            "shape": "NONE",
+            "bone": "UpperBody"
+          },
+          {
+            "name": "pendulum_head",
+            "mode": "MODE_1_PHYSICS",
+            "shape": "SPHERE",
+            "bone": "Head"
+          },
+          {
+            "name": "hanging_capsule",
+            "mode": "MODE_1_PHYSICS",
+            "shape": "CAPSULE",
+            "bone": "LeftArm"
+          }
+        ]
+      },
+      "evidence": [
+        "编译日志 diagnostics=0（见 work/cases/logs/physics_case.log）。",
+        "解码 player ModelData blob 的顶层 proto 字段仅含 1(geo_models)、2(animation_files)；无字段 4(physics)。",
+        "samples/ysm-3.0-snap2-forge+mc1.20.1.jar 内 PlayerModelFiles.class 只有 model/animation/animationControllers/texture/soundPath，无 physics 字段；ModelDataProto.class 只有 geoModels/animationFiles/animationControllers 三个 map，无 physics map；jar 内不存在 PhysicsModelProto/PhysicsRigidBodyProto 等序列化类。",
+        "结论：该快照编译链不读取 files.player.physics、也不落盘物理定义；源 physics/main.json 按 PhysicsRawParser 接受字段与 PhysicsDefinitionValidator 约束构造，但负载未进入 .mxc，physics 端到端解码在本链上无法验证。"
+      ]
+    },
+    "functions_case": {
+      "source_dir": "./work/cases/functions_case",
+      "mxc": "./samples/mxc-cases/functions_case.mxc",
+      "modelId": "hash:02a2b3dfad05e82cacb7a38127b4a64692b4861f07620077017604e419953eb1",
+      "size_bytes": 368362,
+      "sha256": "7cefd1e6990b292d75634fdbdc9da4c81bc8a2f39a7cfd55b6d605559c16c22e",
+      "compile": {
+        "status": "ok",
+        "diagnostics": 0,
+        "ms": 4000
+      },
+      "decode": {
+        "user_function_count": 3,
+        "callable_ascii_identifiers": [
+          "my_func"
+        ],
+        "non_callable_names": [
+          "@player_init",
+          "姿态调整@player_init"
+        ],
+        "functions": [
+          {
+            "name": "@player_init",
+            "body_format": 1,
+            "body_bytecode_len": 36,
+            "decompiled": "v.init_flag = 1; return v.init_flag;",
+            "decode_error": null,
+            "source_molang": "// @player_init.molang\n// 非标识符名（以 @ 开头）用户函数：按前端规则无法被 fn.<name>(...) 调用，\n// 此处仅作为定义保留，验证哈希/重命名路径下的函数体落盘与解码。\nv.init_flag = 1;\nreturn v.init_flag;\n",
+            "normalized_match": true
+          },
+          {
+            "name": "my_func",
+            "body_format": 1,
+            "body_bytecode_len": 59,
+            "decompiled": "v.func_sum = args[0] + args[1]; return v.func_sum;",
+            "decode_error": null,
+            "source_molang": "// my_func.molang\n// 普通 ASCII 标识符用户函数：接收两个参数，求和后写到 v.func_sum 并返回。\nv.func_sum = args[0] + args[1];\nreturn v.func_sum;\n",
+            "normalized_match": true
+          },
+          {
+            "name": "姿态调整@player_init",
+            "body_format": 1,
+            "body_bytecode_len": 56,
+            "decompiled": "v.pose_offset = args[1] * 0.5; return v.pose_offset;",
+            "decode_error": null,
+            "source_molang": "// 姿态调整@player_init.molang\n// 非标识符名（中文）用户函数：词法分析只接受 ASCII 标识符，因此无法从 Molang 调用；\n// 仅保留定义，验证非 ASCII 函数名在 StringData 中的落盘与解码（运行时按前缀哈希建符号）。\nv.pose_offset = args[1] * 0.5;\nreturn v.pose_offset;\n",
+            "normalized_match": true
+          }
+        ],
+        "animation_fn_calls": [
+          {
+            "animation_file": "extra",
+            "animation": "func_probe",
+            "bytecode_len": 165,
+            "decompiled": "v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v.roaming.func_result, 1);",
+            "decode_error": null
+          }
+        ]
+      },
+      "notes": [
+        "前端词法分析只接受 ASCII 标识符；以 @ 开头或含中文的函数名无法被 fn.<name>(...) 调用，仅作为定义落盘（运行时按前缀哈希建符号，见 MolangNames.userFunctionSymbol / InterpretedExpressionPrograms.callableSymbol）。",
+        "whitelist PLAYER_MAIN_ANIMATION_TYPES 之外的自定义 animation 文件不会被汇编；fn 调用挂在被白名单收录的 extra 动画时间线指令中。"
+      ]
+    },
+    "controller_case": {
+      "source_dir": "./work/cases/controller_case",
+      "mxc": "./samples/mxc-cases/controller_case.mxc",
+      "modelId": "hash:788c85227cda2e2fee9fab19084bf231f7da5479bb78ebcddbb0c7397162b5ef",
+      "size_bytes": 368449,
+      "sha256": "a71ad2f1b14fadd68d82fdf9867cca7c0d927f4fdfb9929236b4fc94b5bd84ac",
+      "compile": {
+        "status": "ok",
+        "diagnostics": 0,
+        "ms": 3964
+      },
+      "decode": {
+        "controller_file_count": 1,
+        "controllers": [
+          {
+            "controller_file": "case_demo.animation_controllers",
+            "name": "player.case_demo",
+            "default_state": "default",
+            "state_count": 3,
+            "states": [
+              {
+                "name": "alert",
+                "animations": [
+                  {
+                    "name": "walk",
+                    "condition": "ctrl.playing_extra_animation;",
+                    "bytecode_len": 33,
+                    "decode_error": null
+                  },
+                  {
+                    "name": "idle",
+                    "condition": "true;",
+                    "bytecode_len": 3,
+                    "decode_error": null
+                  }
+                ],
+                "transitions": [
+                  {
+                    "dst": "default",
+                    "condition": "q.all_animations_finished || !q.is_sneaking;",
+                    "bytecode_len": 59,
+                    "decode_error": null
+                  }
+                ],
+                "on_entry": [
+                  {
+                    "condition": "v.roaming.ctrl_state = 1; v.roaming.alert = 1;",
+                    "bytecode_len": 64,
+                    "decode_error": null
+                  }
+                ],
+                "on_exit": [
+                  {
+                    "condition": "v.roaming.alert = 0;",
+                    "bytecode_len": 30,
+                    "decode_error": null
+                  }
+                ],
+                "sound_effects": [
+                  "def1"
+                ],
+                "blend_transition": {
+                  "linear_length": null,
+                  "points": [
+                    [
+                      0.5,
+                      1.0
+                    ]
+                  ]
+                }
+              },
+              {
+                "name": "default",
+                "animations": [
+                  {
+                    "name": "idle",
+                    "condition": "true;",
+                    "bytecode_len": 3,
+                    "decode_error": null
+                  }
+                ],
+                "transitions": [
+                  {
+                    "dst": "alert",
+                    "condition": "q.is_sneaking && ctrl.idle && !ctrl.playing_extra_animation;",
+                    "bytecode_len": 73,
+                    "decode_error": null
+                  },
+                  {
+                    "dst": "relaxed",
+                    "condition": "v.roaming.next_pose == 2 && ctrl.idle && !ctrl.playing_extra_animation;",
+                    "bytecode_len": 86,
+                    "decode_error": null
+                  }
+                ],
+                "on_entry": [
+                  {
+                    "condition": "v.roaming.ctrl_state = 0; v.roaming.alert = 0;",
+                    "bytecode_len": 64,
+                    "decode_error": null
+                  }
+                ],
+                "on_exit": [],
+                "sound_effects": [],
+                "blend_transition": {
+                  "linear_length": 0.25,
+                  "points": []
+                }
+              },
+              {
+                "name": "relaxed",
+                "animations": [
+                  {
+                    "name": "idle",
+                    "condition": "true;",
+                    "bytecode_len": 3,
+                    "decode_error": null
+                  }
+                ],
+                "transitions": [
+                  {
+                    "dst": "default",
+                    "condition": "q.all_animations_finished || v.roaming.next_pose != 2;",
+                    "bytecode_len": 70,
+                    "decode_error": null
+                  }
+                ],
+                "on_entry": [
+                  {
+                    "condition": "v.roaming.ctrl_state = 2;",
+                    "bytecode_len": 35,
+                    "decode_error": null
+                  }
+                ],
+                "on_exit": [],
+                "sound_effects": [],
+                "blend_transition": {
+                  "linear_length": 0.4000000059604645,
+                  "points": []
+                }
+              }
+            ]
+          }
+        ],
+        "program_counts": {
+          "on_entry": 3,
+          "on_exit": 1,
+          "transitions": 4,
+          "animations": 4
+        },
+        "programs_decoded_ok": 12,
+        "programs_failed": 0,
+        "examples": [
+          {
+            "state": "alert",
+            "kind": "animation",
+            "animation": "walk",
+            "molang": "ctrl.playing_extra_animation;"
+          },
+          {
+            "state": "alert",
+            "kind": "animation",
+            "animation": "idle",
+            "molang": "true;"
+          },
+          {
+            "state": "alert",
+            "kind": "transition",
+            "dst": "default",
+            "molang": "q.all_animations_finished || !q.is_sneaking;"
+          },
+          {
+            "state": "alert",
+            "kind": "on_entry",
+            "molang": "v.roaming.ctrl_state = 1; v.roaming.alert = 1;"
+          },
+          {
+            "state": "alert",
+            "kind": "on_exit",
+            "molang": "v.roaming.alert = 0;"
+          },
+          {
+            "state": "default",
+            "kind": "animation",
+            "animation": "idle",
+            "molang": "true;"
+          },
+          {
+            "state": "default",
+            "kind": "transition",
+            "dst": "alert",
+            "molang": "q.is_sneaking && ctrl.idle && !ctrl.playing_extra_animation;"
+          },
+          {
+            "state": "default",
+            "kind": "transition",
+            "dst": "relaxed",
+            "molang": "v.roaming.next_pose == 2 && ctrl.idle && !ctrl.playing_extra_animation;"
+          },
+          {
+            "state": "default",
+            "kind": "on_entry",
+            "molang": "v.roaming.ctrl_state = 0; v.roaming.alert = 0;"
+          },
+          {
+            "state": "relaxed",
+            "kind": "animation",
+            "animation": "idle",
+            "molang": "true;"
+          },
+          {
+            "state": "relaxed",
+            "kind": "transition",
+            "dst": "default",
+            "molang": "q.all_animations_finished || v.roaming.next_pose != 2;"
+          },
+          {
+            "state": "relaxed",
+            "kind": "on_entry",
+            "molang": "v.roaming.ctrl_state = 2;"
+          }
+        ]
+      }
+    }
+  }
+}

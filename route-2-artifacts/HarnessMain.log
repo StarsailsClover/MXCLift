@@ -1,0 +1,34 @@
+===== HarnessMain =====
+[1] codec=dev.semaweave.program.PortableProgramV1Codec
+[2] encoded formatId=1 payloadBytes=21
+    hex=01 0b 09 07 05 01 02 77 61 00 01 00 00 00 40 01 00 00 80 3f 04
+[3] decoded roots=1
+Conditional
+  Binary operator=EQ
+    Symbol ref=SymbolRef[domain=INSTANCE, name=wa] accessForm=READ
+    F32 rawBits=1073741824
+  F32 rawBits=1065353216
+  Unset
+[4] canonicalZero formatId=1 payloadBytes=6
+    decoded roots=1
+[5] corrupt payload rejected: dev.semaweave.program.ProgramStructuralException : INVALID_BOOL at payload offset 2
+[6] ProgramNode record types on classpath:
+    WithContext(ProgramNode subject, ProgramNode body)
+    ForEach(SymbolRef local, ProgramNode iterable, ProgramNode body)
+    Loop(ProgramNode count, ProgramNode body)
+    Control(ControlOperator operator, Optional value)
+    Block(List children)
+    Assignment(ProgramNode target, ProgramNode value)
+    Conditional(ProgramNode condition, ProgramNode ifTrue, ProgramNode ifFalse)
+    Coalesce(ProgramNode left, ProgramNode right)
+    Math(MathOperator operator, List arguments)
+    Binary(BinaryOperator operator, ProgramNode left, ProgramNode right)
+    Unary(UnaryOperator operator, ProgramNode operand)
+    Index(ProgramNode target, ProgramNode index)
+    Member(ProgramNode target, String member)
+    Symbol(SymbolRef ref, AccessForm accessForm, List arguments)
+    Unset()
+    StringLiteral(String value)
+    Bool(boolean value)
+    F32(int rawBits)
+    SymbolRef(SymbolDomain domain, String name)

@@ -1,0 +1,30 @@
+[
+ {
+  "name": "default",
+  "src": "work/models/assets/ysm/builtin/default",
+  "mxc": "samples/mxc/default.mxc",
+  "ysmp_out": "work/ysmp-out/default",
+  "skip_ysmp": true
+ },
+ {
+  "name": "wine_fox_01_taisho_maid",
+  "src": "work/models/assets/ysm/builtin/wine_fox/01_taisho_maid",
+  "mxc": "samples/mxc/wine_fox_01_taisho_maid.mxc",
+  "ysmp_out": "work/ysmp-out/wine_fox_01_taisho_maid",
+  "skip_ysmp": true
+ },
+ {
+  "name": "wine_fox_07_jk",
+  "src": "work/models/assets/ysm/builtin/wine_fox/07_jk",
+  "mxc": "samples/mxc/wine_fox_07_jk.mxc",
+  "ysmp_out": "work/ysmp-out/wine_fox_07_jk",
+  "skip_ysmp": true
+ },
+ {
+  "name": "wine_fox_22_elf",
+  "src": "work/models/assets/ysm/builtin/wine_fox/22_elf",
+  "mxc": "samples/mxc/wine_fox_22_elf.mxc",
+  "ysmp_out": "work/ysmp-out/wine_fox_22_elf",
+  "skip_ysmp": true
+ }
+]

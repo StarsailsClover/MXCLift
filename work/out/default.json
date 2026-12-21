@@ -1,0 +1,480 @@
+{
+  "container": {
+    "summary": "Default",
+    "header": {
+      "headerSize": 64,
+      "version": "0.1.2-unstable",
+      "qualifier": "unstable",
+      "schema": "mixel/character",
+      "schemaPropertyCount": 4,
+      "chunkCount": 28,
+      "propertyDataSize": 130,
+      "chunkTableSize": 1619,
+      "chunkDataOffset": 1831
+    },
+    "properties": {
+      "0": "0.1.2-unstable",
+      "2": "hash:dab790f5bf1f0b9013b47f6b3544d23326dc11718e115cf5936dc42b9d8fe305",
+      "1": "Yes Steve Model(ysm) vdev",
+      "3": "(unsigned)"
+    },
+    "verification": {
+      "encoding": "BLAKE3",
+      "containerId": "6605eaf18152155fb4e887e08e84244d4f03af8445889276517e634b20c7e722",
+      "signLength": 0,
+      "ok": true
+    },
+    "size": 368082
+  },
+  "chunks": [
+    {
+      "type": "verification",
+      "encoding": "BLAKE3",
+      "size": 34,
+      "decodeSize": 0,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 1831,
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "type": "manifest",
+      "encoding": "",
+      "size": 5201,
+      "decodeSize": 0,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 1865,
+      "hash": "5978569f99d3a08a41b6440cf62fe1f6bd7bb081b4889b781ba5de5f11758d03"
+    },
+    {
+      "type": "blob-1",
+      "encoding": "WEBP",
+      "size": 2240,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 7066,
+      "hash": "2ade2d61288b6e98e78093bb55f6f78afc66f125b94971c2022c0f751281d0be"
+    },
+    {
+      "type": "blob-2",
+      "encoding": "WEBP",
+      "size": 2214,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 9306,
+      "hash": "2e80ab095231f79edb8704c0797b764ae36119e91c1e3f5779e4621c1ef8b315"
+    },
+    {
+      "type": "blob-3",
+      "encoding": "zstd",
+      "size": 269138,
+      "decodeSize": 1577352,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 11520,
+      "hash": "3ba1b35d77ea995a8da4eae22203e7c6f54a3eeca45146c05ac2378cf56e760d"
+    },
+    {
+      "type": "blob-4",
+      "encoding": "WEBP",
+      "size": 148,
+      "decodeSize": 3407962,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 280658,
+      "hash": "9629c28619fb1806fe45aecf060fa73d66eafbe4b48b75e010f01e519fe468b7"
+    },
+    {
+      "type": "blob-5",
+      "encoding": "WEBP",
+      "size": 576,
+      "decodeSize": 3407962,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 280806,
+      "hash": "49164f22fff0dabc96a70b43ae49d61a40126ee142eb34d5578ad0e8b19719d7"
+    },
+    {
+      "type": "blob-6",
+      "encoding": "AVIF",
+      "size": 4668,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 281382,
+      "hash": "cc91e03c60338a076acb7692c7883d3ed6e4f839802b4e8704e5d5dc8b811794"
+    },
+    {
+      "type": "blob-7",
+      "encoding": "AVIF",
+      "size": 5668,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 286050,
+      "hash": "c009a69df261a8bc6fb306998e23f835f56ee74dceded8a7d4757e8b34748511"
+    },
+    {
+      "type": "blob-8",
+      "encoding": "AVIF",
+      "size": 3032,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 291718,
+      "hash": "4236510d78c174ef3e55ea66f2f6527702763906827fc79ffc2c532035df4e62"
+    },
+    {
+      "type": "blob-9",
+      "encoding": "AVIF",
+      "size": 4748,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 294750,
+      "hash": "90de11c3deca630becc56fc50aa2b77beeadd9dd23404d256b8f1ad6089f81c0"
+    },
+    {
+      "type": "blob-10",
+      "encoding": "WEBP",
+      "size": 2076,
+      "decodeSize": 4194368,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 299498,
+      "hash": "7f3fe1fe3d535a9457d1f2dfccdcd4de7f643f0fb27fd439e4ff0406841cff74"
+    },
+    {
+      "type": "blob-11",
+      "encoding": "JPEG",
+      "size": 38813,
+      "decodeSize": 41943680,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 301574,
+      "hash": "1c64144faea39b667b428766dbf9f2f7b0670ec76f82c95c0d3aa1a9442e58bc"
+    },
+    {
+      "type": "blob-12",
+      "encoding": "zstd",
+      "size": 2887,
+      "decodeSize": 11472,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 340387,
+      "hash": "38055f6fab738279a29f482c73d7e0e27674a9dd9f7c869e3aaae9d304b90b46"
+    },
+    {
+      "type": "blob-13",
+      "encoding": "WEBP",
+      "size": 854,
+      "decodeSize": 4194368,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 343274,
+      "hash": "3b761de9c4d625ae71acbc2fb55639d2a4f038a906172c35ffa7d2cc5be97a0e"
+    },
+    {
+      "type": "blob-14",
+      "encoding": "zstd",
+      "size": 973,
+      "decodeSize": 3801,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 344128,
+      "hash": "37f03575d5ccc02aa118069b3a5393d9376d786ac5f81ce5d769357c3632b3a6"
+    },
+    {
+      "type": "blob-15",
+      "encoding": "WEBP",
+      "size": 196,
+      "decodeSize": 2097184,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 345101,
+      "hash": "9b3659658df328391a9f7c85fbc2606e251c4ade71372a5b6c506235509223b9"
+    },
+    {
+      "type": "blob-16",
+      "encoding": "zstd",
+      "size": 445,
+      "decodeSize": 1764,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 345297,
+      "hash": "dc174f2656cec242b69f33b62cd3c1a8ff57264ac5f916bbda3daa77af57878d"
+    },
+    {
+      "type": "blob-17",
+      "encoding": "WEBP",
+      "size": 154,
+      "decodeSize": 1048592,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 345742,
+      "hash": "c8875373318fe79f09c0f02d7686d840c3bc45f3fd13a6c9862361ca87e878df"
+    },
+    {
+      "type": "blob-18",
+      "encoding": "zstd",
+      "size": 2518,
+      "decodeSize": 11857,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 345896,
+      "hash": "e216d1221e64a2ba41d9340d2ebf4728caa50cc6601f458f675ab0bec1e8356e"
+    },
+    {
+      "type": "blob-19",
+      "encoding": "WEBP",
+      "size": 378,
+      "decodeSize": 4194368,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 348414,
+      "hash": "8b8eeec1bbb18624a60e2e574178a614e23ccf5a9368d8bceb2d93e0c67971f6"
+    },
+    {
+      "type": "blob-20",
+      "encoding": "zstd",
+      "size": 6316,
+      "decodeSize": 29641,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 348792,
+      "hash": "b6f84084fcb5829fa0e32c7708f24a2c41f11210676aa5dbcae4fc15151821ef"
+    },
+    {
+      "type": "blob-21",
+      "encoding": "WEBP",
+      "size": 1774,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 355108,
+      "hash": "db7364584988ab59772dda85fdd1b8fbd80cd64575b28221d6d00849668f8cba"
+    },
+    {
+      "type": "blob-22",
+      "encoding": "zstd",
+      "size": 6903,
+      "decodeSize": 32911,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 356882,
+      "hash": "4e21550c6d7dacae51f7d23fb3b00f6861fcd138d55ce9f19f04d1f580fa1fa4"
+    },
+    {
+      "type": "blob-23",
+      "encoding": "WEBP",
+      "size": 1774,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 363785,
+      "hash": "db7364584988ab59772dda85fdd1b8fbd80cd64575b28221d6d00849668f8cba"
+    },
+    {
+      "type": "blob-24",
+      "encoding": "zstd",
+      "size": 1800,
+      "decodeSize": 9067,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 365559,
+      "hash": "e2096db67d3f7f8f8eecdab7481a8d6ccf0a40fe051f96b4b63855bd48b54716"
+    },
+    {
+      "type": "blob-25",
+      "encoding": "WEBP",
+      "size": 714,
+      "decodeSize": 8388736,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 367359,
+      "hash": "2a285c138acedae1e98d63a6cbbfe462e211a81005ab1e17d4fadade7032ff57"
+    },
+    {
+      "type": "blob-26",
+      "encoding": "zstd",
+      "size": 9,
+      "decodeSize": 0,
+      "flags": 0,
+      "alignShift": 0,
+      "offset": 368073,
+      "hash": "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+    }
+  ],
+  "manifest": {
+    "render_targets": [
+      {
+        "target_id": "player",
+        "kind": "player",
+        "match": [],
+        "blob_id": 3,
+        "textures": [
+          "blue",
+          "default"
+        ],
+        "stats": {
+          "bones": 64,
+          "cubes": 172,
+          "faces": 1032
+        },
+        "roaming_fields": [
+          "red_bow_headdress"
+        ]
+      },
+      {
+        "target_id": "projectile/0000",
+        "kind": "projectile",
+        "match": [
+          "minecraft:arrow"
+        ],
+        "blob_id": 12,
+        "textures": [
+          "default"
+        ],
+        "stats": {
+          "bones": 2,
+          "cubes": 27,
+          "faces": 162
+        },
+        "roaming_fields": [
+          "red_bow_headdress"
+        ]
+      },
+      {
+        "target_id": "projectile/0001",
+        "kind": "projectile",
+        "match": [
+          "minecraft:trident"
+        ],
+        "blob_id": 14,
+        "textures": [
+          "default"
+        ],
+        "stats": {
+          "bones": 1,
+          "cubes": 9,
+          "faces": 54
+        },
+        "roaming_fields": [
+          "red_bow_headdress"
+        ]
+      },
+      {
+        "target_id": "projectile/0002",
+        "kind": "projectile",
+        "match": [
+          "minecraft:fishing_bobber"
+        ],
+        "blob_id": 16,
+        "textures": [
+          "default"
+        ],
+        "stats": {
+          "bones": 1,
+          "cubes": 4,
+          "faces": 24
+        },
+        "roaming_fields": [
+          "red_bow_headdress"
+        ]
+      },
+      {
+        "target_id": "projectile/0003",
+        "kind": "projectile",
+        "match": [
+          "minecraft:firework_rocket"
+        ],
+        "blob_id": 18,
+        "textures": [
+          "default"
+        ],
+        "stats": {
+          "bones": 1,
+          "cubes": 28,
+          "faces": 168
+        },
+        "roaming_fields": [
+          "red_bow_headdress"
+        ]
+      },
+      {
+        "target_id": "vehicle/0000",
+        "kind": "vehicle",
+        "match": [
+          "minecraft:boat"
+        ],
+        "blob_id": 20,
+        "textures": [
+          "default"
+        ],
+        "stats": {
+          "bones": 5,
+          "cubes": 70,
+          "faces": 420
+        },
+        "roaming_fields": [
+          "red_bow_headdress"
+        ]
+      },
+      {
+        "target_id": "vehicle/0001",
+        "kind": "vehicle",
+        "match": [
+          "minecraft:chest_boat"
+        ],
+        "blob_id": 22,
+        "textures": [
+          "default"
+        ],
+        "stats": {
+          "bones": 5,
+          "cubes": 78,
+          "faces": 468
+        },
+        "roaming_fields": [
+          "red_bow_headdress"
+        ]
+      },
+      {
+        "target_id": "vehicle/0002",
+        "kind": "vehicle",
+        "match": [
+          "minecraft:minecart"
+        ],
+        "blob_id": 24,
+        "textures": [
+          "default"
+        ],
+        "stats": {
+          "bones": 4,
+          "cubes": 21,
+          "faces": 126
+        },
+        "roaming_fields": [
+          "red_bow_headdress"
+        ]
+      }
+    ],
+    "common": {
+      "sounds": 0,
+      "strings_blob_id": 26
+    },
+    "info": {
+      "metadata": {
+        "name": "Default",
+        "tip": "默认模型（Default Model）"
+      },
+      "properties": [
+        "hash:dab790f5bf1f0b9013b47f6b3544d23326dc11718e115cf5936dc42b9d8fe305"
+      ],
+      "thumbnail_source": null
+    }
+  }
+}

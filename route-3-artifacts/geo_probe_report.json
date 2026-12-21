@@ -1,0 +1,884 @@
+{
+  "01_taisho_maid": {
+    "player/main": {
+      "bones": 195,
+      "cubes": 490,
+      "faces": 2940,
+      "bones_with_pivot": 195,
+      "bones_with_rotate": 195,
+      "props": {
+        "texture_width": 256.0,
+        "texture_height": 256.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 14,
+        "n_nrm": 6,
+        "pos_sample": [
+          0.0065,
+          1.1706,
+          0.13,
+          0.0065,
+          1.1706,
+          -0.1306
+        ],
+        "uv_sample": [
+          0.043,
+          0.3945,
+          0.0273,
+          0.3945,
+          0.0273,
+          0.3984,
+          0.043,
+          0.3984
+        ],
+        "nrm_sample": [
+          -0.9412,
+          -0.3379,
+          0.0
+        ]
+      }
+    },
+    "player/arm": {
+      "bones": 16,
+      "cubes": 36,
+      "faces": 216,
+      "bones_with_pivot": 16,
+      "bones_with_rotate": 16,
+      "props": {
+        "texture_width": 256.0,
+        "texture_height": 256.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 13,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.3074,
+          1.9497,
+          0.1126,
+          -0.3074,
+          1.9497,
+          -0.1155
+        ],
+        "uv_sample": [
+          0.418,
+          0.2812,
+          0.4062,
+          0.2812,
+          0.4062,
+          0.2969,
+          0.418,
+          0.2969
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "projectile/0000/main": {
+      "bones": 15,
+      "cubes": 53,
+      "faces": 318,
+      "bones_with_pivot": 15,
+      "bones_with_rotate": 15,
+      "props": {
+        "texture_width": 64.0,
+        "texture_height": 64.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -1.3687,
+          0.0188,
+          0.0188,
+          -1.3687,
+          0.0188,
+          -0.0188
+        ],
+        "uv_sample": [
+          0.4219,
+          0.2656,
+          0.4062,
+          0.2656,
+          0.4062,
+          0.2812,
+          0.4219,
+          0.2812
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "projectile/0001/main": {
+      "bones": 1,
+      "cubes": 9,
+      "faces": 54,
+      "bones_with_pivot": 1,
+      "bones_with_rotate": 1,
+      "props": {
+        "texture_width": 64.0,
+        "texture_height": 64.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 22,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.0319,
+          0.0319,
+          0.0319,
+          -0.0319,
+          0.0319,
+          -0.0319
+        ],
+        "uv_sample": [
+          0.25,
+          0.2188,
+          0.2344,
+          0.2188,
+          0.2344,
+          0.7031,
+          0.25,
+          0.7031
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "vehicle/0000/main": {
+      "bones": 89,
+      "cubes": 551,
+      "faces": 3266,
+      "bones_with_pivot": 89,
+      "bones_with_rotate": 89,
+      "props": {
+        "texture_width": 512.0,
+        "texture_height": 512.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -1.1875,
+          0.4375,
+          -1.75,
+          -1.1875,
+          0.4375,
+          -2.0
+        ],
+        "uv_sample": [
+          0.502,
+          0.3711,
+          0.4941,
+          0.3711,
+          0.4941,
+          0.377,
+          0.502,
+          0.377
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "vehicle/0001/main": {
+      "bones": 89,
+      "cubes": 551,
+      "faces": 3266,
+      "bones_with_pivot": 89,
+      "bones_with_rotate": 89,
+      "props": {
+        "texture_width": 512.0,
+        "texture_height": 512.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -1.1875,
+          0.4375,
+          -1.75,
+          -1.1875,
+          0.4375,
+          -2.0
+        ],
+        "uv_sample": [
+          0.502,
+          0.3711,
+          0.4941,
+          0.3711,
+          0.4941,
+          0.377,
+          0.502,
+          0.377
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "vehicle/0002/main": {
+      "bones": 7,
+      "cubes": 133,
+      "faces": 798,
+      "bones_with_pivot": 7,
+      "bones_with_rotate": 7,
+      "props": {
+        "texture_width": 256.0,
+        "texture_height": 256.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.457,
+          0.4711,
+          -0.955,
+          -0.457,
+          0.3237,
+          -0.955
+        ],
+        "uv_sample": [
+          0.4961,
+          0.3359,
+          0.4883,
+          0.3359,
+          0.4883,
+          0.3438,
+          0.4961,
+          0.3438
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    "vehicle/0003/main": {
+      "bones": 4,
+      "cubes": 32,
+      "faces": 192,
+      "bones_with_pivot": 4,
+      "bones_with_rotate": 4,
+      "props": {
+        "texture_width": 256.0,
+        "texture_height": 256.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.3719,
+          0.95,
+          1.4875,
+          -0.3719,
+          0.95,
+          0.0531
+        ],
+        "uv_sample": [
+          0.457,
+          0.3242,
+          0.3672,
+          0.3242,
+          0.3672,
+          0.3477,
+          0.457,
+          0.3477
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "07_jk": {
+    "player/main": {
+      "bones": 113,
+      "cubes": 335,
+      "faces": 2010,
+      "bones_with_pivot": 113,
+      "bones_with_rotate": 113,
+      "props": {
+        "texture_width": 256.0,
+        "texture_height": 256.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.0352,
+          1.7856,
+          -0.0975,
+          -0.0352,
+          1.7856,
+          -0.1443
+        ],
+        "uv_sample": [
+          0.3594,
+          0.1758,
+          0.3555,
+          0.1758,
+          0.3555,
+          0.1797,
+          0.3594,
+          0.1797
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "player/arm": {
+      "bones": 8,
+      "cubes": 12,
+      "faces": 72,
+      "bones_with_pivot": 8,
+      "bones_with_rotate": 8,
+      "props": {
+        "texture_width": 256.0,
+        "texture_height": 256.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          0.025,
+          2.025,
+          0.1125,
+          0.025,
+          2.025,
+          -0.1125
+        ],
+        "uv_sample": [
+          0.1992,
+          0.3164,
+          0.1836,
+          0.3164,
+          0.1836,
+          0.3438,
+          0.1992,
+          0.3438
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "22_elf": {
+    "player/main": {
+      "bones": 226,
+      "cubes": 513,
+      "faces": 3078,
+      "bones_with_pivot": 226,
+      "bones_with_rotate": 226,
+      "props": {
+        "texture_width": 256.0,
+        "texture_height": 256.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 8,
+        "n_nrm": 6,
+        "pos_sample": [
+          0.9141,
+          2.0,
+          0.0703,
+          0.9141,
+          2.0,
+          0.0
+        ],
+        "uv_sample": [
+          0.7891,
+          0.0234,
+          0.7852,
+          0.0234,
+          0.7852,
+          0.0273,
+          0.7891,
+          0.0273
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "player/arm": {
+      "bones": 16,
+      "cubes": 36,
+      "faces": 216,
+      "bones_with_pivot": 16,
+      "bones_with_rotate": 16,
+      "props": {
+        "texture_width": 256.0,
+        "texture_height": 256.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.3125,
+          1.8844,
+          0.1125,
+          -0.3125,
+          1.8844,
+          -0.1096
+        ],
+        "uv_sample": [
+          0.4023,
+          0.207,
+          0.3867,
+          0.207,
+          0.3867,
+          0.2344,
+          0.4023,
+          0.2344
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "projectile/0000/main": {
+      "bones": 5,
+      "cubes": 16,
+      "faces": 96,
+      "bones_with_pivot": 5,
+      "bones_with_rotate": 5,
+      "props": {
+        "texture_width": 64.0,
+        "texture_height": 64.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -1.3687,
+          0.0188,
+          0.0188,
+          -1.3687,
+          0.0188,
+          -0.0188
+        ],
+        "uv_sample": [
+          0.4219,
+          0.2656,
+          0.4062,
+          0.2656,
+          0.4062,
+          0.2812,
+          0.4219,
+          0.2812
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "default": {
+    "player/main": {
+      "bones": 64,
+      "cubes": 172,
+      "faces": 1032,
+      "bones_with_pivot": 64,
+      "bones_with_rotate": 64,
+      "props": {
+        "texture_width": 128.0,
+        "texture_height": 128.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 1,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.0656,
+          1.5304,
+          -0.0905,
+          -0.0656,
+          1.5361,
+          -0.1339
+        ],
+        "uv_sample": [
+          0.0078,
+          0.6484
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "player/arm": {
+      "bones": 6,
+      "cubes": 10,
+      "faces": 60,
+      "bones_with_pivot": 6,
+      "bones_with_rotate": 6,
+      "props": {
+        "texture_width": 128.0,
+        "texture_height": 128.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 13,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.2156,
+          1.9344,
+          0.1063,
+          -0.2156,
+          1.9344,
+          -0.1063
+        ],
+        "uv_sample": [
+          0.4453,
+          0.4922,
+          0.4219,
+          0.4922,
+          0.4219,
+          0.5469,
+          0.4453,
+          0.5469
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "projectile/0000/main": {
+      "bones": 2,
+      "cubes": 27,
+      "faces": 162,
+      "bones_with_pivot": 2,
+      "bones_with_rotate": 2,
+      "props": {
+        "texture_width": 64.0,
+        "texture_height": 64.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 19,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.5156,
+          0.0156,
+          0.7031,
+          -0.5156,
+          0.0156,
+          -0.9062
+        ],
+        "uv_sample": [
+          0.4062,
+          0.0156,
+          0.0,
+          0.0156,
+          0.0,
+          0.0312,
+          0.4062,
+          0.0312
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "projectile/0001/main": {
+      "bones": 1,
+      "cubes": 9,
+      "faces": 54,
+      "bones_with_pivot": 1,
+      "bones_with_rotate": 1,
+      "props": {
+        "texture_width": 32.0,
+        "texture_height": 32.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.03,
+          0.03,
+          0.0319,
+          -0.03,
+          0.03,
+          -0.0319
+        ],
+        "uv_sample": [
+          0.2188,
+          0.0,
+          0.1875,
+          0.0,
+          0.1875,
+          0.7812,
+          0.2188,
+          0.7812
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "projectile/0002/main": {
+      "bones": 1,
+      "cubes": 4,
+      "faces": 24,
+      "bones_with_pivot": 1,
+      "bones_with_rotate": 1,
+      "props": {
+        "texture_width": 16.0,
+        "texture_height": 16.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.0938,
+          0.1875,
+          0.0938,
+          -0.0938,
+          0.1875,
+          -0.0938
+        ],
+        "uv_sample": [
+          0.4375,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.4375,
+          0.4375,
+          0.4375
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "projectile/0003/main": {
+      "bones": 1,
+      "cubes": 28,
+      "faces": 168,
+      "bones_with_pivot": 1,
+      "bones_with_rotate": 1,
+      "props": {
+        "texture_width": 64.0,
+        "texture_height": 64.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 19,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.0938,
+          0.4062,
+          0.0938,
+          -0.0938,
+          0.4062,
+          -0.0938
+        ],
+        "uv_sample": [
+          0.0469,
+          0.2344,
+          0.0,
+          0.2344,
+          0.0,
+          0.3594,
+          0.0469,
+          0.3594
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "vehicle/0000/main": {
+      "bones": 5,
+      "cubes": 70,
+      "faces": 420,
+      "bones_with_pivot": 5,
+      "bones_with_rotate": 5,
+      "props": {
+        "texture_width": 128.0,
+        "texture_height": 128.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.5,
+          0.125,
+          1.0,
+          -0.5,
+          0.125,
+          -0.875
+        ],
+        "uv_sample": [
+          0.6875,
+          0.2422,
+          0.4531,
+          0.2422,
+          0.4531,
+          0.2578,
+          0.6875,
+          0.2578
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "vehicle/0001/main": {
+      "bones": 5,
+      "cubes": 78,
+      "faces": 468,
+      "bones_with_pivot": 5,
+      "bones_with_rotate": 5,
+      "props": {
+        "texture_width": 128.0,
+        "texture_height": 128.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.5,
+          0.125,
+          1.0,
+          -0.5,
+          0.125,
+          -0.875
+        ],
+        "uv_sample": [
+          0.6875,
+          0.2422,
+          0.4531,
+          0.2422,
+          0.4531,
+          0.2578,
+          0.6875,
+          0.2578
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "vehicle/0002/main": {
+      "bones": 4,
+      "cubes": 21,
+      "faces": 126,
+      "bones_with_pivot": 4,
+      "bones_with_rotate": 4,
+      "props": {
+        "texture_width": 128.0,
+        "texture_height": 128.0
+      },
+      "sample_cube": {
+        "face": 6,
+        "n_pos": 8,
+        "n_uv": 24,
+        "n_nrm": 6,
+        "pos_sample": [
+          -0.8438,
+          0.3281,
+          0.9375,
+          -0.8438,
+          0.3281,
+          -0.25
+        ],
+        "uv_sample": [
+          0.3047,
+          0.3125,
+          0.1562,
+          0.3125,
+          0.1562,
+          0.3281,
+          0.3047,
+          0.3281
+        ],
+        "nrm_sample": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

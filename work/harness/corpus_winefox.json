@@ -1,0 +1,134 @@
+[
+ {
+  "name": "wine_fox_01_taisho_maid",
+  "src": "work/models/assets/ysm/builtin/wine_fox/01_taisho_maid",
+  "mxc": "samples/mxc-all/wine_fox_01_taisho_maid.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_01_taisho_maid"
+ },
+ {
+  "name": "wine_fox_02_new_year",
+  "src": "work/models/assets/ysm/builtin/wine_fox/02_new_year",
+  "mxc": "samples/mxc-all/wine_fox_02_new_year.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_02_new_year"
+ },
+ {
+  "name": "wine_fox_03_astronaut",
+  "src": "work/models/assets/ysm/builtin/wine_fox/03_astronaut",
+  "mxc": "samples/mxc-all/wine_fox_03_astronaut.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_03_astronaut"
+ },
+ {
+  "name": "wine_fox_04_kongfu",
+  "src": "work/models/assets/ysm/builtin/wine_fox/04_kongfu",
+  "mxc": "samples/mxc-all/wine_fox_04_kongfu.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_04_kongfu"
+ },
+ {
+  "name": "wine_fox_05_magical",
+  "src": "work/models/assets/ysm/builtin/wine_fox/05_magical",
+  "mxc": "samples/mxc-all/wine_fox_05_magical.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_05_magical"
+ },
+ {
+  "name": "wine_fox_06_hanfu",
+  "src": "work/models/assets/ysm/builtin/wine_fox/06_hanfu",
+  "mxc": "samples/mxc-all/wine_fox_06_hanfu.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_06_hanfu"
+ },
+ {
+  "name": "wine_fox_07_jk",
+  "src": "work/models/assets/ysm/builtin/wine_fox/07_jk",
+  "mxc": "samples/mxc-all/wine_fox_07_jk.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_07_jk"
+ },
+ {
+  "name": "wine_fox_08_sta",
+  "src": "work/models/assets/ysm/builtin/wine_fox/08_sta",
+  "mxc": "samples/mxc-all/wine_fox_08_sta.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_08_sta"
+ },
+ {
+  "name": "wine_fox_09_hailuo",
+  "src": "work/models/assets/ysm/builtin/wine_fox/09_hailuo",
+  "mxc": "samples/mxc-all/wine_fox_09_hailuo.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_09_hailuo"
+ },
+ {
+  "name": "wine_fox_10_zhiban",
+  "src": "work/models/assets/ysm/builtin/wine_fox/10_zhiban",
+  "mxc": "samples/mxc-all/wine_fox_10_zhiban.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_10_zhiban"
+ },
+ {
+  "name": "wine_fox_11_salesperson",
+  "src": "work/models/assets/ysm/builtin/wine_fox/11_salesperson",
+  "mxc": "samples/mxc-all/wine_fox_11_salesperson.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_11_salesperson"
+ },
+ {
+  "name": "wine_fox_12_little",
+  "src": "work/models/assets/ysm/builtin/wine_fox/12_little",
+  "mxc": "samples/mxc-all/wine_fox_12_little.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_12_little"
+ },
+ {
+  "name": "wine_fox_13_matured",
+  "src": "work/models/assets/ysm/builtin/wine_fox/13_matured",
+  "mxc": "samples/mxc-all/wine_fox_13_matured.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_13_matured"
+ },
+ {
+  "name": "wine_fox_14_momo",
+  "src": "work/models/assets/ysm/builtin/wine_fox/14_momo",
+  "mxc": "samples/mxc-all/wine_fox_14_momo.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_14_momo"
+ },
+ {
+  "name": "wine_fox_15_kluonoa",
+  "src": "work/models/assets/ysm/builtin/wine_fox/15_kluonoa",
+  "mxc": "samples/mxc-all/wine_fox_15_kluonoa.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_15_kluonoa"
+ },
+ {
+  "name": "wine_fox_16_tactics",
+  "src": "work/models/assets/ysm/builtin/wine_fox/16_tactics",
+  "mxc": "samples/mxc-all/wine_fox_16_tactics.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_16_tactics"
+ },
+ {
+  "name": "wine_fox_17_mini",
+  "src": "work/models/assets/ysm/builtin/wine_fox/17_mini",
+  "mxc": "samples/mxc-all/wine_fox_17_mini.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_17_mini"
+ },
+ {
+  "name": "wine_fox_18_wedding",
+  "src": "work/models/assets/ysm/builtin/wine_fox/18_wedding",
+  "mxc": "samples/mxc-all/wine_fox_18_wedding.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_18_wedding"
+ },
+ {
+  "name": "wine_fox_19_nine_tailed",
+  "src": "work/models/assets/ysm/builtin/wine_fox/19_nine_tailed",
+  "mxc": "samples/mxc-all/wine_fox_19_nine_tailed.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_19_nine_tailed"
+ },
+ {
+  "name": "wine_fox_20_survivor",
+  "src": "work/models/assets/ysm/builtin/wine_fox/20_survivor",
+  "mxc": "samples/mxc-all/wine_fox_20_survivor.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_20_survivor"
+ },
+ {
+  "name": "wine_fox_21_saint",
+  "src": "work/models/assets/ysm/builtin/wine_fox/21_saint",
+  "mxc": "samples/mxc-all/wine_fox_21_saint.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_21_saint"
+ },
+ {
+  "name": "wine_fox_22_elf",
+  "src": "work/models/assets/ysm/builtin/wine_fox/22_elf",
+  "mxc": "samples/mxc-all/wine_fox_22_elf.mxc",
+  "ysmp_out": "work/harness/ysmp/wine_fox_22_elf"
+ }
+]

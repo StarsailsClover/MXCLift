@@ -1,0 +1,221 @@
+{
+ "name": "wine_fox_18_wedding",
+ "src": "work/models/assets/ysm/builtin/wine_fox/18_wedding",
+ "mxc_path": "samples/mxc-all/wine_fox_18_wedding.mxc",
+ "ysmp_out": "work/harness/ysmp/wine_fox_18_wedding",
+ "compile": {
+  "skipped": true,
+  "mxc": "samples/mxc-all/wine_fox_18_wedding.mxc",
+  "size": 1779366,
+  "sha256": "ddf961d23550358ea1fe320004a335b1dcd760f78b178304855f522795399e5d"
+ },
+ "decode": {
+  "mxc": "samples/mxc-all/wine_fox_18_wedding.mxc",
+  "size": 1779366,
+  "summary": "Sakura Wine Fox（花嫁酒狐）",
+  "containerId": "665467309d31c1a6b4a51ac5e47ebd829894429a786881528c096a0c33312cea",
+  "targets": {
+   "player": {
+    "kind": "player",
+    "programs": 1125,
+    "decoded": 1125,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 317,
+     "arm": 42
+    },
+    "anims": 6,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 9
+   },
+   "projectile/0000": {
+    "kind": "projectile",
+    "programs": 10,
+    "decoded": 10,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 15
+    },
+    "anims": 1,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 9
+   },
+   "vehicle/0000": {
+    "kind": "vehicle",
+    "programs": 22,
+    "decoded": 22,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 78
+    },
+    "anims": 1,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 9
+   },
+   "vehicle/0001": {
+    "kind": "vehicle",
+    "programs": 22,
+    "decoded": 22,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 78
+    },
+    "anims": 1,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 9
+   }
+  },
+  "programs": 1179,
+  "decoded": 1179,
+  "failed": 0,
+  "errors": [],
+  "opcodes": {
+   "Assignment": 417,
+   "Binary": 2235,
+   "Block": 172,
+   "Bool": 96,
+   "Conditional": 614,
+   "Control": 92,
+   "F32": 3627,
+   "Member": 30,
+   "String": 295,
+   "Symbol": 3070,
+   "Unary": 581,
+   "Unset": 439
+  },
+  "physics": {},
+  "user_functions": [
+   "motorSynth",
+   "move@player_update",
+   "印度格挡（格挡连招控制器）@player_ctrl_use",
+   "更随机的眨眼@player_ctrl_pre_parallel_3",
+   "碰墙抬手@player_ctrl_parallel_5",
+   "碰墙抬手初始化@player_init",
+   "简单万用BC动画控制器@player_ctrl_swing",
+   "简单倒走动画@player_ctrl_main",
+   "随机眨眼初始化@player_init"
+  ],
+  "controllers": {},
+  "animation_controllers": 0,
+  "model_data_targets": 4
+ },
+ "ysmp": {
+  "ok": true,
+  "ms": 629,
+  "out_dir": "work/harness/ysmp/wine_fox_18_wedding",
+  "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n  Time      0.61s\n  Speed     1.6 files/s, 2.80 MB/s\n  Output    ./work/harness/ysmp/wine_fox_18_wedding\n",
+  "stderr_tail": "YSMParser 0.4.1\n\n  Input     ./work/harness/ysmp-in-0hfsfaji\n  Output    ./work/harness/ysmp/wine_fox_18_wedding\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_18_wedding.mxc  v4    1.70 MB    0.61s\n        parse 0.33s | export 0.26s | container 0.1.2-unstable, schema mixel/character, 48 chunks\n        45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n",
+  "project_dir": "work/harness/ysmp/wine_fox_18_wedding/wine_fox_18_wedding",
+  "project_name": "wine_fox_18_wedding",
+  "files": 45,
+  "models": 5
+ },
+ "compare": {
+  "geometries": {
+   "arm.json": {
+    "src_bones": 42,
+    "rec_bones": 42,
+    "common_names": 42,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 42,
+    "pivot_match_0.02": 42,
+    "rot_match_0.5deg": 42,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 42,
+    "src_cubes": 326,
+    "rec_cubes": 326,
+    "cube_origin_hit_0.1": 62,
+    "cube_size_hit_0.1": 182,
+    "cube_rotation_hit_0.1": 134,
+    "cube_uv_hit_0.1": 122,
+    "uv_comparable": 326,
+    "src_uv_per_face_cubes": 326,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 312
+   },
+   "arrow.json": {
+    "src_bones": 15,
+    "rec_bones": 15,
+    "common_names": 15,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 15,
+    "pivot_match_0.02": 15,
+    "rot_match_0.5deg": 15,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 15,
+    "src_cubes": 53,
+    "rec_cubes": 53,
+    "cube_origin_hit_0.1": 11,
+    "cube_size_hit_0.1": 46,
+    "cube_rotation_hit_0.1": 51,
+    "cube_uv_hit_0.1": 51,
+    "uv_comparable": 53,
+    "src_uv_per_face_cubes": 53,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 47
+   },
+   "boat.json": {
+    "note": "no source file with same name"
+   },
+   "horse.json": {
+    "note": "no source file with same name"
+   },
+   "main.json": {
+    "src_bones": 317,
+    "rec_bones": 317,
+    "common_names": 317,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 317,
+    "pivot_match_0.02": 317,
+    "rot_match_0.5deg": 317,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 317,
+    "src_cubes": 1554,
+    "rec_cubes": 1554,
+    "cube_origin_hit_0.1": 274,
+    "cube_size_hit_0.1": 765,
+    "cube_rotation_hit_0.1": 993,
+    "cube_uv_hit_0.1": 977,
+    "uv_comparable": 1554,
+    "src_uv_per_face_cubes": 1554,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 1385
+   }
+  },
+  "totals": {
+   "src_bones": 374,
+   "common_names": 374,
+   "parent_match": 374,
+   "pivot_match": 374,
+   "rot_match": 374,
+   "src_cubes": 1933,
+   "rec_cubes": 1933,
+   "cube_origin_hit": 347,
+   "cube_size_hit": 993,
+   "cube_rotation_hit": 1178,
+   "cube_uv_hit": 1150,
+   "uv_comparable": 1933,
+   "src_uv_box_uv_cubes": 0,
+   "bone_cube_count_match": 374
+  },
+  "textures": {
+   "ysm_json": true,
+   "referenced": 1,
+   "missing": []
+  }
+ }
+}

@@ -1,0 +1,9 @@
+# 不入库的第三方资产 / 运行期依赖（见 samples/MANIFEST.md）
+samples/**/*.mxc
+samples/**/*.jar
+tools/
+recon/
+*.class
+__pycache__/
+*.pyc
+.DS_Store

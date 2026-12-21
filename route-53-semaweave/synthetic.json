@@ -1,0 +1,87 @@
+{
+  "engine": "semaweave-engine-0.1.0-SNAPSHOT",
+  "codec": "PortableProgramCodecs.v1",
+  "mode": "synthetic",
+  "results": [
+    {
+      "id": "math_abs",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "ok": true,
+      "formatId": 1,
+      "payloadBytes": 11,
+      "hex": "0112010108020100006040",
+      "ast": ["Math[operator=ABS, arguments=[Unary[operator=NEGATE, operand=F32[rawBits=1080033280]]]]"]
+    },
+    {
+      "id": "math_clamp",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "ok": true,
+      "formatId": 1,
+      "payloadBytes": 19,
+      "hex": "01120203013333333f0100000000010000803f",
+      "ast": ["Math[operator=CLAMP, arguments=[F32[rawBits=1060320051], F32[rawBits=0], F32[rawBits=1065353216]]]"]
+    },
+    {
+      "id": "math_sin_deg",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "ok": true,
+      "formatId": 1,
+      "payloadBytes": 30,
+      "hex": "01120d01090b05030f71756572793a616e696d5f74696d6500010000b442",
+      "ast": ["Math[operator=SIN_DEGREES, arguments=[Binary[operator=MUL, left=Symbol[ref=SymbolRef[domain=EXTERNAL, name=query:anim_time], accessForm=READ, arguments=[]], right=F32[rawBits=1119092736]]]]"]
+    },
+    {
+      "id": "math_lerp",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "ok": true,
+      "formatId": 1,
+      "payloadBytes": 19,
+      "hex": "011206030100000000010000803f010000003f",
+      "ast": ["Math[operator=LERP, arguments=[F32[rawBits=0], F32[rawBits=1065353216], F32[rawBits=1056964608]]]"]
+    },
+    {
+      "id": "synthetic_foreach",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "ok": true,
+      "formatId": 1,
+      "payloadBytes": 24,
+      "hex": "011002046974656d0501046c697374000502046974656d00",
+      "ast": ["ForEach[local=SymbolRef[domain=LOCAL, name=item], iterable=Symbol[ref=SymbolRef[domain=INSTANCE, name=list], accessForm=READ, arguments=[]], body=Symbol[ref=SymbolRef[domain=LOCAL, name=item], accessForm=READ, arguments=[]]]"]
+    },
+    {
+      "id": "with_context",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "ok": true,
+      "formatId": 1,
+      "payloadBytes": 12,
+      "hex": "011105010161000501016200",
+      "ast": ["WithContext[subject=Symbol[ref=SymbolRef[domain=INSTANCE, name=a], accessForm=READ, arguments=[]], body=Symbol[ref=SymbolRef[domain=INSTANCE, name=b], accessForm=READ, arguments=[]]]"]
+    },
+    {
+      "id": "control_return",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "ok": true,
+      "formatId": 1,
+      "payloadBytes": 9,
+      "hex": "010e0101010000803f",
+      "ast": ["Control[operator=RETURN, value=Optional[F32[rawBits=1065353216]]]"]
+    },
+    {
+      "id": "control_break",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "ok": true,
+      "formatId": 1,
+      "payloadBytes": 3,
+      "hex": "010e02",
+      "ast": ["Control[operator=BREAK, value=Optional.empty]"]
+    }
+  ]
+}

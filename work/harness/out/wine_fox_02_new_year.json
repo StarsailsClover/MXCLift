@@ -1,0 +1,136 @@
+{
+ "name": "wine_fox_02_new_year",
+ "src": "work/models/assets/ysm/builtin/wine_fox/02_new_year",
+ "mxc_path": "samples/mxc-all/wine_fox_02_new_year.mxc",
+ "ysmp_out": "work/harness/ysmp/wine_fox_02_new_year",
+ "compile": {
+  "skipped": true,
+  "mxc": "samples/mxc-all/wine_fox_02_new_year.mxc",
+  "size": 122153,
+  "sha256": "4637d9a73d320a12ae962803bf2304c396ff6a0336bd3f9de4b41d6700466d0a"
+ },
+ "decode": {
+  "mxc": "samples/mxc-all/wine_fox_02_new_year.mxc",
+  "size": 122153,
+  "summary": "New Year Wine Fox（新春酒狐）",
+  "containerId": "472c90560d87460ef914ee23dd8256f5a81aa95bcc68178b511b772b2a08afeb",
+  "targets": {
+   "player": {
+    "kind": "player",
+    "programs": 786,
+    "decoded": 786,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 138,
+     "arm": 11
+    },
+    "anims": 4,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 0
+   }
+  },
+  "programs": 786,
+  "decoded": 786,
+  "failed": 0,
+  "errors": [],
+  "opcodes": {
+   "Assignment": 216,
+   "Binary": 1576,
+   "Bool": 189,
+   "Conditional": 395,
+   "F32": 1758,
+   "Symbol": 1542,
+   "Unary": 490,
+   "Unset": 61
+  },
+  "physics": {},
+  "user_functions": [],
+  "controllers": {},
+  "animation_controllers": 0,
+  "model_data_targets": 1
+ },
+ "ysmp": {
+  "ok": true,
+  "ms": 202,
+  "out_dir": "work/harness/ysmp/wine_fox_02_new_year",
+  "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  12 files: models 2, animations 4, textures 1, avatar 2, lang 2\n  Time      0.18s\n  Speed     5.5 files/s, 655 KB/s\n  Output    ./work/harness/ysmp/wine_fox_02_new_year\n",
+  "stderr_tail": "YSMParser 0.4.1\n\n  Input     ./work/harness/ysmp-in-z8jjuoq5\n  Output    ./work/harness/ysmp/wine_fox_02_new_year\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_02_new_year.mxc  v4     119 KB    0.15s\n        parse 0.06s | export 0.08s | container 0.1.2-unstable, schema mixel/character, 7 chunks\n        12 files: models 2, animations 4, textures 1, avatar 2, lang 2\n",
+  "project_dir": "work/harness/ysmp/wine_fox_02_new_year/wine_fox_02_new_year",
+  "project_name": "wine_fox_02_new_year",
+  "files": 12,
+  "models": 2
+ },
+ "compare": {
+  "geometries": {
+   "arm.json": {
+    "src_bones": 11,
+    "rec_bones": 11,
+    "common_names": 11,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 11,
+    "pivot_match_0.02": 11,
+    "rot_match_0.5deg": 11,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 11,
+    "src_cubes": 14,
+    "rec_cubes": 14,
+    "cube_origin_hit_0.1": 12,
+    "cube_size_hit_0.1": 14,
+    "cube_rotation_hit_0.1": 14,
+    "cube_uv_hit_0.1": 14,
+    "uv_comparable": 14,
+    "src_uv_per_face_cubes": 14,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 4
+   },
+   "main.json": {
+    "src_bones": 138,
+    "rec_bones": 138,
+    "common_names": 138,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 138,
+    "pivot_match_0.02": 138,
+    "rot_match_0.5deg": 138,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 138,
+    "src_cubes": 342,
+    "rec_cubes": 342,
+    "cube_origin_hit_0.1": 136,
+    "cube_size_hit_0.1": 320,
+    "cube_rotation_hit_0.1": 295,
+    "cube_uv_hit_0.1": 295,
+    "uv_comparable": 342,
+    "src_uv_per_face_cubes": 342,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 239
+   }
+  },
+  "totals": {
+   "src_bones": 149,
+   "common_names": 149,
+   "parent_match": 149,
+   "pivot_match": 149,
+   "rot_match": 149,
+   "src_cubes": 356,
+   "rec_cubes": 356,
+   "cube_origin_hit": 148,
+   "cube_size_hit": 334,
+   "cube_rotation_hit": 309,
+   "cube_uv_hit": 309,
+   "uv_comparable": 356,
+   "src_uv_box_uv_cubes": 0,
+   "bone_cube_count_match": 149
+  },
+  "textures": {
+   "ysm_json": true,
+   "referenced": 1,
+   "missing": []
+  }
+ }
+}

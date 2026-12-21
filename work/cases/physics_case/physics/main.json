@@ -1,0 +1,95 @@
+{
+  "gravity": [0, -9.81, 0],
+  "rigid_bodies": [
+    {
+      "name": "anchor_torso",
+      "mode": "MODE_0_BONE",
+      "bone": "UpperBody",
+      "shape": { "type": "NONE" },
+      "local_position": [0, 0, 0]
+    },
+    {
+      "name": "pendulum_head",
+      "mode": "MODE_1_PHYSICS",
+      "bone": "Head",
+      "shape": { "type": "SPHERE", "radius": 0.22 },
+      "local_position": [0, 0.15, 0],
+      "mass": 1.5,
+      "linear_damping": "0.05 + 0.01 * math.sin(query.anim_time * 60)",
+      "angular_damping": 0.2,
+      "friction": 0.4,
+      "restitution": 0.25
+    },
+    {
+      "name": "hanging_capsule",
+      "mode": "MODE_1_PHYSICS",
+      "bone": "LeftArm",
+      "shape": { "type": "CAPSULE", "radius": 0.08, "half_height": 0.18 },
+      "local_position": [0, -0.2, 0],
+      "mass": 0.8,
+      "linear_damping": 0.12,
+      "angular_damping": 0.15,
+      "friction": 0.35
+    }
+  ],
+  "joints": [
+    {
+      "name": "neck_ball_joint",
+      "body_a": "anchor_torso",
+      "body_b": "pendulum_head",
+      "anchor_bone": "UpperBody",
+      "rotation_limit": {
+        "type": "SWING_TWIST",
+        "twist_min": -45,
+        "twist_max": 45,
+        "swing_y_min": -30,
+        "swing_y_max": 30,
+        "swing_z_min": -25,
+        "swing_z_max": 25
+      },
+      "spring": {
+        "type": "STIFFNESS",
+        "linear_stiffness": [0, 40, 0],
+        "angular_stiffness": [2, 2, 2],
+        "linear_damping": [0, 1, 0],
+        "angular_damping": [0.5, 0.5, 0.5]
+      },
+      "disable_collisions": false
+    },
+    {
+      "name": "arm_cone_joint",
+      "body_a": "anchor_torso",
+      "body_b": "hanging_capsule",
+      "anchor_bone": "UpperBody",
+      "rotation_limit": {
+        "type": "CONE",
+        "twist_min": -20,
+        "twist_max": 20,
+        "cone_half_angle": 35
+      },
+      "spring": {
+        "type": "FREQUENCY",
+        "linear_frequency_hz": [0, 1.5, 0],
+        "angular_frequency_hz": [1, 1, 1],
+        "linear_damping_ratio": [0.4, 0.4, 0.4],
+        "angular_damping_ratio": [0.5, 0.5, 0.5]
+      }
+    }
+  ],
+  "distance_joints": [
+    {
+      "name": "head_distance_link",
+      "body_a": "anchor_torso",
+      "body_b": "pendulum_head",
+      "anchor_a": [0, 0, 0],
+      "anchor_b": [0, 0.15, 0],
+      "min_distance": "0.1",
+      "max_distance": "0.55",
+      "spring": {
+        "type": "STIFFNESS",
+        "stiffness": 25,
+        "damping": 0.8
+      }
+    }
+  ]
+}

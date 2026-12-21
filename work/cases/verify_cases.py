@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""独立解码验证脚本：对 samples/mxc-cases/ 下三个用例 .mxc 做容器/清单/ModelData/StringData
+解析，统计 physics / user_functions / controller 负载，并用 semaw_dec 反编译字节码。
+
+不修改 recon、samples/mxc、work/mxc、work/models、work/libs、work/driver、work/mxc_tool.py。
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import hashlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "work"))
+
+import mxc_tool as M  # noqa: E402
+import semaw_dec as S  # noqa: E402
+
+CASES = ROOT / "work" / "cases"
+MXC_DIR = ROOT / "samples" / "mxc-cases"
+LOG_DIR = CASES / "logs"
+
+
+def normalize_molang(text: str) -> str:
+    """剥离注释、空白与分号，用于源码与反编译文本的粗粒度比对。"""
+    out = []
+    for line in text.splitlines():
+        line = re.sub(r"//.*$", "", line)
+        out.append(line)
+    joined = " ".join(out)
+    joined = re.sub(r"\s+", "", joined)
+    joined = joined.replace(";", "")
+    return joined.lower()
+
+
+def read_log(name: str) -> dict:
+    p = LOG_DIR / f"{name}.log"
+    info = {"modelId": None, "diagnostics": None, "ms": None, "raw": ""}
+    if not p.exists():
+        return info
+    raw = p.read_text(encoding="utf-8")
+    info["raw"] = raw.strip()
+    for line in raw.splitlines():
+        if line.startswith("modelId="):
+            info["modelId"] = line.split("=", 1)[1]
+        elif line.startswith("diagnostics="):
+            info["diagnostics"] = int(line.split("=", 1)[1])
+        elif line.startswith("ms="):
+            info["ms"] = int(line.split("=", 1)[1])
+    return info
+
+
+def load_mxc(path: Path) -> dict:
+    raw = path.read_bytes()
+    c = M.parse_container(raw)
+    man = M.parse_manifest(M.find_chunk(c, "manifest").data)
+    player = next(t for t in man["render_targets"] if t["target_id"] == "player")
+    blob = M.find_chunk(c, f"blob-{player['blob_id']}")
+    md = M.parse_model_data(blob.data)
+    strings = []
+    sb = man["common"].get("strings_blob_id")
+    if sb:
+        sc = M.find_chunk(c, f"blob-{sb}")
+        if sc.encoding == "zstd" and sc.data:
+            strings = M.parse_string_data(sc.data)["user_functions"]
+    return {
+        "raw": raw,
+        "container": c,
+        "manifest": man,
+        "player_blob_id": player["blob_id"],
+        "model_data": md,
+        "user_functions": strings,
+    }
+
+
+def decompile_safe(bc: bytes):
+    if not bc:
+        return None, "empty bytecode"
+    try:
+        text, sx = S.decompile(bc)
+        return text, None
+    except Exception as e:  # noqa: BLE001
+        return None, f"{type(e).__name__}: {e}"
+
+
+def verify_physics(name: str) -> dict:
+    mxc = MXC_DIR / f"{name}.mxc"
+    info = read_log(name)
+    blob = mxc.read_bytes()
+    c = M.parse_container(blob)
+    man = M.parse_manifest(M.find_chunk(c, "manifest").data)
+    player = next(t for t in man["render_targets"] if t["target_id"] == "player")
+    pblob = M.find_chunk(c, f"blob-{player['blob_id']}")
+    fields = M.pb_fields(pblob.data)
+    top = {}
+    for f, w, v in fields:
+        top[f] = top.get(f, 0) + 1
+    md = M.parse_model_data(pblob.data)
+    phys = md["physics"]
+
+    # 解析源 physics/main.json 计划负载
+    src = json.loads((CASES / name / "physics" / "main.json").read_text(encoding="utf-8"))
+    molang_sources = []
+    for body in src.get("rigid_bodies", []):
+        for field in ("linear_damping", "angular_damping", "mass", "gravity_scale",
+                      "gravity_falloff", "immobile", "friction", "restitution"):
+            if isinstance(body.get(field), str):
+                molang_sources.append({"location": f"rigid_bodies[{body.get('name')}]",
+                                       "field": field, "expression": body[field]})
+    for j in src.get("joints", []):
+        for field in ("twist_min", "twist_max", "swing_y_min", "swing_y_max",
+                      "swing_z_min", "swing_z_max", "cone_half_angle"):
+            lim = j.get("rotation_limit", {})
+            if isinstance(lim.get(field), str):
+                molang_sources.append({"location": f"joints[{j.get('name')}]",
+                                       "field": field, "expression": lim[field]})
+    for d in src.get("distance_joints", []):
+        for field in ("min_distance", "max_distance"):
+            if isinstance(d.get(field), str):
+                molang_sources.append({"location": f"distance_joints[{d.get('name')}]",
+                                       "field": field, "expression": d[field]})
+    planned = {
+        "rigid_bodies": len(src.get("rigid_bodies", [])),
+        "joints": len(src.get("joints", [])),
+        "distance_joints": len(src.get("distance_joints", [])),
+        "molang_source_count": len(molang_sources),
+        "molang_sources": molang_sources,
+        "bodies": [
+            {"name": b.get("name"), "mode": b.get("mode"), "shape": b.get("shape", {}).get("type"),
+             "bone": b.get("bone")} for b in src.get("rigid_bodies", [])
+        ],
+    }
+
+    present = "main" in phys and len(phys["main"].get("rigid_bodies", [])) > 0
+    result = {
+        "source_dir": str(CASES / name),
+        "mxc": str(mxc),
+        "modelId": info["modelId"],
+        "size_bytes": len(blob),
+        "sha256": hashlib.sha256(blob).hexdigest(),
+        "compile": {"status": "ok" if info["diagnostics"] is not None else "unknown",
+                    "diagnostics": info["diagnostics"], "ms": info["ms"]},
+        "decode": {
+            "player_blob_id": player["blob_id"],
+            "player_blob_top_fields": top,
+            "physics_map_keys": list(phys.keys()),
+            "physics_main_present": present,
+            "baseline_geo_models": list(md["geo_models"].keys()),
+            "baseline_animation_files": list(md["animation_files"].keys()),
+        },
+        "planned_source_physics": planned,
+        "evidence": [
+            "编译日志 diagnostics=0（见 work/cases/logs/physics_case.log）。",
+            "解码 player ModelData blob 的顶层 proto 字段仅含 1(geo_models)、2(animation_files)；"
+            "无字段 4(physics)。",
+            "samples/ysm-3.0-snap2-forge+mc1.20.1.jar 内 PlayerModelFiles.class 只有 "
+            "model/animation/animationControllers/texture/soundPath，无 physics 字段；"
+            "ModelDataProto.class 只有 geoModels/animationFiles/animationControllers 三个 map，"
+            "无 physics map；jar 内不存在 PhysicsModelProto/PhysicsRigidBodyProto 等序列化类。",
+            "结论：该快照编译链不读取 files.player.physics、也不落盘物理定义；"
+            "源 physics/main.json 按 PhysicsRawParser 接受字段与 PhysicsDefinitionValidator 约束构造，"
+            "但负载未进入 .mxc，physics 端到端解码在本链上无法验证。",
+        ],
+    }
+    return result
+
+
+def verify_functions(name: str) -> dict:
+    mxc = MXC_DIR / f"{name}.mxc"
+    info = read_log(name)
+    loaded = load_mxc(mxc)
+    md = loaded["model_data"]
+    funcs = []
+    func_dir = CASES / name / "functions"
+    for u in loaded["user_functions"]:
+        body = u["body"]
+        bc = body.get("bytecode") or b""
+        decompiled, err = decompile_safe(bc)
+        src_file = func_dir / f"{u['name']}.molang"
+        source_text = src_file.read_text(encoding="utf-8") if src_file.exists() else None
+        match = None
+        if source_text is not None and decompiled is not None:
+            match = normalize_molang(source_text) == normalize_molang(decompiled)
+        funcs.append({
+            "name": u["name"],
+            "body_format": body.get("format"),
+            "body_bytecode_len": len(bc),
+            "decompiled": decompiled,
+            "decode_error": err,
+            "source_molang": source_text,
+            "normalized_match": match,
+        })
+
+    # 动画时间线里对 fn.<name> 的调用
+    fn_calls = []
+    for fk, af in md["animation_files"].items():
+        for an in af["animations"]:
+            for kf in an["instruction_keyframes"]:
+                for p in kf["programs"]:
+                    bc = p.get("bytecode") or b""
+                    text, err = decompile_safe(bc)
+                    if text and "fn." in text:
+                        fn_calls.append({
+                            "animation_file": fk, "animation": an["name"],
+                            "bytecode_len": len(bc), "decompiled": text, "decode_error": err,
+                        })
+
+    callable_names = [f["name"] for f in funcs if not f["name"].startswith("@") and
+                      re.match(r"^[a-z_][a-z0-9_]*$", f["name"])]
+    noncallable = [f["name"] for f in funcs if f["name"] not in callable_names]
+    return {
+        "source_dir": str(CASES / name),
+        "mxc": str(mxc),
+        "modelId": info["modelId"],
+        "size_bytes": mxc.stat().st_size,
+        "sha256": hashlib.sha256(mxc.read_bytes()).hexdigest(),
+        "compile": {"status": "ok" if info["diagnostics"] is not None else "unknown",
+                    "diagnostics": info["diagnostics"], "ms": info["ms"]},
+        "decode": {
+            "user_function_count": len(funcs),
+            "callable_ascii_identifiers": callable_names,
+            "non_callable_names": noncallable,
+            "functions": funcs,
+            "animation_fn_calls": fn_calls,
+        },
+        "notes": [
+            "前端词法分析只接受 ASCII 标识符；以 @ 开头或含中文的函数名无法被 fn.<name>(...) 调用，"
+            "仅作为定义落盘（运行时按前缀哈希建符号，见 MolangNames.userFunctionSymbol / "
+            "InterpretedExpressionPrograms.callableSymbol）。",
+            "whitelist PLAYER_MAIN_ANIMATION_TYPES 之外的自定义 animation 文件不会被汇编；"
+            "fn 调用挂在被白名单收录的 extra 动画时间线指令中。",
+        ],
+    }
+
+
+def verify_controller(name: str) -> dict:
+    mxc = MXC_DIR / f"{name}.mxc"
+    info = read_log(name)
+    loaded = load_mxc(mxc)
+    md = loaded["model_data"]
+
+    # 原始 proto 直读：mxc_tool 的 controller 解析未暴露 sound_effects(8) / blend_transition(6)，
+    # 这里按 (controller_name, state_name) 补齐。
+    raw_states = {}
+    pblob = loaded["container"] and M.find_chunk(
+        loaded["container"], f"blob-{loaded['player_blob_id']}")
+    for entry in M.pb_all(M.pb_fields(pblob.data), 3):
+        ef = M.pb_fields(entry)
+        fileval = M.pb_first(ef, 2)
+        if fileval is None:
+            continue
+        for c1 in M.pb_all(M.pb_fields(fileval), 1):
+            cff = M.pb_fields(c1)
+            cname = M.pb_text(M.pb_first(cff, 1))
+            for s3 in M.pb_all(cff, 3):
+                sf = M.pb_fields(s3)
+                sname = M.pb_text(M.pb_first(sf, 1))
+                sounds = [M.pb_text(x) for x in M.pb_all(sf, 8)]
+                blend_raw = M.pb_first(sf, 6)
+                blend = None
+                if blend_raw is not None:
+                    bf = M.pb_fields(blend_raw)
+                    linear = M.pb_first(bf, 1)
+                    points = []
+                    for p in M.pb_all(bf, 2):
+                        pf = M.pb_fields(p)
+                        k = M.pb_first(pf, 1)
+                        val = M.pb_first(pf, 2)
+                        if k is not None and val is not None:
+                            points.append((M.pb_float(k), M.pb_float(val)))
+                    blend = {"linear_length": M.pb_float(linear) if linear is not None else None,
+                             "points": points}
+                raw_states[(cname, sname)] = {"sound_effects": sounds, "blend_transition": blend}
+
+    controllers = []
+    total = {"on_entry": 0, "on_exit": 0, "transitions": 0, "animations": 0}
+    decoded_ok = 0
+    failed = 0
+    examples = []
+
+    for fk, cf in md["animation_controllers"].items():
+        for ctrl in cf["controllers"]:
+            states = []
+            for st in ctrl["states"]:
+                raw = raw_states.get((ctrl["name"], st["name"]), {})
+                entry = {"name": st["name"], "animations": [], "transitions": [],
+                         "on_entry": [], "on_exit": [],
+                         "sound_effects": raw.get("sound_effects", []),
+                         "blend_transition": raw.get("blend_transition")}
+                for a in st["animations"]:
+                    p = a["condition"]
+                    bc = p.get("bytecode") or b""
+                    text, err = decompile_safe(bc)
+                    total["animations"] += 1
+                    if err:
+                        failed += 1
+                    else:
+                        decoded_ok += 1
+                    entry["animations"].append({"name": a["name"], "condition": text,
+                                               "bytecode_len": len(bc), "decode_error": err})
+                    if len(examples) < 12 and text:
+                        examples.append({"state": st["name"], "kind": "animation",
+                                         "animation": a["name"], "molang": text})
+                for tr in st["transitions"]:
+                    p = tr["condition"]
+                    bc = p.get("bytecode") or b""
+                    text, err = decompile_safe(bc)
+                    total["transitions"] += 1
+                    if err:
+                        failed += 1
+                    else:
+                        decoded_ok += 1
+                    entry["transitions"].append({"dst": tr["dst"], "condition": text,
+                                                 "bytecode_len": len(bc), "decode_error": err})
+                    if len(examples) < 12 and text:
+                        examples.append({"state": st["name"], "kind": "transition",
+                                         "dst": tr["dst"], "molang": text})
+                for tag, progs in (("on_entry", st["on_entry"]), ("on_exit", st["on_exit"])):
+                    for p in progs:
+                        bc = p.get("bytecode") or b""
+                        text, err = decompile_safe(bc)
+                        total[tag] += 1
+                        if err:
+                            failed += 1
+                        else:
+                            decoded_ok += 1
+                        entry[tag].append({"condition": text, "bytecode_len": len(bc),
+                                           "decode_error": err})
+                        if len(examples) < 12 and text:
+                            examples.append({"state": st["name"], "kind": tag, "molang": text})
+                states.append(entry)
+            controllers.append({
+                "controller_file": fk,
+                "name": ctrl["name"],
+                "default_state": ctrl["default_state"],
+                "state_count": len(ctrl["states"]),
+                "states": states,
+            })
+
+    return {
+        "source_dir": str(CASES / name),
+        "mxc": str(mxc),
+        "modelId": info["modelId"],
+        "size_bytes": mxc.stat().st_size,
+        "sha256": hashlib.sha256(mxc.read_bytes()).hexdigest(),
+        "compile": {"status": "ok" if info["diagnostics"] is not None else "unknown",
+                    "diagnostics": info["diagnostics"], "ms": info["ms"]},
+        "decode": {
+            "controller_file_count": len(md["animation_controllers"]),
+            "controllers": controllers,
+            "program_counts": total,
+            "programs_decoded_ok": decoded_ok,
+            "programs_failed": failed,
+            "examples": examples,
+        },
+    }
+
+
+def main() -> None:
+    report = {
+        "cases": {
+            "physics_case": verify_physics("physics_case"),
+            "functions_case": verify_functions("functions_case"),
+            "controller_case": verify_controller("controller_case"),
+        }
+    }
+    out = CASES / "cases_report.json"
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("wrote", out)
+    for name, case in report["cases"].items():
+        dec = case["decode"]
+        if name == "physics_case":
+            print(f"{name}: physics_main_present={dec['physics_main_present']} "
+                  f"top_fields={dec['player_blob_top_fields']}")
+        elif name == "functions_case":
+            print(f"{name}: functions={dec['user_function_count']} "
+                  f"fn_calls={len(dec['animation_fn_calls'])}")
+        else:
+            print(f"{name}: controllers={dec['controller_file_count']} "
+                  f"states={[c['state_count'] for c in dec['controllers']]} "
+                  f"ok={dec['programs_decoded_ok']} failed={dec['programs_failed']}")
+
+
+if __name__ == "__main__":
+    main()

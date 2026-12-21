@@ -1,0 +1,147 @@
+{
+ "name": "wine_fox_15_kluonoa",
+ "src": "work/models/assets/ysm/builtin/wine_fox/15_kluonoa",
+ "mxc_path": "samples/mxc-all/wine_fox_15_kluonoa.mxc",
+ "ysmp_out": "work/harness/ysmp/wine_fox_15_kluonoa",
+ "compile": {
+  "skipped": true,
+  "mxc": "samples/mxc-all/wine_fox_15_kluonoa.mxc",
+  "size": 1233477,
+  "sha256": "46a766aaaedffb510c9466c59a1c331dd83ddce261089c17fa4d650a4ec8d213"
+ },
+ "decode": {
+  "mxc": "samples/mxc-all/wine_fox_15_kluonoa.mxc",
+  "size": 1233477,
+  "summary": "K螺诺亚",
+  "containerId": "b2d37ca74399fd6b7ccf53f29a401f19e8e3b86ff76058a1ece2f5cd8c782f4a",
+  "targets": {
+   "player": {
+    "kind": "player",
+    "programs": 1764,
+    "decoded": 1764,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 262,
+     "arm": 21
+    },
+    "anims": 8,
+    "controllers": 3,
+    "physics": null,
+    "user_functions": 4
+   }
+  },
+  "programs": 1764,
+  "decoded": 1764,
+  "failed": 0,
+  "errors": [],
+  "opcodes": {
+   "Assignment": 78,
+   "Binary": 4164,
+   "Block": 58,
+   "Bool": 8,
+   "Coalesce": 1,
+   "Conditional": 2427,
+   "Control": 30,
+   "F32": 4630,
+   "Index": 4,
+   "Member": 74,
+   "String": 211,
+   "Symbol": 4919,
+   "Unary": 2851,
+   "Unset": 2309
+  },
+  "physics": {},
+  "user_functions": [
+   "@player_ctrl_pre_main",
+   "car_stuff@player_ctrl_parallel_6",
+   "eventsubscriber@sync",
+   "halo_battery_indicator"
+  ],
+  "controllers": {},
+  "animation_controllers": 3,
+  "model_data_targets": 1
+ },
+ "ysmp": {
+  "ok": true,
+  "ms": 414,
+  "out_dir": "work/harness/ysmp/wine_fox_15_kluonoa",
+  "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n  Time      0.39s\n  Speed     2.5 files/s, 2.99 MB/s\n  Output    ./work/harness/ysmp/wine_fox_15_kluonoa\n",
+  "stderr_tail": "YSMParser 0.4.1\n\n  Input     ./work/harness/ysmp-in-7b737x1d\n  Output    ./work/harness/ysmp/wine_fox_15_kluonoa\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_15_kluonoa.mxc  v4    1.18 MB    0.38s\n        parse 0.13s | export 0.23s | container 0.1.2-unstable, schema mixel/character, 42 chunks\n        38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n",
+  "project_dir": "work/harness/ysmp/wine_fox_15_kluonoa/wine_fox_15_kluonoa",
+  "project_name": "wine_fox_15_kluonoa",
+  "files": 38,
+  "models": 2
+ },
+ "compare": {
+  "geometries": {
+   "arm.json": {
+    "src_bones": 21,
+    "rec_bones": 21,
+    "common_names": 21,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 21,
+    "pivot_match_0.02": 21,
+    "rot_match_0.5deg": 21,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 21,
+    "src_cubes": 48,
+    "rec_cubes": 48,
+    "cube_origin_hit_0.1": 14,
+    "cube_size_hit_0.1": 34,
+    "cube_rotation_hit_0.1": 30,
+    "cube_uv_hit_0.1": 30,
+    "uv_comparable": 48,
+    "src_uv_per_face_cubes": 48,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 24
+   },
+   "main.json": {
+    "src_bones": 262,
+    "rec_bones": 262,
+    "common_names": 262,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 262,
+    "pivot_match_0.02": 262,
+    "rot_match_0.5deg": 262,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 262,
+    "src_cubes": 1148,
+    "rec_cubes": 1148,
+    "cube_origin_hit_0.1": 479,
+    "cube_size_hit_0.1": 883,
+    "cube_rotation_hit_0.1": 972,
+    "cube_uv_hit_0.1": 958,
+    "uv_comparable": 1148,
+    "src_uv_per_face_cubes": 1148,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 772
+   }
+  },
+  "totals": {
+   "src_bones": 283,
+   "common_names": 283,
+   "parent_match": 283,
+   "pivot_match": 283,
+   "rot_match": 283,
+   "src_cubes": 1196,
+   "rec_cubes": 1196,
+   "cube_origin_hit": 493,
+   "cube_size_hit": 917,
+   "cube_rotation_hit": 1002,
+   "cube_uv_hit": 988,
+   "uv_comparable": 1196,
+   "src_uv_box_uv_cubes": 0,
+   "bone_cube_count_match": 283
+  },
+  "textures": {
+   "ysm_json": true,
+   "referenced": 2,
+   "missing": []
+  }
+ }
+}

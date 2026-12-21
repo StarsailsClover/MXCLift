@@ -1,0 +1,25 @@
+[probe] source=./route-1-artifacts/headless/../sample-source
+[probe] out=./route-1-artifacts/headless/./out-deps
+[probe] loaded (no init) com.elfmcys.ysm.format.parser.ModelParser
+[probe] loaded (no init) com.elfmcys.ysm.format.vfs.Directory
+[probe] loaded (no init) com.elfmcys.ysm.format.parser.DefaultAnimationFilter
+[probe] stage1 classload OK
+[probe] stage2 keepAll OK
+[probe] stage3 Directory OK
+Exception in thread "main" java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at Probe.main(Probe.java:40)
+Caused by: java.lang.NoClassDefFoundError: net/minecraftforge/fml/config/IConfigSpec
+	at com.elfmcys.ysm.format.schema.model.ModelFileWriter.<init>(ModelFileWriter.java:22)
+	at com.elfmcys.ysm.format.parser.RawModelAssembler.<init>(RawModelAssembler.java:107)
+	at com.elfmcys.ysm.format.parser.RawModelAssembler.<init>(RawModelAssembler.java:95)
+	at com.elfmcys.ysm.format.parser.ModelParser.compile(ModelParser.java:82)
+	at com.elfmcys.ysm.format.parser.ModelParser.compile(ModelParser.java:75)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	... 2 more
+Caused by: java.lang.ClassNotFoundException: net.minecraftforge.fml.config.IConfigSpec
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 8 more

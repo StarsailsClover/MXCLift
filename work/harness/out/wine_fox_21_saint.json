@@ -1,0 +1,216 @@
+{
+ "name": "wine_fox_21_saint",
+ "src": "work/models/assets/ysm/builtin/wine_fox/21_saint",
+ "mxc_path": "samples/mxc-all/wine_fox_21_saint.mxc",
+ "ysmp_out": "work/harness/ysmp/wine_fox_21_saint",
+ "compile": {
+  "skipped": true,
+  "mxc": "samples/mxc-all/wine_fox_21_saint.mxc",
+  "size": 1634168,
+  "sha256": "e192868321fcd1647f93eb344d4124dd7abbf6d3e217d9d399bc54af712a6d4a"
+ },
+ "decode": {
+  "mxc": "samples/mxc-all/wine_fox_21_saint.mxc",
+  "size": 1634168,
+  "summary": "圣女酒狐",
+  "containerId": "9100bd28fd4898cbcc2be250566931fe63eacd11bb3e51b6e0a87db11876e3cd",
+  "targets": {
+   "player": {
+    "kind": "player",
+    "programs": 1173,
+    "decoded": 1173,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 185,
+     "arm": 12
+    },
+    "anims": 7,
+    "controllers": 2,
+    "physics": null,
+    "user_functions": 1
+   },
+   "projectile/0000": {
+    "kind": "projectile",
+    "programs": 2,
+    "decoded": 2,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 6
+    },
+    "anims": 1,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 1
+   },
+   "projectile/0001": {
+    "kind": "projectile",
+    "programs": 1,
+    "decoded": 1,
+    "failed": 0,
+    "errors": [],
+    "bones": {
+     "main": 9
+    },
+    "anims": 0,
+    "controllers": 0,
+    "physics": null,
+    "user_functions": 1
+   }
+  },
+  "programs": 1176,
+  "decoded": 1176,
+  "failed": 0,
+  "errors": [],
+  "opcodes": {
+   "Assignment": 237,
+   "Binary": 2177,
+   "Block": 3,
+   "Bool": 195,
+   "Coalesce": 1,
+   "Conditional": 437,
+   "Control": 3,
+   "F32": 3541,
+   "String": 140,
+   "Symbol": 2539,
+   "Unary": 763,
+   "Unset": 76
+  },
+  "physics": {},
+  "user_functions": [
+   "ArrowShoot@player_ctrl_use"
+  ],
+  "controllers": {},
+  "animation_controllers": 2,
+  "model_data_targets": 3
+ },
+ "ysmp": {
+  "ok": true,
+  "ms": 507,
+  "out_dir": "work/harness/ysmp/wine_fox_21_saint",
+  "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  42 files: models 4, animations 8, textures 11, sounds 11, controller 2, avatar 2, functions 1, lang 2\n  Time      0.48s\n  Speed     2.1 files/s, 3.22 MB/s\n  Output    ./work/harness/ysmp/wine_fox_21_saint\n",
+  "stderr_tail": "YSMParser 0.4.1\n\n  Input     ./work/harness/ysmp-in-e9wrigzn\n  Output    ./work/harness/ysmp/wine_fox_21_saint\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_21_saint.mxc  v4    1.56 MB    0.48s\n        parse 0.18s | export 0.26s | container 0.1.2-unstable, schema mixel/character, 55 chunks\n        42 files: models 4, animations 8, textures 11, sounds 11, controller 2, avatar 2, functions 1, lang 2\n",
+  "project_dir": "work/harness/ysmp/wine_fox_21_saint/wine_fox_21_saint",
+  "project_name": "wine_fox_21_saint",
+  "files": 42,
+  "models": 4
+ },
+ "compare": {
+  "geometries": {
+   "arm.json": {
+    "src_bones": 12,
+    "rec_bones": 12,
+    "common_names": 12,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 12,
+    "pivot_match_0.02": 12,
+    "rot_match_0.5deg": 12,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 12,
+    "src_cubes": 34,
+    "rec_cubes": 34,
+    "cube_origin_hit_0.1": 10,
+    "cube_size_hit_0.1": 32,
+    "cube_rotation_hit_0.1": 28,
+    "cube_uv_hit_0.1": 18,
+    "uv_comparable": 24,
+    "src_uv_per_face_cubes": 24,
+    "src_uv_box_uv_cubes": 10,
+    "src_rotated_cubes": 26
+   },
+   "arrow.json": {
+    "src_bones": 6,
+    "rec_bones": 6,
+    "common_names": 6,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 6,
+    "pivot_match_0.02": 6,
+    "rot_match_0.5deg": 6,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 6,
+    "src_cubes": 16,
+    "rec_cubes": 16,
+    "cube_origin_hit_0.1": 4,
+    "cube_size_hit_0.1": 16,
+    "cube_rotation_hit_0.1": 16,
+    "cube_uv_hit_0.1": 16,
+    "uv_comparable": 16,
+    "src_uv_per_face_cubes": 16,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 12
+   },
+   "main.json": {
+    "src_bones": 185,
+    "rec_bones": 185,
+    "common_names": 185,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 185,
+    "pivot_match_0.02": 185,
+    "rot_match_0.5deg": 185,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 185,
+    "src_cubes": 750,
+    "rec_cubes": 750,
+    "cube_origin_hit_0.1": 144,
+    "cube_size_hit_0.1": 542,
+    "cube_rotation_hit_0.1": 525,
+    "cube_uv_hit_0.1": 509,
+    "uv_comparable": 740,
+    "src_uv_per_face_cubes": 740,
+    "src_uv_box_uv_cubes": 10,
+    "src_rotated_cubes": 642
+   },
+   "trident.json": {
+    "src_bones": 9,
+    "rec_bones": 9,
+    "common_names": 9,
+    "missing_in_rec": [],
+    "extra_in_rec": [],
+    "parent_match": 9,
+    "pivot_match_0.02": 9,
+    "rot_match_0.5deg": 9,
+    "max_pivot_diff": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "bone_cube_count_match": 9,
+    "src_cubes": 18,
+    "rec_cubes": 18,
+    "cube_origin_hit_0.1": 6,
+    "cube_size_hit_0.1": 17,
+    "cube_rotation_hit_0.1": 14,
+    "cube_uv_hit_0.1": 14,
+    "uv_comparable": 18,
+    "src_uv_per_face_cubes": 18,
+    "src_uv_box_uv_cubes": 0,
+    "src_rotated_cubes": 13
+   }
+  },
+  "totals": {
+   "src_bones": 212,
+   "common_names": 212,
+   "parent_match": 212,
+   "pivot_match": 212,
+   "rot_match": 212,
+   "src_cubes": 818,
+   "rec_cubes": 818,
+   "cube_origin_hit": 164,
+   "cube_size_hit": 607,
+   "cube_rotation_hit": 583,
+   "cube_uv_hit": 557,
+   "uv_comparable": 798,
+   "src_uv_box_uv_cubes": 20,
+   "bone_cube_count_match": 212
+  },
+  "textures": {
+   "ysm_json": true,
+   "referenced": 6,
+   "missing": []
+  }
+ }
+}

@@ -1,0 +1,4 @@
+// my_func.molang
+// 普通 ASCII 标识符用户函数：接收两个参数，求和后写到 v.func_sum 并返回。
+v.func_sum = args[0] + args[1];
+return v.func_sum;

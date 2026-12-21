@@ -1,0 +1,420 @@
+{
+ "../samples/mxc/default.mxc": {
+  "size": 368082,
+  "containerId": "6605eaf18152155fb4e887e08e84244d4f03af8445889276517e634b20c7e722",
+  "targets": {
+   "player": {
+    "programs": 1386,
+    "decoded": 1386,
+    "failed": 0,
+    "errors": [],
+    "anims": 12,
+    "geo": {
+     "main": 64,
+     "arm": 6
+    }
+   },
+   "projectile/0000": {
+    "programs": 2,
+    "decoded": 2,
+    "failed": 0,
+    "errors": [],
+    "anims": 1,
+    "geo": {
+     "main": 2
+    }
+   },
+   "projectile/0001": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 0,
+    "geo": {
+     "main": 1
+    }
+   },
+   "projectile/0002": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 0,
+    "geo": {
+     "main": 1
+    }
+   },
+   "projectile/0003": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 0,
+    "geo": {
+     "main": 1
+    }
+   },
+   "vehicle/0000": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 1,
+    "geo": {
+     "main": 5
+    }
+   },
+   "vehicle/0001": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 1,
+    "geo": {
+     "main": 5
+    }
+   },
+   "vehicle/0002": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 0,
+    "geo": {
+     "main": 4
+    }
+   }
+  },
+  "programs": 1388,
+  "decoded": 1388,
+  "failed": 0,
+  "opcodes": {
+   "Conditional": 545,
+   "Symbol": 2465,
+   "F32": 3827,
+   "Unset": 401,
+   "Binary": 2988,
+   "Unary": 877,
+   "Assignment": 23,
+   "String": 117,
+   "Coalesce": 1
+  },
+  "examples": [
+   {
+    "location": "anim slashblade/slashblade:aerial_cleave_landing/MRoot.position[0].pre[1]",
+    "len": 29,
+    "molang": "q.is_sneaking ? 3;",
+    "sexpr": "(cond (sym external 'query:is_sneaking') (f32 3) (unset))"
+   },
+   {
+    "location": "anim slashblade/slashblade:aerial_cleave_loop/MRoot.position[0].pre[1]",
+    "len": 29,
+    "molang": "q.is_sneaking ? 3;",
+    "sexpr": "(cond (sym external 'query:is_sneaking') (f32 3) (unset))"
+   },
+   {
+    "location": "anim slashblade/slashblade:aerial_rave_a1/MRoot.position[0].pre[1]",
+    "len": 29,
+    "molang": "q.is_sneaking ? 3;",
+    "sexpr": "(cond (sym external 'query:is_sneaking') (f32 3) (unset))"
+   },
+   {
+    "location": "anim slashblade/slashblade:aerial_rave_a2/MRoot.position[0].pre[1]",
+    "len": 29,
+    "molang": "q.is_sneaking ? 3;",
+    "sexpr": "(cond (sym external 'query:is_sneaking') (f32 3) (unset))"
+   },
+   {
+    "location": "anim slashblade/slashblade:aerial_rave_a3/MRoot.position[0].pre[1]",
+    "len": 29,
+    "molang": "q.is_sneaking ? 3;",
+    "sexpr": "(cond (sym external 'query:is_sneaking') (f32 3) (unset))"
+   },
+   {
+    "location": "anim slashblade/slashblade:aerial_rave_b3/MRoot.position[0].pre[1]",
+    "len": 29,
+    "molang": "q.is_sneaking ? 3;",
+    "sexpr": "(cond (sym external 'query:is_sneaking') (f32 3) (unset))"
+   }
+  ]
+ },
+ "../samples/mxc/wine_fox_01_taisho_maid.mxc": {
+  "size": 1546432,
+  "containerId": "ab94f98d6d5e08461fce059dd208b8e426016a13cec75a200e11b14e7561fef0",
+  "targets": {
+   "player": {
+    "programs": 862,
+    "decoded": 862,
+    "failed": 0,
+    "errors": [],
+    "anims": 6,
+    "geo": {
+     "main": 195,
+     "arm": 16
+    }
+   },
+   "projectile/0000": {
+    "programs": 1,
+    "decoded": 1,
+    "failed": 0,
+    "errors": [],
+    "anims": 1,
+    "geo": {
+     "main": 15
+    }
+   },
+   "projectile/0001": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 0,
+    "geo": {
+     "main": 1
+    }
+   },
+   "vehicle/0000": {
+    "programs": 9,
+    "decoded": 9,
+    "failed": 0,
+    "errors": [],
+    "anims": 1,
+    "geo": {
+     "main": 89
+    }
+   },
+   "vehicle/0001": {
+    "programs": 9,
+    "decoded": 9,
+    "failed": 0,
+    "errors": [],
+    "anims": 1,
+    "geo": {
+     "main": 89
+    }
+   },
+   "vehicle/0002": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 0,
+    "geo": {
+     "main": 7
+    }
+   },
+   "vehicle/0003": {
+    "programs": 0,
+    "decoded": 0,
+    "failed": 0,
+    "errors": [],
+    "anims": 0,
+    "geo": {
+     "main": 4
+    }
+   }
+  },
+  "programs": 881,
+  "decoded": 881,
+  "failed": 0,
+  "opcodes": {
+   "Conditional": 328,
+   "Binary": 1619,
+   "Symbol": 1961,
+   "Bool": 194,
+   "Unary": 563,
+   "F32": 2685,
+   "Unset": 20,
+   "Assignment": 222,
+   "Coalesce": 1,
+   "String": 98
+  },
+  "examples": [
+   {
+    "location": "anim tac/tac:aim:fire:pistol/AllHead.rotation[0].pre[0]",
+    "len": 37,
+    "molang": "ctrl.elytra_fly == true ? -30 : 0;",
+    "sexpr": "(cond (binary == (sym external 'ctrl:elytra_fly') (bool true)) (unary - (f32 30)) (f32 0))"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/Arm.rotation[0].pre[0]",
+    "len": 66,
+    "molang": "-0.75 * ysm.head_pitch + (ctrl.elytra_fly == true ? -40 : 0);",
+    "sexpr": "(binary + (binary * (unary - (f32 0.75)) (sym external 'ysm:head_pitch')) (cond (binary == (sym external 'ctrl:elytra_fly') (bool true)) (unary - (f32 40)) (f32 0)))"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/Arm.rotation[0].pre[1]",
+    "len": 89,
+    "molang": "ysm.head_yaw < 0 ? -10 - 0.7 * ysm.head_yaw : -10 - 0.2 * ysm.head_yaw;",
+    "sexpr": "(cond (binary < (sym external 'ysm:head_yaw') (f32 0)) (binary - (unary - (f32 10)) (binary * (f32 0.7) (sym external 'ysm:head_yaw'))) (binary - (unary - (f32 10)) (binary * (f32 0.2) (sym external 'ysm:head_yaw'))))"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/Arm.rotation[0].pre[2]",
+    "len": 66,
+    "molang": "(ctrl.elytra_fly == true ? -20 : 0) + -ysm.head_pitch / 5;",
+    "sexpr": "(binary + (cond (binary == (sym external 'ctrl:elytra_fly') (bool true)) (unary - (f32 20)) (f32 0)) (binary / (unary - (sym external 'ysm:head_pitch')) (f32 5)))"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/Head.rotation[0].pre[0]",
+    "len": 2,
+    "molang": "",
+    "sexpr": "(unset)"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/Head.rotation[0].pre[1]",
+    "len": 123,
+    "molang": "(ctrl.elytra_fly == true ? 0 : -27.5) + (ysm.head_yaw < 0 ? (1 - 0.7) * ysm.head_yaw : (1 - 0.2) * ysm.head_yaw);",
+    "sexpr": "(binary + (cond (binary == (sym external 'ctrl:elytra_fly') (bool true)) (f32 0) (unary - (f32 27.5))) (cond (binary < (sym external 'ysm:head_yaw') (f32 0)) (binary * (binary - (f32 1) (f32 0.7)) (sym external 'ysm:head_yaw')) (binary * (binary - (f32 1) (f32 0.2)) (sym external 'ysm:head_yaw'))))"
+   }
+  ]
+ },
+ "../samples/mxc/wine_fox_07_jk.mxc": {
+  "size": 830266,
+  "containerId": "15d89e12b37fa0d1b530c37616a3d5a81ec1998dcfc808d52043f14dd2adbdcd",
+  "targets": {
+   "player": {
+    "programs": 797,
+    "decoded": 797,
+    "failed": 0,
+    "errors": [],
+    "anims": 5,
+    "geo": {
+     "main": 113,
+     "arm": 8
+    }
+   }
+  },
+  "programs": 797,
+  "decoded": 797,
+  "failed": 0,
+  "opcodes": {
+   "Assignment": 218,
+   "Symbol": 1794,
+   "Binary": 1515,
+   "F32": 2366,
+   "Conditional": 310,
+   "Bool": 189,
+   "Unary": 516,
+   "Unset": 18,
+   "String": 79
+  },
+  "examples": [
+   {
+    "location": "anim extra/extra0.instr[0].prog[0]",
+    "len": 47,
+    "molang": "v.roaming.a = 1 - v.roaming.b;",
+    "sexpr": "(assign (sym instance '__ysm_roaming_a') (binary - (f32 1) (sym instance '__ysm_roaming_b')))"
+   },
+   {
+    "location": "anim extra/extra0.instr[1].prog[0]",
+    "len": 40,
+    "molang": "v.roaming.b = v.roaming.a;",
+    "sexpr": "(assign (sym instance '__ysm_roaming_b') (sym instance '__ysm_roaming_a'))"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/AllHead.rotation[0].pre[0]",
+    "len": 37,
+    "molang": "ctrl.elytra_fly == true ? -30 : 0;",
+    "sexpr": "(cond (binary == (sym external 'ctrl:elytra_fly') (bool true)) (unary - (f32 30)) (f32 0))"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/Arm.rotation[0].pre[0]",
+    "len": 66,
+    "molang": "-0.75 * ysm.head_pitch + (ctrl.elytra_fly == true ? -40 : 0);",
+    "sexpr": "(binary + (binary * (unary - (f32 0.75)) (sym external 'ysm:head_pitch')) (cond (binary == (sym external 'ctrl:elytra_fly') (bool true)) (unary - (f32 40)) (f32 0)))"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/Arm.rotation[0].pre[1]",
+    "len": 89,
+    "molang": "ysm.head_yaw < 0 ? -10 - 0.7 * ysm.head_yaw : -10 - 0.2 * ysm.head_yaw;",
+    "sexpr": "(cond (binary < (sym external 'ysm:head_yaw') (f32 0)) (binary - (unary - (f32 10)) (binary * (f32 0.7) (sym external 'ysm:head_yaw'))) (binary - (unary - (f32 10)) (binary * (f32 0.2) (sym external 'ysm:head_yaw'))))"
+   },
+   {
+    "location": "anim tac/tac:aim:fire:pistol/Arm.rotation[0].pre[2]",
+    "len": 66,
+    "molang": "(ctrl.elytra_fly == true ? -20 : 0) + -ysm.head_pitch / 5;",
+    "sexpr": "(binary + (cond (binary == (sym external 'ctrl:elytra_fly') (bool true)) (unary - (f32 20)) (f32 0)) (binary / (unary - (sym external 'ysm:head_pitch')) (f32 5)))"
+   }
+  ]
+ },
+ "../samples/mxc/wine_fox_22_elf.mxc": {
+  "size": 1507739,
+  "containerId": "7a488f10377b43411e890a79bc34c798a9a508ebe373f4117c642062a1e58dc2",
+  "targets": {
+   "player": {
+    "programs": 1448,
+    "decoded": 1448,
+    "failed": 0,
+    "errors": [],
+    "anims": 8,
+    "geo": {
+     "main": 226,
+     "arm": 16
+    }
+   },
+   "projectile/0000": {
+    "programs": 1,
+    "decoded": 1,
+    "failed": 0,
+    "errors": [],
+    "anims": 1,
+    "geo": {
+     "main": 5
+    }
+   }
+  },
+  "programs": 1449,
+  "decoded": 1449,
+  "failed": 0,
+  "opcodes": {
+   "Symbol": 3310,
+   "Conditional": 1204,
+   "Binary": 3202,
+   "F32": 4778,
+   "Unary": 936,
+   "Unset": 843,
+   "String": 117,
+   "Bool": 194,
+   "Assignment": 239,
+   "Coalesce": 1
+  },
+  "examples": [
+   {
+    "location": "anim irons_spell_books/iss:cast_t_pose/ysmGlowmofazhenL.scale[0].pre[0]",
+    "len": 13,
+    "molang": "o;",
+    "sexpr": "(sym external 'global:o')"
+   },
+   {
+    "location": "anim irons_spell_books/iss:charge_arrow/AllBody.rotation[0].pre[1]",
+    "len": 44,
+    "molang": "ysm.head_yaw > 0 ? -ysm.head_yaw;",
+    "sexpr": "(cond (binary > (sym external 'ysm:head_yaw') (f32 0)) (unary - (sym external 'ysm:head_yaw')) (unset))"
+   },
+   {
+    "location": "anim irons_spell_books/iss:charge_arrow/Arm.rotation[2].pre[1]",
+    "len": 26,
+    "molang": "ysm.head_pitch / 9;",
+    "sexpr": "(binary / (sym external 'ysm:head_pitch') (f32 9))"
+   },
+   {
+    "location": "anim irons_spell_books/iss:charge_arrow/Arm.rotation[2].pre[2]",
+    "len": 19,
+    "molang": "ysm.head_pitch;",
+    "sexpr": "(sym external 'ysm:head_pitch')"
+   },
+   {
+    "location": "anim irons_spell_books/iss:charge_arrow/Head.rotation[1].pre[1]",
+    "len": 31,
+    "molang": "65.2536 + 0.5 * ysm.head_yaw;",
+    "sexpr": "(binary + (f32 65.2536) (binary * (f32 0.5) (sym external 'ysm:head_yaw')))"
+   },
+   {
+    "location": "anim irons_spell_books/iss:charge_arrow/Head.rotation[2].pre[1]",
+    "len": 24,
+    "molang": "70.4355 + ysm.head_yaw;",
+    "sexpr": "(binary + (f32 70.4355) (sym external 'ysm:head_yaw'))"
+   }
+  ]
+ }
+}

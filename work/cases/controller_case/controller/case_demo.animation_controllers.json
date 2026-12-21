@@ -1,0 +1,52 @@
+{
+	"format_version": "1.19.0",
+	"animation_controllers": {
+		"player.case_demo": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"animations": ["idle"],
+					"on_entry": [
+						"v.roaming.ctrl_state = 0;",
+						"v.roaming.alert = 0;"
+					],
+					"transitions": [
+						{ "alert": "q.is_sneaking && ctrl.idle && !ctrl.playing_extra_animation" },
+						{ "relaxed": "v.roaming.next_pose == 2 && ctrl.idle && !ctrl.playing_extra_animation" }
+					],
+					"blend_transition": 0.25
+				},
+				"alert": {
+					"animations": [
+						{ "walk": "ctrl.playing_extra_animation" },
+						"idle"
+					],
+					"on_entry": [
+						"v.roaming.ctrl_state = 1;",
+						"v.roaming.alert = 1;"
+					],
+					"on_exit": [
+						"v.roaming.alert = 0;"
+					],
+					"sound_effects": [
+						{ "effect": "def1" }
+					],
+					"transitions": [
+						{ "default": "q.all_animations_finished || !q.is_sneaking" }
+					],
+					"blend_transition": { "0.0": 0.0, "0.5": 1.0 }
+				},
+				"relaxed": {
+					"animations": ["idle"],
+					"on_entry": [
+						"v.roaming.ctrl_state = 2;"
+					],
+					"transitions": [
+						{ "default": "q.all_animations_finished || v.roaming.next_pose != 2" }
+					],
+					"blend_transition": 0.4
+				}
+			}
+		}
+	}
+}

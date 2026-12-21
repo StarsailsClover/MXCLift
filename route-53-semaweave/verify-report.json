@@ -1,0 +1,1758 @@
+{
+  "summary": {
+    "total": 48,
+    "byte_identical": 44,
+    "ast_equivalent_bytes_differ": 0,
+    "ir_only_opcode": 4,
+    "ast_differ": 0,
+    "recompile_failed": 0,
+    "decode_failed": 0,
+    "codec_roundtrip_total": 48,
+    "codec_roundtrip_stable": 48
+  },
+  "rows": [
+    {
+      "id": "article_sample",
+      "source": "v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010b090705010f5f5f79736d5f726f616d696e675f610001000000000b09070501027761000100000040010000803f04010000803f",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1",
+      "ast": [
+        [
+          "cond",
+          [
+            "binary",
+            7,
+            [
+              "symbol",
+              1,
+              "__ysm_roaming_a",
+              false,
+              []
+            ],
+            [
+              "f32",
+              0
+            ]
+          ],
+          [
+            "cond",
+            [
+              "binary",
+              7,
+              [
+                "symbol",
+                1,
+                "wa",
+                false,
+                []
+              ],
+              [
+                "f32",
+                1073741824
+              ]
+            ],
+            [
+              "f32",
+              1065353216
+            ],
+            [
+              "unset"
+            ]
+          ],
+          [
+            "f32",
+            1065353216
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010b090705010f5f5f79736d5f726f616d696e675f610001000000000b09070501027761000100000040010000803f04010000803f",
+      "recompiled_molang": "v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1",
+      "codec_stable": true
+    },
+    {
+      "id": "add_mul",
+      "source": "v.a + v.b * 2",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0109090501016100090b05010162000100000040",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a + v.b * 2",
+      "ast": [
+        [
+          "binary",
+          9,
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "binary",
+            11,
+            [
+              "symbol",
+              1,
+              "b",
+              false,
+              []
+            ],
+            [
+              "f32",
+              1073741824
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0109090501016100090b05010162000100000040",
+      "recompiled_molang": "v.a + v.b * 2",
+      "codec_stable": true
+    },
+    {
+      "id": "sin_compare",
+      "source": "math.sin(q.anim_time * 90) > 0.5 ? 1 : 0",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010b09050503086d6174683a73696e0101090b05030f71756572793a616e696d5f74696d6500010000b442010000003f010000803f0100000000",
+      "error": "",
+      "synthetic": false,
+      "molang": "math.sin(q.anim_time * 90) > 0.5 ? 1 : 0",
+      "ast": [
+        [
+          "cond",
+          [
+            "binary",
+            5,
+            [
+              "symbol",
+              3,
+              "math:sin",
+              true,
+              [
+                [
+                  "binary",
+                  11,
+                  [
+                    "symbol",
+                    3,
+                    "query:anim_time",
+                    false,
+                    []
+                  ],
+                  [
+                    "f32",
+                    1119092736
+                  ]
+                ]
+              ]
+            ],
+            [
+              "f32",
+              1056964608
+            ]
+          ],
+          [
+            "f32",
+            1065353216
+          ],
+          [
+            "f32",
+            0
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010b09050503086d6174683a73696e0101090b05030f71756572793a616e696d5f74696d6500010000b442010000003f010000803f0100000000",
+      "recompiled_molang": "math.sin(q.anim_time * 90) > 0.5 ? 1 : 0",
+      "codec_stable": true
+    },
+    {
+      "id": "unary_neg",
+      "source": "-v.a",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0108020501016100",
+      "error": "",
+      "synthetic": false,
+      "molang": "-v.a",
+      "ast": [
+        [
+          "unary",
+          2,
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0108020501016100",
+      "recompiled_molang": "-v.a",
+      "codec_stable": true
+    },
+    {
+      "id": "unary_not",
+      "source": "!v.b",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0108010501016200",
+      "error": "",
+      "synthetic": false,
+      "molang": "!v.b",
+      "ast": [
+        [
+          "unary",
+          1,
+          [
+            "symbol",
+            1,
+            "b",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0108010501016200",
+      "recompiled_molang": "!v.b",
+      "codec_stable": true
+    },
+    {
+      "id": "unary_pos",
+      "source": "+v.c",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0108030501016300",
+      "error": "",
+      "synthetic": false,
+      "molang": "+v.c",
+      "ast": [
+        [
+          "unary",
+          3,
+          [
+            "symbol",
+            1,
+            "c",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0108030501016300",
+      "recompiled_molang": "+v.c",
+      "codec_stable": true
+    },
+    {
+      "id": "member_nested",
+      "source": "v.roaming.x",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0105010f5f5f79736d5f726f616d696e675f7800",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.roaming.x",
+      "ast": [
+        [
+          "symbol",
+          1,
+          "__ysm_roaming_x",
+          false,
+          []
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0105010f5f5f79736d5f726f616d696e675f7800",
+      "recompiled_molang": "v.roaming.x",
+      "codec_stable": true
+    },
+    {
+      "id": "index",
+      "source": "v.a[b]",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "01070501016100050308676c6f62616c3a6200",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a[b]",
+      "ast": [
+        [
+          "index",
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "symbol",
+            3,
+            "global:b",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "01070501016100050308676c6f62616c3a6200",
+      "recompiled_molang": "v.a[b]",
+      "codec_stable": true
+    },
+    {
+      "id": "ternary",
+      "source": "v.a > 1 ? 2 : 3",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010b09050501016100010000803f01000000400100004040",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a > 1 ? 2 : 3",
+      "ast": [
+        [
+          "cond",
+          [
+            "binary",
+            5,
+            [
+              "symbol",
+              1,
+              "a",
+              false,
+              []
+            ],
+            [
+              "f32",
+              1065353216
+            ]
+          ],
+          [
+            "f32",
+            1073741824
+          ],
+          [
+            "f32",
+            1077936128
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010b09050501016100010000803f01000000400100004040",
+      "recompiled_molang": "v.a > 1 ? 2 : 3",
+      "codec_stable": true
+    },
+    {
+      "id": "ternary_open",
+      "source": "v.a > 1 ? 2",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010b09050501016100010000803f010000004004",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a > 1 ? 2",
+      "ast": [
+        [
+          "cond",
+          [
+            "binary",
+            5,
+            [
+              "symbol",
+              1,
+              "a",
+              false,
+              []
+            ],
+            [
+              "f32",
+              1065353216
+            ]
+          ],
+          [
+            "f32",
+            1073741824
+          ],
+          [
+            "unset"
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010b09050501016100010000803f010000004004",
+      "recompiled_molang": "v.a > 1 ? 2",
+      "codec_stable": true
+    },
+    {
+      "id": "assign",
+      "source": "v.a = 5",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010c0501016100010000a040",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a = 5",
+      "ast": [
+        [
+          "assign",
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "f32",
+            1084227584
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010c0501016100010000a040",
+      "recompiled_molang": "v.a = 5",
+      "codec_stable": true
+    },
+    {
+      "id": "block",
+      "source": "{ v.a = 1; v.b = 2 }",
+      "mode": "INSTRUCTION",
+      "original_ok": true,
+      "original_hex": "010d020c0501016100010000803f0c05010162000100000040",
+      "error": "",
+      "synthetic": false,
+      "molang": "{v.a = 1; v.b = 2;}",
+      "ast": [
+        [
+          "block",
+          [
+            [
+              "assign",
+              [
+                "symbol",
+                1,
+                "a",
+                false,
+                []
+              ],
+              [
+                "f32",
+                1065353216
+              ]
+            ],
+            [
+              "assign",
+              [
+                "symbol",
+                1,
+                "b",
+                false,
+                []
+              ],
+              [
+                "f32",
+                1073741824
+              ]
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010d020c0501016100010000803f0c05010162000100000040",
+      "recompiled_molang": "{v.a = 1; v.b = 2;}",
+      "codec_stable": true
+    },
+    {
+      "id": "loop",
+      "source": "loop(10, { c.x = c.x + 1 })",
+      "mode": "INSTRUCTION",
+      "original_ok": true,
+      "original_hex": "010f01000020410d010c05030d79736d2e636f6e746578743a7800090905030d79736d2e636f6e746578743a7800010000803f",
+      "error": "",
+      "synthetic": false,
+      "molang": "loop(10, {c.x = c.x + 1;})",
+      "ast": [
+        [
+          "loop",
+          [
+            "f32",
+            1092616192
+          ],
+          [
+            "block",
+            [
+              [
+                "assign",
+                [
+                  "symbol",
+                  3,
+                  "ysm.context:x",
+                  false,
+                  []
+                ],
+                [
+                  "binary",
+                  9,
+                  [
+                    "symbol",
+                    3,
+                    "ysm.context:x",
+                    false,
+                    []
+                  ],
+                  [
+                    "f32",
+                    1065353216
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010f01000020410d010c05030d79736d2e636f6e746578743a7800090905030d79736d2e636f6e746578743a7800010000803f",
+      "recompiled_molang": "loop(10, {c.x = c.x + 1;})",
+      "codec_stable": true
+    },
+    {
+      "id": "foreach",
+      "source": "for_each(t.item, v.list, { c.y = t.item })",
+      "mode": "INSTRUCTION",
+      "original_ok": true,
+      "original_hex": "011002046974656d0501046c697374000d010c05030d79736d2e636f6e746578743a79000502046974656d00",
+      "error": "",
+      "synthetic": false,
+      "molang": "for_each(t.item, v.list, {c.y = t.item;})",
+      "ast": [
+        [
+          "foreach",
+          2,
+          "item",
+          [
+            "symbol",
+            1,
+            "list",
+            false,
+            []
+          ],
+          [
+            "block",
+            [
+              [
+                "assign",
+                [
+                  "symbol",
+                  3,
+                  "ysm.context:y",
+                  false,
+                  []
+                ],
+                [
+                  "symbol",
+                  2,
+                  "item",
+                  false,
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "011002046974656d0501046c697374000d010c05030d79736d2e636f6e746578743a79000502046974656d00",
+      "recompiled_molang": "for_each(t.item, v.list, {c.y = t.item;})",
+      "codec_stable": true
+    },
+    {
+      "id": "fn_call",
+      "source": "fn.foo(1, 2)",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0105041579736d2e757365722d66756e6374696f6e3a666f6f0102010000803f0100000040",
+      "error": "",
+      "synthetic": false,
+      "molang": "fn.foo(1, 2)",
+      "ast": [
+        [
+          "symbol",
+          4,
+          "ysm.user-function:foo",
+          true,
+          [
+            [
+              "f32",
+              1065353216
+            ],
+            [
+              "f32",
+              1073741824
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0105041579736d2e757365722d66756e6374696f6e3a666f6f0102010000803f0100000040",
+      "recompiled_molang": "fn.foo(1, 2)",
+      "codec_stable": true
+    },
+    {
+      "id": "ext_call",
+      "source": "math.clamp(q.speed, 0, 1)",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0105030a6d6174683a636c616d70010305030b71756572793a7370656564000100000000010000803f",
+      "error": "",
+      "synthetic": false,
+      "molang": "math.clamp(q.speed, 0, 1)",
+      "ast": [
+        [
+          "symbol",
+          3,
+          "math:clamp",
+          true,
+          [
+            [
+              "symbol",
+              3,
+              "query:speed",
+              false,
+              []
+            ],
+            [
+              "f32",
+              0
+            ],
+            [
+              "f32",
+              1065353216
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0105030a6d6174683a636c616d70010305030b71756572793a7370656564000100000000010000803f",
+      "recompiled_molang": "math.clamp(q.speed, 0, 1)",
+      "codec_stable": true
+    },
+    {
+      "id": "coalesce",
+      "source": "q.a ?? v.b",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010a05030771756572793a61000501016200",
+      "error": "",
+      "synthetic": false,
+      "molang": "q.a ?? v.b",
+      "ast": [
+        [
+          "coalesce",
+          [
+            "symbol",
+            3,
+            "query:a",
+            false,
+            []
+          ],
+          [
+            "symbol",
+            1,
+            "b",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010a05030771756572793a61000501016200",
+      "recompiled_molang": "q.a ?? v.b",
+      "codec_stable": true
+    },
+    {
+      "id": "arrow",
+      "source": "v.a -> v.b",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "011105010161000501016200",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a->v.b",
+      "ast": [
+        [
+          "with",
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "symbol",
+            1,
+            "b",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "011105010161000501016200",
+      "recompiled_molang": "v.a->v.b",
+      "codec_stable": true
+    },
+    {
+      "id": "bool_true",
+      "source": "true",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010201",
+      "error": "",
+      "synthetic": false,
+      "molang": "true",
+      "ast": [
+        [
+          "bool",
+          1
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010201",
+      "recompiled_molang": "true",
+      "codec_stable": true
+    },
+    {
+      "id": "bool_false",
+      "source": "false",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010200",
+      "error": "",
+      "synthetic": false,
+      "molang": "false",
+      "ast": [
+        [
+          "bool",
+          0
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010200",
+      "recompiled_molang": "false",
+      "codec_stable": true
+    },
+    {
+      "id": "string_lit",
+      "source": "'hello'",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "01030568656c6c6f",
+      "error": "",
+      "synthetic": false,
+      "molang": "'hello'",
+      "ast": [
+        [
+          "string",
+          "hello"
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "01030568656c6c6f",
+      "recompiled_molang": "'hello'",
+      "codec_stable": true
+    },
+    {
+      "id": "null_lit",
+      "source": "null",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0104",
+      "error": "",
+      "synthetic": false,
+      "molang": "",
+      "ast": [
+        [
+          "unset"
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0104",
+      "recompiled_molang": "null",
+      "codec_stable": true
+    },
+    {
+      "id": "logic_and_or",
+      "source": "v.a < v.b && v.b < v.c || v.d >= 0",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0109020901090305010161000501016200090305010162000501016300090605010164000100000000",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a < v.b && v.b < v.c || v.d >= 0",
+      "ast": [
+        [
+          "binary",
+          2,
+          [
+            "binary",
+            1,
+            [
+              "binary",
+              3,
+              [
+                "symbol",
+                1,
+                "a",
+                false,
+                []
+              ],
+              [
+                "symbol",
+                1,
+                "b",
+                false,
+                []
+              ]
+            ],
+            [
+              "binary",
+              3,
+              [
+                "symbol",
+                1,
+                "b",
+                false,
+                []
+              ],
+              [
+                "symbol",
+                1,
+                "c",
+                false,
+                []
+              ]
+            ]
+          ],
+          [
+            "binary",
+            6,
+            [
+              "symbol",
+              1,
+              "d",
+              false,
+              []
+            ],
+            [
+              "f32",
+              0
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0109020901090305010161000501016200090305010162000501016300090605010164000100000000",
+      "recompiled_molang": "v.a < v.b && v.b < v.c || v.d >= 0",
+      "codec_stable": true
+    },
+    {
+      "id": "assign_member",
+      "source": "v.a.b = 1",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010c0605010161000162010000803f",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a.b = 1",
+      "ast": [
+        [
+          "assign",
+          [
+            "member",
+            [
+              "symbol",
+              1,
+              "a",
+              false,
+              []
+            ],
+            "b"
+          ],
+          [
+            "f32",
+            1065353216
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010c0605010161000162010000803f",
+      "recompiled_molang": "v.a.b = 1",
+      "codec_stable": true
+    },
+    {
+      "id": "assign_index",
+      "source": "v.a[0] = 2",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010c07050101610001000000000100000040",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a[0] = 2",
+      "ast": [
+        [
+          "assign",
+          [
+            "index",
+            [
+              "symbol",
+              1,
+              "a",
+              false,
+              []
+            ],
+            [
+              "f32",
+              0
+            ]
+          ],
+          [
+            "f32",
+            1073741824
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010c07050101610001000000000100000040",
+      "recompiled_molang": "v.a[0] = 2",
+      "codec_stable": true
+    },
+    {
+      "id": "local_assign",
+      "source": "t.tmp = 3",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010c050203746d70000100004040",
+      "error": "",
+      "synthetic": false,
+      "molang": "t.tmp = 3",
+      "ast": [
+        [
+          "assign",
+          [
+            "symbol",
+            2,
+            "tmp",
+            false,
+            []
+          ],
+          [
+            "f32",
+            1077936128
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010c050203746d70000100004040",
+      "recompiled_molang": "t.tmp = 3",
+      "codec_stable": true
+    },
+    {
+      "id": "ext_context",
+      "source": "c.x",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0105030d79736d2e636f6e746578743a7800",
+      "error": "",
+      "synthetic": false,
+      "molang": "c.x",
+      "ast": [
+        [
+          "symbol",
+          3,
+          "ysm.context:x",
+          false,
+          []
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0105030d79736d2e636f6e746578743a7800",
+      "recompiled_molang": "c.x",
+      "codec_stable": true
+    },
+    {
+      "id": "ext_query",
+      "source": "q.yaw_speed",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0105030f71756572793a7961775f737065656400",
+      "error": "",
+      "synthetic": false,
+      "molang": "q.yaw_speed",
+      "ast": [
+        [
+          "symbol",
+          3,
+          "query:yaw_speed",
+          false,
+          []
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0105030f71756572793a7961775f737065656400",
+      "recompiled_molang": "q.yaw_speed",
+      "codec_stable": true
+    },
+    {
+      "id": "ext_ysm",
+      "source": "ysm.second_order",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0105031079736d3a7365636f6e645f6f7264657200",
+      "error": "",
+      "synthetic": false,
+      "molang": "ysm.second_order",
+      "ast": [
+        [
+          "symbol",
+          3,
+          "ysm:second_order",
+          false,
+          []
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0105031079736d3a7365636f6e645f6f7264657200",
+      "recompiled_molang": "ysm.second_order",
+      "codec_stable": true
+    },
+    {
+      "id": "neq",
+      "source": "v.a != v.b",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "01090805010161000501016200",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a != v.b",
+      "ast": [
+        [
+          "binary",
+          8,
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "symbol",
+            1,
+            "b",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "01090805010161000501016200",
+      "recompiled_molang": "v.a != v.b",
+      "codec_stable": true
+    },
+    {
+      "id": "sub_left_assoc",
+      "source": "v.a - v.b - v.c",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "01090a090a050101610005010162000501016300",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a - v.b - v.c",
+      "ast": [
+        [
+          "binary",
+          10,
+          [
+            "binary",
+            10,
+            [
+              "symbol",
+              1,
+              "a",
+              false,
+              []
+            ],
+            [
+              "symbol",
+              1,
+              "b",
+              false,
+              []
+            ]
+          ],
+          [
+            "symbol",
+            1,
+            "c",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "01090a090a050101610005010162000501016300",
+      "recompiled_molang": "v.a - v.b - v.c",
+      "codec_stable": true
+    },
+    {
+      "id": "division",
+      "source": "v.a / v.b",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "01090c05010161000501016200",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a / v.b",
+      "ast": [
+        [
+          "binary",
+          12,
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "symbol",
+            1,
+            "b",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "01090c05010161000501016200",
+      "recompiled_molang": "v.a / v.b",
+      "codec_stable": true
+    },
+    {
+      "id": "math_pi",
+      "source": "math.pi",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "0101db0f4940",
+      "error": "",
+      "synthetic": false,
+      "molang": "3.14159274",
+      "ast": [
+        [
+          "f32",
+          1078530011
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "0101db0f4940",
+      "recompiled_molang": "3.14159274",
+      "codec_stable": true
+    },
+    {
+      "id": "eq_string",
+      "source": "q.name == 'x'",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "01090705030a71756572793a6e616d6500030178",
+      "error": "",
+      "synthetic": false,
+      "molang": "q.name == 'x'",
+      "ast": [
+        [
+          "binary",
+          7,
+          [
+            "symbol",
+            3,
+            "query:name",
+            false,
+            []
+          ],
+          [
+            "string",
+            "x"
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "01090705030a71756572793a6e616d6500030178",
+      "recompiled_molang": "q.name == 'x'",
+      "codec_stable": true
+    },
+    {
+      "id": "return_instr",
+      "source": "return 1",
+      "mode": "INSTRUCTION",
+      "original_ok": true,
+      "original_hex": "010e0101010000803f",
+      "error": "",
+      "synthetic": false,
+      "molang": "return 1",
+      "ast": [
+        [
+          "control",
+          1,
+          [
+            [
+              "f32",
+              1065353216
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010e0101010000803f",
+      "recompiled_molang": "return 1",
+      "codec_stable": true
+    },
+    {
+      "id": "break_instr",
+      "source": "break",
+      "mode": "INSTRUCTION",
+      "original_ok": true,
+      "original_hex": "010e02",
+      "error": "",
+      "synthetic": false,
+      "molang": "break",
+      "ast": [
+        [
+          "control",
+          2,
+          []
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010e02",
+      "recompiled_molang": "break",
+      "codec_stable": true
+    },
+    {
+      "id": "continue_instr",
+      "source": "continue",
+      "mode": "INSTRUCTION",
+      "original_ok": true,
+      "original_hex": "010e03",
+      "error": "",
+      "synthetic": false,
+      "molang": "continue",
+      "ast": [
+        [
+          "control",
+          3,
+          []
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010e03",
+      "recompiled_molang": "continue",
+      "codec_stable": true
+    },
+    {
+      "id": "multi_stmt",
+      "source": "v.a = 1; v.b = v.a + 1; v.b > 0 ? 2 : 0",
+      "mode": "INSTRUCTION",
+      "original_ok": true,
+      "original_hex": "030c0501016100010000803f0c050101620009090501016100010000803f0b09050501016200010000000001000000400100000000",
+      "error": "",
+      "synthetic": false,
+      "molang": " v.a = 1; v.b = v.a + 1; v.b > 0 ? 2 : 0;",
+      "ast": [
+        [
+          "assign",
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "f32",
+            1065353216
+          ]
+        ],
+        [
+          "assign",
+          [
+            "symbol",
+            1,
+            "b",
+            false,
+            []
+          ],
+          [
+            "binary",
+            9,
+            [
+              "symbol",
+              1,
+              "a",
+              false,
+              []
+            ],
+            [
+              "f32",
+              1065353216
+            ]
+          ]
+        ],
+        [
+          "cond",
+          [
+            "binary",
+            5,
+            [
+              "symbol",
+              1,
+              "b",
+              false,
+              []
+            ],
+            [
+              "f32",
+              0
+            ]
+          ],
+          [
+            "f32",
+            1073741824
+          ],
+          [
+            "f32",
+            0
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "030c0501016100010000803f0c050101620009090501016100010000803f0b09050501016200010000000001000000400100000000",
+      "recompiled_molang": " v.a = 1; v.b = v.a + 1; v.b > 0 ? 2 : 0;",
+      "codec_stable": true
+    },
+    {
+      "id": "nested_ternary",
+      "source": "v.a ? v.b ? 1 : 2 : 3",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "010b05010161000b0501016200010000803f01000000400100004040",
+      "error": "",
+      "synthetic": false,
+      "molang": "v.a ? v.b ? 1 : 2 : 3",
+      "ast": [
+        [
+          "cond",
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "cond",
+            [
+              "symbol",
+              1,
+              "b",
+              false,
+              []
+            ],
+            [
+              "f32",
+              1065353216
+            ],
+            [
+              "f32",
+              1073741824
+            ]
+          ],
+          [
+            "f32",
+            1077936128
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010b05010161000b0501016200010000803f01000000400100004040",
+      "recompiled_molang": "v.a ? v.b ? 1 : 2 : 3",
+      "codec_stable": true
+    },
+    {
+      "id": "neg_mul",
+      "source": "-v.a * v.b",
+      "mode": "EXPRESSION",
+      "original_ok": true,
+      "original_hex": "01090b080205010161000501016200",
+      "error": "",
+      "synthetic": false,
+      "molang": "-v.a * v.b",
+      "ast": [
+        [
+          "binary",
+          11,
+          [
+            "unary",
+            2,
+            [
+              "symbol",
+              1,
+              "a",
+              false,
+              []
+            ]
+          ],
+          [
+            "symbol",
+            1,
+            "b",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "01090b080205010161000501016200",
+      "recompiled_molang": "-v.a * v.b",
+      "codec_stable": true
+    },
+    {
+      "id": "fail_member_call",
+      "source": "v.a.b()",
+      "mode": "EXPRESSION",
+      "original_ok": false,
+      "original_hex": "",
+      "error": "frontend: UNSUPPORTED at harness:fail_member_call:0: invocation through a struct member is not representable in Portable Program V1",
+      "synthetic": false,
+      "verdict": "frontend-rejected"
+    },
+    {
+      "id": "fail_syntax",
+      "source": "v.a +",
+      "mode": "EXPRESSION",
+      "original_ok": false,
+      "original_hex": "",
+      "error": "frontend: SYNTAX at harness:fail_syntax:5: expected expression",
+      "synthetic": false,
+      "verdict": "frontend-rejected"
+    },
+    {
+      "id": "math_abs",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "original_ok": true,
+      "original_hex": "0112010108020100006040",
+      "error": "",
+      "synthetic": true,
+      "molang": "math.abs(-3.5)",
+      "ast": [
+        [
+          "math",
+          1,
+          [
+            [
+              "unary",
+              2,
+              [
+                "f32",
+                1080033280
+              ]
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "ir-only-opcode",
+      "recompiled_hex": "010503086d6174683a616273010108020100006040",
+      "recompiled_molang": "math.abs(-3.5)",
+      "codec_stable": true
+    },
+    {
+      "id": "math_clamp",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "original_ok": true,
+      "original_hex": "01120203013333333f0100000000010000803f",
+      "error": "",
+      "synthetic": true,
+      "molang": "math.clamp(0.699999988, 0, 1)",
+      "ast": [
+        [
+          "math",
+          2,
+          [
+            [
+              "f32",
+              1060320051
+            ],
+            [
+              "f32",
+              0
+            ],
+            [
+              "f32",
+              1065353216
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "ir-only-opcode",
+      "recompiled_hex": "0105030a6d6174683a636c616d700103013333333f0100000000010000803f",
+      "recompiled_molang": "math.clamp(0.699999988, 0, 1)",
+      "codec_stable": true
+    },
+    {
+      "id": "math_sin_deg",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "original_ok": true,
+      "original_hex": "01120d01090b05030f71756572793a616e696d5f74696d6500010000b442",
+      "error": "",
+      "synthetic": true,
+      "molang": "math.sin(q.anim_time * 90)",
+      "ast": [
+        [
+          "math",
+          13,
+          [
+            [
+              "binary",
+              11,
+              [
+                "symbol",
+                3,
+                "query:anim_time",
+                false,
+                []
+              ],
+              [
+                "f32",
+                1119092736
+              ]
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "ir-only-opcode",
+      "recompiled_hex": "010503086d6174683a73696e0101090b05030f71756572793a616e696d5f74696d6500010000b442",
+      "recompiled_molang": "math.sin(q.anim_time * 90)",
+      "codec_stable": true
+    },
+    {
+      "id": "math_lerp",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "original_ok": true,
+      "original_hex": "011206030100000000010000803f010000003f",
+      "error": "",
+      "synthetic": true,
+      "molang": "math.lerp(0, 1, 0.5)",
+      "ast": [
+        [
+          "math",
+          6,
+          [
+            [
+              "f32",
+              0
+            ],
+            [
+              "f32",
+              1065353216
+            ],
+            [
+              "f32",
+              1056964608
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "ir-only-opcode",
+      "recompiled_hex": "010503096d6174683a6c65727001030100000000010000803f010000003f",
+      "recompiled_molang": "math.lerp(0, 1, 0.5)",
+      "codec_stable": true
+    },
+    {
+      "id": "synthetic_foreach",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "original_ok": true,
+      "original_hex": "011002046974656d0501046c697374000502046974656d00",
+      "error": "",
+      "synthetic": true,
+      "molang": "for_each(t.item, v.list, t.item)",
+      "ast": [
+        [
+          "foreach",
+          2,
+          "item",
+          [
+            "symbol",
+            1,
+            "list",
+            false,
+            []
+          ],
+          [
+            "symbol",
+            2,
+            "item",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "011002046974656d0501046c697374000502046974656d00",
+      "recompiled_molang": "for_each(t.item, v.list, t.item)",
+      "codec_stable": true
+    },
+    {
+      "id": "with_context",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "original_ok": true,
+      "original_hex": "011105010161000501016200",
+      "error": "",
+      "synthetic": true,
+      "molang": "v.a->v.b",
+      "ast": [
+        [
+          "with",
+          [
+            "symbol",
+            1,
+            "a",
+            false,
+            []
+          ],
+          [
+            "symbol",
+            1,
+            "b",
+            false,
+            []
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "011105010161000501016200",
+      "recompiled_molang": "v.a->v.b",
+      "codec_stable": true
+    },
+    {
+      "id": "control_return",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "original_ok": true,
+      "original_hex": "010e0101010000803f",
+      "error": "",
+      "synthetic": true,
+      "molang": "return 1",
+      "ast": [
+        [
+          "control",
+          1,
+          [
+            [
+              "f32",
+              1065353216
+            ]
+          ]
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010e0101010000803f",
+      "recompiled_molang": "return 1",
+      "codec_stable": true
+    },
+    {
+      "id": "control_break",
+      "source": "<synthetic IR>",
+      "mode": "SYNTHETIC",
+      "original_ok": true,
+      "original_hex": "010e02",
+      "error": "",
+      "synthetic": true,
+      "molang": "break",
+      "ast": [
+        [
+          "control",
+          2,
+          []
+        ]
+      ],
+      "decode_ok": true,
+      "verdict": "byte-identical",
+      "recompiled_hex": "010e02",
+      "recompiled_molang": "break",
+      "codec_stable": true
+    }
+  ]
+}
