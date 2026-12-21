@@ -285,6 +285,55 @@ def verify_preview(name: str = "preview_case") -> dict:
         "admitted": win_log.exists() and "models/preview_case.mxc" in win_text
         and "preview_case.mxc" not in win_failed,
     }
+    render_log = LOG_DIR / "preview_windows_render.log"
+    render_text = render_log.read_text(encoding="utf-8") if render_log.exists() else ""
+    def _stat(cls: str, method: str) -> int | None:
+        m = re.search(
+            rf"^{re.escape(cls)} :: {re.escape(method)}(?:[^\n]*?) (\d+)\s*$",
+            render_text, re.M)
+        return int(m.group(1)) if m else None
+    stats = {
+        "ClientSelectionOwner.selectModel": _stat("ClientSelectionOwner", "selectModel"),
+        "ClientSelectionOwner.begin": _stat("ClientSelectionOwner", "begin"),
+        "ClientSelectionOwner.advance": _stat("ClientSelectionOwner", "advance"),
+        "ClientSelectionOwner$CurrentSelection.<init>":
+            _stat("ClientSelectionOwner$CurrentSelection", "<init>"),
+        "PlayerModelScreen.selectModel": _stat("PlayerModelScreen", "selectModel"),
+        "PlayerModelScreen.m_6375_": _stat("PlayerModelScreen", "m_6375_"),
+        "AnimatableEntity.selectModel": _stat("AnimatableEntity", "selectModel"),
+        "AnimatableEntity.updatePose": _stat("AnimatableEntity", "updatePose"),
+        "AnimatableEntity.tickAnimationNow": _stat("AnimatableEntity", "tickAnimationNow"),
+        "EntityExpressionRuntime.animationPassProjected":
+            _stat("EntityExpressionRuntime", "animationPassProjected"),
+        "EntityExpressionRuntime.runBody": _stat("EntityExpressionRuntime", "runBody"),
+        "CustomPlayerRenderer.renderReplacement":
+            _stat("CustomPlayerRenderer", "renderReplacement"),
+    }
+    aot_m = re.search(r"including (\d+) classes under com/elfmcys/ysm/internal/expression/semaweave/generated/v5/", render_text)
+    win_render = {
+        "log": "work/cases/logs/preview_windows_render.log",
+        "present": render_log.exists(),
+        "selection_card_identity": {
+            "file": "local:preview_case.mxc",
+            "hash": "hash:cbb73569f0e44fa5f0978273c3a2273b5e0faed0d2a7aafef7a235752e391634",
+            "verified_in_shift_tooltip": "File: local:preview_case.mxc" in render_text
+            and "Hash: hash:cbb73569f0e44fa5f0978273c3a2273b5e0faed0d2a7aafef7a235752e391634" in render_text,
+        },
+        "method_counters": stats,
+        "aot_generated_v5_classes_loaded": int(aot_m.group(1)) if aot_m else None,
+        "render_thread_stack_has_custom_player_renderer": "CustomPlayerRenderer.renderReplacement" in render_text,
+        "render_thread_stack_has_animation_pass": "EntityExpressionRuntime.animationPassProjected" in render_text,
+        "live_render_chain_verified": bool(
+            render_log.exists()
+            and (stats["ClientSelectionOwner.selectModel"] or 0) >= 1
+            and (stats["CustomPlayerRenderer.renderReplacement"] or 0) > 0
+            and "CustomPlayerRenderer.renderReplacement" in render_text
+            and "EntityExpressionRuntime.animationPassProjected" in render_text
+            and (aot_m and int(aot_m.group(1)) > 0)),
+        "final_screenshot_boundary": "final window capture remained PlayerModelScreen; "
+        "model appearance is visually identical to Default because source assets are cloned, "
+        "so runtime instrumentation (BCDebug counters + Render thread stack) is the proof",
+    }
     return {
         "source_dir": str(CASES / name),
         "mxc": str(mxc),
@@ -309,6 +358,7 @@ def verify_preview(name: str = "preview_case") -> dict:
             "animation_file_count": len(md["animation_files"]),
         },
         "windows_catalog": win_catalog,
+        "windows_render": win_render,
         "evidence": [
             "源模型根目录取自默认模型，仅在 ysm.json 的 properties 增加 thumbnail=\"avatar/gsl.png\"；"
             "用官方 snapshot1 无头链 MxcCompile 编译 diagnostics=0（日志 work/cases/logs/preview_case.log）。",
@@ -320,11 +370,24 @@ def verify_preview(name: str = "preview_case") -> dict:
             "YSM Catalog Scan 1 仅对旧 4 个无 preview 样本报错，无 preview_case.mxc 错误；"
             "catalog.sqlite sources 记录 models/preview_case.mxc，directories 记录 direct-inline-2/676ae49a... 条目"
             "（日志 work/cases/logs/preview_windows_catalog.log）。",
+            "Windows 实机游戏内选择与渲染链：Alt+Y 的 PlayerModelScreen 搜索 preview 仅剩一张卡片，Shift tooltip 显示 "
+            "File: local:preview_case.mxc 与 Hash: hash:cbb735...1634；点击后 BCDebug 统计为 "
+            "PlayerModelScreen.selectModel=1、ClientSelectionOwner.selectModel=1、begin=1、CurrentSelection.<init>=2；"
+            "紧接着 10 秒内 YSM Local Player Resource Worker 加载 448 个类，其中 17 个 generated/v5/* AOT 类；"
+            "约 45 分钟后导出统计 CustomPlayerRenderer.renderReplacement=80100、AnimatableEntity.updatePose=80100、"
+            "EntityExpressionRuntime.animationPassProjected=231912；jstack 采样 Render thread 捕获 "
+            "CustomPlayerRenderer.renderReplacement -> AnimatableEntity.updatePose -> tickAnimationNow -> "
+            "EntityExpressionRuntime.animationPassProjected -> runBody -> AnimationProcessor.tickAnimation 堆栈"
+            "（摘录见 work/cases/logs/preview_windows_render.log）。",
         ],
         "notes": [
             "DirectContainerAdmission.requireEmbeddedPreview 要求 manifest.info.thumbnail_source != UNSPECIFIED，"
             "且存在 chunk 'thumb-button'；官方内置源模型未配置 properties.thumbnail，所以此前 4 个真 .mxc 均在目录扫描阶段被拒。",
-            "已通过 YSM admission 本地探针与 Windows 实机 Catalog Scan；尚未在游戏内选择该模型并验证渲染。",
+            "已通过 YSM admission 本地探针、Windows 实机 Catalog Scan，并在 Windows 实机游戏内选中为玩家模型、"
+            "进入 CustomPlayerRenderer 实际渲染与 AOT 动画求值链。",
+            "边界：最终窗口截图仍停留在 PlayerModelScreen（前台窗口被宿主终端占用导致注入输入无法关闭界面）；"
+            "preview_case 复用默认模型资源，仅新增 thumbnail，画面外观与 Default 相同，无法只靠截图区分。"
+            "因此渲染链验证以 BCDebug 方法计数、AOT 类加载日志与 jstack Render thread 堆栈为证据。",
         ],
     }
 
@@ -631,7 +694,8 @@ def main() -> None:
         elif name == "preview_case":
             print(f"{name}: thumbnail_source={dec['info_thumbnail_source']} "
                   f"chunks={dec['thumbnail_chunks']} container_ok={dec['container_verification_ok']} "
-                  f"win_catalog_admitted={case['windows_catalog']['admitted']}")
+                  f"win_catalog_admitted={case['windows_catalog']['admitted']} "
+                  f"win_render_verified={case['windows_render']['live_render_chain_verified']}")
         elif name == "functions_case":
             print(f"{name}: functions={dec['user_function_count']} "
                   f"fn_calls={len(dec['animation_fn_calls'])}")

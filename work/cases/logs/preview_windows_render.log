@@ -1,0 +1,105 @@
+# preview_case.mxc — Windows live selection and render-chain evidence (2026-12-21)
+# Instance: ysm-trace-1201 (Minecraft 1.20.1 + Forge 47.3.0 + YSM 3.0-snap2 + BCDebugJavaAgent v26.1)
+# World: New World (singleplayer), process PID 33400, window handle 15600426 (GLFW30, 1280x720 client)
+# NOTE: excerpts below are copied verbatim from the live run artifacts on the Windows host;
+#       the full launch log and method-stats export remain on that host, not in this repository.
+
+[1] Catalog prerequisite already recorded in preview_windows_catalog.log
+- preview_case.mxc staged in <instance>\ysm\model\ and indexed by Catalog Scan 1 as local:preview_case.mxc.
+- Four older .mxc controls were still rejected with "Direct model container has no embedded preview".
+- After selection, no new ERROR/WARN line about preview_case or any model install failure appears in launch_detached.log.
+
+[2] In-game PlayerModelScreen selection (screenshots; local time 19:08-19:12, UTC+8)
+- Alt+Y opened PlayerModelScreen; search text "preview" left exactly one card (pink-haired maid thumbnail).
+- Shift tooltip on that card:
+    File: local:preview_case.mxc
+    Hash: hash:cbb73569f0e44fa5f0978273c3a2273b5e0faed0d2a7aafef7a235752e391634
+  The displayed name "Default" is the metadata name; ShowModelIdFirst=false in config\ysm-client.toml.
+- Left mouse click selected the card at 19:12:05 (UTC+8).
+
+[3] BCDebug method counters (bcdebug-method-stats.json, exported 19:57:43 UTC+8, ~45 min after click)
+# class :: method :: descriptor :: entryCount
+ClientSelectionOwner :: selectModel :: (Lcom/elfmcys/ysm/model/domain/ModelId;Ljava/lang/String;)V :: 1
+ClientSelectionOwner :: begin :: (Lcom/elfmcys/ysm/model/selection/SelectionTarget;Lcom/elfmcys/ysm/model/selection/ClientSelectionOwner$Kind;)V :: 1
+ClientSelectionOwner :: advance :: (Lcom/elfmcys/ysm/model/selection/ClientSelectionOwner$Intent;Lcom/elfmcys/ysm/model/selection/ClientSelectionOwner$Player;)V :: 6
+ClientSelectionOwner$CurrentSelection :: <init> :: (Lcom/elfmcys/ysm/model/selection/SelectionTarget;JLcom/elfmcys/ysm/network/protocol/RoamingDictionary;Lcom/elfmcys/ysm/model/selection/PlayerPreferenceSession$Scope;)V :: 2
+PlayerModelScreen :: selectModel :: (Lcom/elfmcys/ysm/model/domain/ModelId;Ljava/lang/String;)V :: 1
+PlayerModelScreen :: m_6375_ (mouseClicked) :: 5
+PlayerModelScreen :: m_7933_ (keyPressed) :: 7
+PlayerModelScreen :: m_5534_ (charTyped) :: 1
+PlayerModelScreen :: m_88315_ (render) :: 36445
+PlayerModelScreen :: renderReferenceEntity :: 36445
+AnimatableEntity :: selectModel :: 7
+AnimatableEntity :: updateModelSelection :: 7
+AnimatableEntity :: finishModelSelection :: 7
+AnimatableEntity :: acceptInstallation :: 5
+AnimatableEntity :: prepareInstallation :: 11 / 5 (two overloads)
+AnimatableEntity :: installedForSelection :: 61542
+AnimatableEntity :: hasInstalledModel :: 1629210
+AnimatableEntity :: getInstalledModelId :: 123755
+AnimatableEntity :: updatePose :: 80100
+AnimatableEntity :: tickAnimationNow :: 235099
+AnimatableEntity :: lambda$tickAnimationNow$9 :: 231912
+EntityExpressionRuntime :: animationPassProjected :: 231912
+EntityExpressionRuntime :: runBody :: 231912
+CustomPlayerRenderer :: renderReplacement :: 80100
+CustomPlayerRenderer :: lambda$renderReplacement$1 :: 80100
+# Source note: ClientSelectionOwner has exactly two `new CurrentSelection` sites (textureOnly branch and regular commit branch);
+# the second construction after selectModel/begin is consistent with the initial default selection plus the clicked preview_case selection commit.
+
+[4] AOT compilation immediately after the click (launch_detached.log, UTC 11:12:05-11:12:15)
+- 448 "Class loaded" lines from thread [YSM Local Player Resource Worker] in this 10 s window,
+  including 17 classes under com/elfmcys/ysm/internal/expression/semaweave/generated/v5/.
+- First generated classes (11:12:15.416997Z):
+    [YSM Local Player Resource Worker] Class loaded: com.elfmcys.ysm.internal.expression.semaweave.generated.v5.gff278c623feec5d7e75e7c46.E0
+    [YSM Local Player Resource Worker] Class loaded: com.elfmcys.ysm.internal.expression.semaweave.generated.v5.gff278c623feec5d7e75e7c46.E1
+    [YSM Local Player Resource Worker] Class loaded: com.elfmcys.ysm.internal.expression.semaweave.generated.v5.gff278c623feec5d7e75e7c46.E2
+- Last generated classes (11:12:15.777408Z / 11:12:15.779916Z):
+    [YSM Local Player Resource Worker] Class loaded: com.elfmcys.ysm.internal.expression.semaweave.generated.v5.g3d46cd0dd86990df955a6144.Root$R
+    [YSM Local Player Resource Worker] Class loaded: com.elfmcys.ysm.internal.expression.semaweave.generated.v5.g3d46cd0dd86990df955a6144.Root$S
+
+[5] Live Render thread stack during player rendering (jstack 33400, sample 13 in loop, local time ~20:09, UTC+8)
+"Render thread" ... RUNNABLE
+	at com.elfmcys.ysm.geckolib3.core.keyframe.bone.TransitionKeyFrame.getLerpPoint(ysm@3.0-snap2-forge+mc1.20.1/TransitionKeyFrame.java:19)
+	at com.elfmcys.ysm.geckolib3.core.keyframe.point.KeyFramePoint.getLerpPoint(ysm@3.0-snap2-forge+mc1.20.1/KeyFramePoint.java:17)
+	at com.elfmcys.ysm.geckolib3.core.controller.CodedAnimationController$SingleBoneAnimationQueue.pollRotationPoint(ysm@3.0-snap2-forge+mc1.20.1/CodedAnimationController.java:249)
+	at com.elfmcys.ysm.geckolib3.core.processor.AnimationProcessor.lambda$tickAnimation$1(ysm@3.0-snap2-forge+mc1.20.1/AnimationProcessor.java:120)
+	at com.elfmcys.ysm.geckolib3.core.processor.AnimationProcessor$$Lambda/0x000000801f530248.accept(ysm@3.0-snap2-forge+mc1.20.1/Unknown Source)
+	at com.elfmcys.ysm.geckolib3.core.controller.CodedAnimationController.visitBoneAnimationQueues(ysm@3.0-snap2-forge+mc1.20.1/CodedAnimationController.java:182)
+	at com.elfmcys.ysm.geckolib3.core.controller.HybridAnimationController.visitBoneAnimationQueues(ysm@3.0-snap2-forge+mc1.20.1/HybridAnimationController.java:108)
+	at com.elfmcys.ysm.geckolib3.core.processor.AnimationProcessor.tickAnimation(ysm@3.0-snap2-forge+mc1.20.1/AnimationProcessor.java:113)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.lambda$tickAnimationNow$8(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:820)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity$$Lambda/0x000000801f52c848.run(ysm@3.0-snap2-forge+mc1.20.1/Unknown Source)
+	at com.elfmcys.ysm.expression.host.DeclarationComponentScope.evaluate(ysm@3.0-snap2-forge+mc1.20.1/DeclarationComponentScope.java:131)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.lambda$tickAnimationNow$9(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:811)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity$$Lambda/0x000000801f527c30.run(ysm@3.0-snap2-forge+mc1.20.1/Unknown Source)
+	at com.elfmcys.ysm.expression.aot.EntityExpressionRuntime.runBody(ysm@3.0-snap2-forge+mc1.20.1/EntityExpressionRuntime.java:826)
+	at com.elfmcys.ysm.expression.aot.EntityExpressionRuntime.animationPassProjected(ysm@3.0-snap2-forge+mc1.20.1/EntityExpressionRuntime.java:363)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.tickAnimationNow(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:810)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.tickAnimation(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:743)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.computePose(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:570)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.lambda$updatePose$4(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:546)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity$$Lambda/0x000000801f544aa8.get(ysm@3.0-snap2-forge+mc1.20.1/Unknown Source)
+	at com.elfmcys.ysm.client.entity.EntityExecutionLifecycle.scoped(ysm@3.0-snap2-forge+mc1.20.1/EntityExecutionLifecycle.java:261)
+	at com.elfmcys.ysm.client.entity.EntityExecutionLifecycle.inCall(ysm@3.0-snap2-forge+mc1.20.1/EntityExecutionLifecycle.java:248)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.inCall(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:1887)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.updatePose(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:546)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.update(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:536)
+	at com.elfmcys.ysm.client.entity.AnimatableEntity.update(ysm@3.0-snap2-forge+mc1.20.1/AnimatableEntity.java:517)
+	at com.elfmcys.ysm.client.renderer.CustomPlayerRenderer.renderReplacement(ysm@3.0-snap2-forge+mc1.20.1/CustomPlayerRenderer.java:61)
+# Interpretation: the world player renderer is executing the installed model's AOT animation runtime
+# (EntityExpressionRuntime -> DeclarationComponentScope -> AnimationProcessor -> coded/hybrid controller).
+
+[6] Clean shutdown (launch_detached.log, local time 20:09:56-20:10:04, UTC+8)
+[20:09:56] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[20:10:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[20:10:01] [Server thread/INFO] [minecraft/Minecraft]: ThreadedAnvilChunkStorage: All dimensions are saved
+2026-12-21T12:10:04.512265300Z [BCDebug-Shutdown] Export complete. Total method records: 12337
+
+[7] Boundary / caveat
+- The model selection screen could not be closed by injected input because the Windows foreground window was held by the
+  harness console (terminal process); after reconnection both real input and WM_KEY messages were not delivered to the game.
+  The final window capture therefore remains PlayerModelScreen (search box "preview_", the single card, normal tooltip).
+- preview_case is a byte-for-byte clone of the default assets plus properties.thumbnail, so its rendered appearance is
+  visually identical to Default; no screenshot-only distinction was possible. The runtime evidence above is the proof that
+  selection committed and the installed model's render/animation chain executed.
