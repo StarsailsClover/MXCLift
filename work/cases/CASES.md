@@ -1,7 +1,7 @@
 # YSM 3.0 `.mxc` 逆向闭环补样 —— 复杂用例报告（physics / user_functions / controller）
 
 > 生成时间：2026-12-21（Asia/Shanghai）
-> 工作目录：`.`
+> 工作目录：`/home/user/Doubao/chats/38460589109225474`
 > 本报告对应机器可读数据：`work/cases/cases_report.json`；独立解码脚本：`work/cases/verify_cases.py`。
 
 ## 1. 结论速览
@@ -250,6 +250,7 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
   - `./work/cases/logs/physics_probe_snap4.log`
   - `./work/cases/logs/preview_case.log`
   - `./work/cases/logs/preview_admission_probe.log`
+  - `./work/cases/logs/preview_windows_catalog.log`
 - 编译中间目录：`./work/mxc-cases-tmp/`（三个子目录，各含 staged `<hash>.mxc`）。
 
 ## 8. 补充：opcode_case（2026-12-21）
@@ -266,4 +267,4 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
 
 ## 10. 补充：preview_case —— 通过 DirectContainerAdmission 的 embedded preview 检查（2026-12-21）
 
-Windows 实机拒收 `no embedded preview` 的根因已定位：`DirectContainerAdmission.requireEmbeddedPreview` 要求 `manifest.info.thumbnail_source != UNSPECIFIED` 且存在 `thumb-button` chunk。默认源 `ysm.json` 缺少 `properties.thumbnail`，所以官方无头编译链不会写预览。在 `work/cases/preview_case/ysm.json` 的 `properties` 增加 `"thumbnail": "avatar/gsl.png"` 后，用官方 snapshot1 链重编得到 `samples/mxc-cases/preview_case.mxc`（372,815 B，sha256 `e355bb976de3b1f556f0bbd368fe3fb6b7f53c370a00c03c7936c744151a3583`）：`manifest.info.thumbnail_source=1`，`thumb-button` chunk 为 AVIF 4668 B。用 snap2 jar 的 `ManagedContainer.openDirect` + `DirectContainerAdmission.requireEmbeddedPreview` 本地探针验证：旧 `physics_case.mxc` 被拒，`preview_case.mxc` 通过（ADMITTED）。详见 `work/cases/CASES-preview.md`；实机加载验证待续。
+Windows 实机拒收 `no embedded preview` 的根因已定位：`DirectContainerAdmission.requireEmbeddedPreview` 要求 `manifest.info.thumbnail_source != UNSPECIFIED` 且存在 `thumb-button` chunk。默认源 `ysm.json` 缺少 `properties.thumbnail`，所以官方无头编译链不会写预览。在 `work/cases/preview_case/ysm.json` 的 `properties` 增加 `"thumbnail": "avatar/gsl.png"` 后，用官方 snapshot1 链重编得到 `samples/mxc-cases/preview_case.mxc`（372,815 B，sha256 `e355bb976de3b1f556f0bbd368fe3fb6b7f53c370a00c03c7936c744151a3583`）：`manifest.info.thumbnail_source=1`，`thumb-button` chunk 为 AVIF 4668 B。用 snap2 jar 的 `ManagedContainer.openDirect` + `DirectContainerAdmission.requireEmbeddedPreview` 本地探针验证：旧 `physics_case.mxc` 被拒，`preview_case.mxc` 通过（ADMITTED）。随后在 Windows 实机 `ysm-trace-1201` 启动 MC 1.20.1 + Forge 47.3.0 + YSM snap2 复测：`YSM Catalog Scan 1` 只对旧 4 个样本报 `no embedded preview`，无 `preview_case.mxc` 错误；扫描后的 `catalog.sqlite` 的 `sources` 出现 `models/preview_case.mxc`（27 builtin + 1 = 28 条），`directories` 出现 `direct-inline-2/676ae49a...` 内联条目（7,131 B，含 `thumb-button` AVIF chunk）。尚未在游戏内选择该模型并验证渲染。详见 `work/cases/CASES-preview.md` 与 `work/cases/logs/preview_windows_catalog.log`。

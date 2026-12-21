@@ -274,6 +274,17 @@ def verify_preview(name: str = "preview_case") -> dict:
     player = next(t for t in man["render_targets"] if t["target_id"] == "player")
     pblob = M.find_chunk(c, f"blob-{player['blob_id']}")
     md = M.parse_model_data(pblob.data)
+    win_log = LOG_DIR / "preview_windows_catalog.log"
+    win_text = win_log.read_text(encoding="utf-8") if win_log.exists() else ""
+    win_failed = re.findall(r"Model source failed location=local:([^\s\r\n]+)", win_text)
+    win_catalog = {
+        "log": "work/cases/logs/preview_windows_catalog.log",
+        "present": win_log.exists(),
+        "failed_sources": win_failed,
+        "preview_case_listed": "models/preview_case.mxc" in win_text,
+        "admitted": win_log.exists() and "models/preview_case.mxc" in win_text
+        and "preview_case.mxc" not in win_failed,
+    }
     return {
         "source_dir": str(CASES / name),
         "mxc": str(mxc),
@@ -297,6 +308,7 @@ def verify_preview(name: str = "preview_case") -> dict:
             "physics_map_keys": list(md["physics"].keys()),
             "animation_file_count": len(md["animation_files"]),
         },
+        "windows_catalog": win_catalog,
         "evidence": [
             "源模型根目录取自默认模型，仅在 ysm.json 的 properties 增加 thumbnail=\"avatar/gsl.png\"；"
             "用官方 snapshot1 无头链 MxcCompile 编译 diagnostics=0（日志 work/cases/logs/preview_case.log）。",
@@ -304,11 +316,15 @@ def verify_preview(name: str = "preview_case") -> dict:
             "用 snapshot1 jar 的 DirectContainerAdmission/ManagedContainer 本地探针："
             "无 thumbnail 的 physics_case.mxc 被 'Direct model container has no embedded preview' 拒收；"
             "本 preview_case.mxc 通过（日志 work/cases/logs/preview_admission_probe.log）。",
+            "Windows 实机 ysm-trace-1201（MC 1.20.1 + Forge 47.3.0 + YSM snap2）启动扫描："
+            "YSM Catalog Scan 1 仅对旧 4 个无 preview 样本报错，无 preview_case.mxc 错误；"
+            "catalog.sqlite sources 记录 models/preview_case.mxc，directories 记录 direct-inline-2/676ae49a... 条目"
+            "（日志 work/cases/logs/preview_windows_catalog.log）。",
         ],
         "notes": [
             "DirectContainerAdmission.requireEmbeddedPreview 要求 manifest.info.thumbnail_source != UNSPECIFIED，"
             "且存在 chunk 'thumb-button'；官方内置源模型未配置 properties.thumbnail，所以此前 4 个真 .mxc 均在目录扫描阶段被拒。",
-            "已通过 YSM admission 本地探针；未在本轮做 Minecraft 实机加载验证。",
+            "已通过 YSM admission 本地探针与 Windows 实机 Catalog Scan；尚未在游戏内选择该模型并验证渲染。",
         ],
     }
 
@@ -614,7 +630,8 @@ def main() -> None:
                   f"top_fields={dec['player_blob_top_fields']}")
         elif name == "preview_case":
             print(f"{name}: thumbnail_source={dec['info_thumbnail_source']} "
-                  f"chunks={dec['thumbnail_chunks']} container_ok={dec['container_verification_ok']}")
+                  f"chunks={dec['thumbnail_chunks']} container_ok={dec['container_verification_ok']} "
+                  f"win_catalog_admitted={case['windows_catalog']['admitted']}")
         elif name == "functions_case":
             print(f"{name}: functions={dec['user_function_count']} "
                   f"fn_calls={len(dec['animation_fn_calls'])}")

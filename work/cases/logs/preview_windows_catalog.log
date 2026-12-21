@@ -1,0 +1,42 @@
+# Windows live Minecraft catalog scan — preview_case.mxc (2026-12-21)
+# Host: Windows (env client:582478:2891030952690825), instance ysm-trace-1201
+# Launcher: MCDebugLauncher v26.3.0-alpha.2
+# Runtime: Minecraft 1.20.1 + Forge 47.3.0 + ysm-3.0-snap2-forge+mc1.20.1.jar + BCDebugJavaAgent v26.1
+# Sample: C:\Users\Sails\AppData\Roaming\mdl\instances\ysm-trace-1201\ysm\model\preview_case.mxc
+# Sample size: 372815 bytes
+# Sample sha256: e355bb976de3b1f556f0bbd368fe3fb6b7f53c370a00c03c7936c744151a3583
+
+[launch_detached.log — YSM Catalog Scan 1, local time +08:00]
+[18:49:57] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_07_jk.mxc
+  Caused by: java.io.IOException: Direct model container has no embedded preview
+[18:49:57] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_01_taisho_maid.mxc
+  Caused by: java.io.IOException: Direct model container has no embedded preview
+[18:49:57] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:default.mxc
+  Caused by: java.io.IOException: Direct model container has no embedded preview
+[18:49:57] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_22_elf.mxc
+  Caused by: java.io.IOException: Direct model container has no embedded preview
+
+- Search over the full launch_detached.log: "Model source failed" occurs 4 times (the four baseline samples above);
+  zero mentions of preview_case.mxc; zero "Direct model container has no embedded preview" entries for preview_case.mxc.
+- The four rejected files were left in place as controls; preview_case.mxc was added as a fifth file in ysm/model/.
+- YSM Catalog Scan 1 completed and YSM Catalog Reload 1 returned; no catalog error is logged for preview_case.mxc.
+
+[catalog.sqlite — snapshot copied from ysm\cache\f\catalog.sqlite after the scan]
+- sources rows: 28 total
+  - 27 builtin rows (source LIKE 'builtin/%', each has file_id/instance)
+  - 1 non-builtin row:
+      source      = models/preview_case.mxc
+      model       = hash:cbb73569f0e44fa5f0978273c3a2273b5e0faed0d2a7aafef7a235752e391634
+      container   = 676ae49acbdc41bc762a2570e68cf6de76c7cd16c285bd1d014aa48feb550e4f
+      file_id     = NULL (direct-container source; converted objects table has 27 builtin entries only)
+  - the four rejected baseline files have no rows in sources
+- directories:
+      key  = direct-inline-2/676ae49acbdc41bc762a2570e68cf6de76c7cd16c285bd1d014aa48feb550e4f
+      size = 7131 bytes
+      sha256 = b566bc704b66d37aa09317625ae440facd1919fd82f5f07cba0aea63b6767912
+      payload contains "YSGP2" header, manifest with thumbnail_source=1 and "thumb-button" AVIF chunk.
+
+[status]
+- Minecraft instance was stopped after log/database capture.
+- Scope of this verification: DirectContainerAdmission / catalog scan acceptance on Windows live runtime.
+- Not yet verified: selecting preview_case.mxc as a player model and rendering it inside a world.
