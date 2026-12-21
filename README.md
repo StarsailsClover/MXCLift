@@ -1,154 +1,173 @@
-# MXCLift
+<p style="font-size:28px;text-align:center;"><b>MXCLift</b></p>
 
-**MXL** | Empirical reverse-engineering of the Yes Steve Model 3.0 `.mxc` format — a four-route survey, a Semaweave bytecode decompiler, a 30-model bake → restore → score harness, and live Minecraft runtime tracing.
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639?style=flat-square)
+![Status: v26.0-Alpha 1](https://img.shields.io/badge/Status-v26.0--Alpha%201-2ea44f?style=flat-square)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![JDK 21](https://img.shields.io/badge/JDK-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 
-> 对 YSM 3.0 `.mxc`（Mixed Asset Container）的实证型逆向预探索：四条备选路线 + 5.3 协同逆向闭环，Linux 无头侧与 Windows 实机侧都跑出了可复核的产物。
+> **MXL** | Empirical reverse-engineering of the Yes Steve Model 3.0 `.mxc` (Mixed Asset Container) format — a four-route survey, a Semaweave bytecode decompiler, a 30-model bake → restore → score harness, and live Minecraft runtime tracing.
 
-起点是 cubk 的文章 [**《Lifting the Yes Steve Model 3.0 MXC Format》**](https://cubk.cn/articles/lifting-ysm-mxc-format)（cubk.cn，2026-12-07）和 cubk 的解析器仓库 [**OpenYSM/YSMParser**](https://github.com/OpenYSM/YSMParser)。
-本仓库在这个基础上做交叉验证与扩展：把 `.mxc` 的容器、Semaweave 字节码、几何还原、运行时求值链路都实测了一遍，并把「源 → 烘焙 → 反推 → 对账」做成了可重复执行的 harness。
+> [!NOTE]
+> This repository stands on cubk's article [*Lifting the Yes Steve Model 3.0 MXC Format*](https://cubk.cn/articles/lifting-ysm-mxc-format) and the parser repository [OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser). Every number below comes from runs recorded here — cross-validated against both.
 
----
-
-## 引用与致谢
-
-**cubk 的工作（本仓库的出发点与对照基准）**
-
-- 文章：cubk, *Lifting the Yes Steve Model 3.0 MXC Format*, 2026-12-07 — <https://cubk.cn/articles/lifting-ysm-mxc-format>
-- 仓库：**[OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser)** — YSM 全版本解密 / 转 Blockbench 工程（MIT，v0.4.1 @ `1b84f01`）。本仓库从源码原生编译 v0.4.1，在 4 个基线样本与 30 个模型语料上用它做交叉复核与几何对账（未改动其源码）。
-- 同组织其他仓库：[OpenYSM/YSM-Report](https://github.com/OpenYSM/YSM-Report)（早期 YSM 分析报告）、[OpenYSM/OpenYSM](https://github.com/OpenYSM/OpenYSM)
-- 前文：[Yes Steve Model Technical Report](https://cubk.cn/en/articles/yes-steve-model-technical-report)、[OpenYSM Technical Report](https://cubk.cn/en/articles/openysm-technical-report)
-
-**官方与第三方**
-
-- YesSteveModel 官方源码、规范与 proto（Apache-2.0）：<https://github.com/YesSteveModel/YesSteveModel>（`docs/standards/asset-container.md`、`src/main/proto/**`）
-- 公开模型语料：<https://github.com/YesSteveModel/YSM-Model>
-- YSM-Toolbox：<https://github.com/Asuuuuuuuuu-gpu/YSM-Toolbox>
-- 工具链：StarsailsClover/[MCDebugLauncher](https://github.com/StarsailsClover/MCDebugLauncher)（MDL）、NDBlockConnect/[BCDebugJavaAgent](https://github.com/NDBlockConnect/BCDebugJavaAgent)、NDBlockConnect/[Despotes](https://github.com/NDBlockConnect/Despotes)、Blockbench 5.2.4、JDK 21
+[中文文档](README_zh.md)
 
 ---
 
-## 结论速览
+## 1 Introduction
 
-| 层面 | 一句话结论 |
+`MXCLift` is a research snapshot: an empirical reverse-engineering pre-survey of the **Yes Steve Model 3.0 `.mxc`** format. It covers four candidate routes plus a collaborative "route 5.3" reverse-engineering loop, with reproducible outputs from both a headless Linux workspace and a live Windows Minecraft session.
+
+The starting point is cubk's article [*Lifting the Yes Steve Model 3.0 MXC Format*](https://cubk.cn/articles/lifting-ysm-mxc-format) (cubk.cn, 2026-12-07) and cubk's parser repository [**OpenYSM/YSMParser**](https://github.com/OpenYSM/YSMParser). This repository cross-validates and extends that work: it measures the `.mxc` container, Semaweave bytecode, geometry restoration and the runtime evaluation chain end to end, and turns "source → bake → lift back → reconcile" into a repeatable harness.
+
+**Status:** `v26.0-Alpha 1` — research snapshot, not a supported product.
+
+## 2 Findings at a glance
+
+### 2.1 Layer-by-layer conclusions
+
+<!-- GitH  ub  @S   ta   rsa   i   lsClo   v   er -->
+
+| Layer | One-line conclusion |
 |---|---|
-| 容器 | `EF BB BF` + `YSGP2\n\n` + 小端固定头 + 属性表 + chunk 表（含 BLAKE3-256 校验）；manifest 是 protobuf（Info / RenderTarget / CommonAssets / Settings）。独立 Python 解析器对 4 个基线样本容器层全过（含 verification chunk 的 BLAKE3 校验）。 |
-| Semaweave 字节码 | `PortableProgram` 是 AST 式语法树（18 个 opcode，不是栈指令）。官方引擎 48 例往返：44 例逐字节一致、0 AST 不一致、4 例 Math-only IR；**30 个模型 29,259 段程序解码 0 失败**；真实语料 opcode 覆盖 14/18（缺 Math / Loop / ForEach / WithContext，Math 由合成 IR 验证）。文章样例 `v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1` 反编译文本与原文逐字节一致。 |
-| 几何 | **骨骼级 `name / parent / pivot / rotation` 100% 精确**（5,962 / 5,962 根骨骼）——这是对文章「origin/size/pivot/rotation/UV 被擦除」的实测细化：被擦除的只是 **cube 级**。cube 级 0.1 舍入多重集命中：`size 81.3%`、`rotation 82.9%`、`origin 32.0%`、per-face `uv 79.1%`（16,583 / 20,955，详见下表）。 |
-| 四条路线 | ① 前置拦截只在作者侧有效；③ 渲染侧逆向是主力（**视觉等价的近似重建**，不能承诺逐字段原稿）；② 动态追踪用于语义 / 求值验证；④ 统计先验只适合做歧义打分。详见下表。 |
-| Windows 实机 | Blockbench 5.2.4 导入 YSMParser 还原工程 **4/4 成功**；MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 跟踪到游戏内求值热路径全部走 **AOT 生成类**（`generated/v5/*.executeFloat`），`semaweave/interpreter` 子包在游戏内增量 **0**；4 个 `.mxc` 放入 `ysm/model/` 被 `DirectContainerAdmission` 以 *no embedded preview* 拒收。 |
-| physics | `3.0-snapshot1` 公开构建不落盘 physics（jar 内无相关 proto 类）；用例与解码器已备好，待含 `PhysicsModelProto` 的新构建复跑。 |
+| Container | `EF BB BF` + `YSGP2\n\n` + little-endian fixed header + property table + chunk table (with BLAKE3-256 verification); the manifest is protobuf (Info / RenderTarget / CommonAssets / Settings). An independent Python parser passes the container layer on all 4 baseline samples, including the verification chunk's BLAKE3 check. |
+| Semaweave bytecode | `PortableProgram` is an AST-style syntax tree (18 opcodes, not a stack instruction set). Official-engine round-trip on 48 cases: 44 byte-identical, 0 AST mismatches, 4 Math-only IR; **29,259 programs across 30 models decoded with 0 failures**; real-corpus opcode coverage is 14/18 (Math / Loop / ForEach / WithContext missing; Math is covered by synthesized IR). The article's sample `v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1` decompiles byte-identically to the original text. |
+| Geometry | **Bone-level `name / parent / pivot / rotation` is 100% exact** (5,962 / 5,962 bones) — a measured refinement of the article's "origin / size / pivot / rotation / UV erased": only the **cube level** is erased. Cube-level 0.1-rounding multiset hit rates: `size` 81.3%, `rotation` 82.9%, `origin` 32.0%, per-face `uv` 79.1% (16,583 / 20,955; see §2.3). |
+| Four routes | ① Pre-export interception works only on the author's side; ③ render-side reverse engineering is the main line (**visually equivalent approximate reconstruction**, not a field-exact original); ② dynamic tracing verifies semantics / evaluation; ④ statistical priors only score ambiguity. See §2.2. |
+| Windows live run | Blockbench 5.2.4 imported the YSMParser-restored projects **4/4**; MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 showed the in-game evaluation hot path runs entirely through **AOT-generated classes** (`generated/v5/*.executeFloat`) and the `semaweave/interpreter` subpackage adds **0** calls in-game; 4 real `.mxc` files placed in `ysm/model/` were rejected by `DirectContainerAdmission` with *no embedded preview*. |
+| physics | The public `3.0-snapshot1` build does not serialise physics (no related proto class in the jar); cases and decoder are ready for a build that ships `PhysicsModelProto`. |
 
-### 四条路线一览
+### 2.2 The four routes
 
-| 路线 | 本环境可落地性 | 实测到的程度 | 硬性局限 / 阻塞 | 定位 |
+| Route | Feasibility here | Measured extent | Hard limits / blockers | Role |
 |---|---|---|---|---|
-| ① 前置拦截 | 可行（无头编译链已打通） | 用官方编译链无头编译出 4 个真 `.mxc`；定位 `RawModelSource.readFile/readJson` 等最佳拦截缝 | 只对「导出前 / 导出中」有效；对别人已发布的 `.mxc` 无效 | 保留原稿字段的唯一确定路线（需作者侧环境 / 授权源） |
-| ② 动态运行时追踪 | 部分可行（离线解释器可跑） | 引擎 jar 独立解码 / 编码；离线构造环境执行 `1+2=3.0` | 无 MC 宿主注册表拿不到真实 query 值；不恢复原文 | 语义验证 / 受控求值对照 |
-| ③ 渲染侧逆向 | 可行（源码编译 YSMParser 0.4.1，4/4 样本解析） | 骨骼级 100% 精确；cube 级 size / rotation 多数可复，origin / pivot 不唯一 | cube 级 pivot / inflate / mirror / per-face uv_rotation 在信息论上不可恢复 | **主力路线** |
-| ④ 统计与预测补全 | 可行但价值有限 | 83 内置几何 + 181 bbmodel、约 14.4 万 cube 的统计实测 | 先验（网格 / 15° 角度 / UV 版式）不严格，只能做歧义消解与候选打分 | 辅助路线 |
-| ⑤ 5.3 协同逆向 | 已跑通闭环 | 4 个真 `.mxc`、4,515 段程序反编译、48 例引擎 round-trip、YSMParser 4/4 复核；第二轮扩到 30 个模型 | 样本来自官方内置模型编译（非野生作者导出） | 本轮主交付 |
+| ① Pre-export interception | Feasible (headless compile chain working) | Compiled 4 real `.mxc` files headlessly with the official compiler chain; located `RawModelSource.readFile/readJson` and similar interception seams | Only works before / during export; useless against already published `.mxc` files | The only deterministic route to the original fields (needs the author's environment / authorised source) |
+| ② Dynamic runtime tracing | Partially feasible (offline interpreter runs) | Engine jar decodes / encodes standalone; a synthetic environment evaluates `1+2=3.0` | No MC host registry → no real query values; does not recover source text | Semantic verification / controlled-evaluation cross-check |
+| ③ Render-side reverse engineering | Feasible (YSMParser 0.4.1 compiled from source, 4/4 samples parsed) | Bone level 100% exact; cube-level size / rotation mostly recoverable; origin / pivot not unique | Cube-level pivot / inflate / mirror / per-face uv_rotation are information-theoretically unrecoverable | **Main line** |
+| ④ Statistics and prediction | Feasible, limited value | Statistics over 83 built-in geometries + 181 bbmodels, ≈144k cubes | Priors (grid / 15° angles / UV layout) are not strict; only for disambiguation and candidate scoring | Supporting route |
+| ⑤ 5.3 collaborative reverse engineering | Closed loop demonstrated | 4 real `.mxc`, 4,515 programs decompiled, 48 engine round-trips, YSMParser 4/4 re-check; round 2 scales to 30 models | Samples are compiled from official built-in models (not wild author exports) | Main deliverable of this round |
 
-### 30 模型全量对账（自动 harness 合计）
+### 2.3 30-model reconciliation
 
-| 指标 | 结果 |
+| Metric | Result |
 |---|---:|
-| 模型数（default + wine_fox 22 + misc 4 + cases 3） | 30 |
-| Semaweave 程序槽解码 | **29,259 / 29,259（0 失败）** |
-| 骨骼（`parent` / `pivot≤0.02` / `rot≤0.5°` / 每骨 cube 数） | 5,962 / 5,962（全 100%） |
-| cube 总数（还原 / 源） | 23,921 / 23,921 |
-| cube `size` 命中 | 19,451 / 23,921 = 81.3% |
-| cube `rotation` 命中 | 19,822 / 23,921 = 82.9% |
-| cube `origin` 命中 | 7,648 / 23,921 = 32.0% |
-| cube per-face `uv` 命中 | 16,583 / 20,955 = 79.1%（box-uv 2,966 个 cube 无逐面信息，不计入分母） |
+| Models (default + wine_fox 22 + misc 4 + cases 3) | 30 |
+| Semaweave program slots decoded | **29,259 / 29,259 (0 failures)** |
+| Bones (`parent` / `pivot ≤0.02` / `rot ≤0.5°` / cubes per bone) | 5,962 / 5,962 (100% on every criterion) |
+| Cubes (restored / source) | 23,921 / 23,921 |
+| Cube `size` hit | 19,451 / 23,921 = 81.3% |
+| Cube `rotation` hit | 19,822 / 23,921 = 82.9% |
+| Cube `origin` hit | 7,648 / 23,921 = 32.0% |
+| Cube per-face `uv` hit | 16,583 / 20,955 = 79.1% (2,966 box-uv cubes carry no per-face data and are excluded from the denominator) |
 
-> 口径：cube 级命中为「0.1 舍入多重集命中」，是保守下界，**不等于视觉等价率**（Linux 无 GUI，未做像素级验证）。逐模型明细见 [`work/harness/out/summary.md`](work/harness/out/summary.md)，合计 JSON 见 [`work/harness/out/summary.json`](work/harness/out/summary.json)。
+> Method: cube-level hits are "0.1-rounding multiset hits", a conservative lower bound — **not** a visual-equivalence rate (no GUI on Linux, no pixel-level comparison). Per-model details: [`work/harness/out/summary.md`](work/harness/out/summary.md); totals JSON: [`work/harness/out/summary.json`](work/harness/out/summary.json).
 
-### Windows 侧实机要点
+### 2.4 Windows live run highlights
 
-- Blockbench 5.2.4：default 172 cubes / 64 groups、taisho 490 / 195、07_jk 335 / 113、22_elf 513 / 226，均 bedrock geometry 1.12.0、per-face UV；贴图需脚本手动绑定。
-- 运行时（进存档后 45 s 增量）：`EntityExpressionRuntime$Evaluation.evaluate` 1,082,150 次；`generated/v5/<hash>` 单类 608,269 次（`Root.executeFloat` 145,440）；`semaweave/interpreter` = **0**。
-- 4 个真 `.mxc` 进 `ysm/model/`：`YSM Catalog Scan` 全部发现但拒收 —— `java.io.IOException: Direct model container has no embedded preview`。
+- Blockbench 5.2.4: default 172 cubes / 64 groups, taisho 490 / 195, 07_jk 335 / 113, 22_elf 513 / 226 — all bedrock geometry 1.12.0 with per-face UV; textures had to be bound manually by script.
+- Runtime (45 s delta after entering the world): `EntityExpressionRuntime$Evaluation.evaluate` 1,082,150 calls; a single `generated/v5/<hash>` class reached 608,269 calls (`Root.executeFloat` 145,440); `semaweave/interpreter` = **0**.
+- 4 real `.mxc` files in `ysm/model/`: all discovered by `YSM Catalog Scan` but rejected — `java.io.IOException: Direct model container has no embedded preview`.
 
----
+<!-- GitH  u   b@   Star  s a   ilsCl o ve   r -->
 
-## 仓库地图
+## 3 Repository map
 
 ```
 MXCLift/
-├── REPORT.md                     整合报告（四条路线 + 5.3 总览，先读这篇）
-├── REPORT-5.3.md                 首轮 5.3 协同闭环详版（容器、字节码、交叉验证）
-├── REPORT-round2.md              第二轮：wine_fox 全量编译、复杂用例、自动 harness
-├── REPORT-windows.md             Windows 侧：Blockbench 验证 + MC 运行时动态追踪
-├── route-1-pre-intercept.md      路线① 前置拦截
-├── route-2-dynamic-tracing.md    路线② 动态运行时追踪
-├── route-3-render-reverse.md     路线③ 渲染侧逆向
-├── route-4-statistics.md         路线④ 统计与预测补全
-├── route-53-semaweave/           5.3 支线：decompile.py / verify.py / SemaweaveHarness.java / 结果 JSON
-├── route-{1,2,3,4}-artifacts/    各路线证据（探针、日志、统计、比对 JSON）
-├── work/                         工具链与对账结果
-│   ├── mxc_tool.py               独立 Python 容器 / protobuf / physics / controller 解析器
-│   ├── semaw_dec.py              Semaweave 字节码解码器 / 反编译器
-│   ├── batch_decode.py           批量解码（全部程序槽）
-│   ├── compare_*.py              源 ↔ 反编译 / 源 ↔ 还原几何 对账
-│   ├── compile_all.py            wine_fox 全量无头编译脚本
-│   ├── driver/                   官方无头编译驱动 MxcCompile.java（+ StringUtil 桩）
-│   ├── harness/                  一条命令：编译 → 解码 → YSMParser 还原 → 对账（含 summary）
-│   ├── cases/                    复杂用例（functions / controller / physics）与 CASES.md
-│   └── out/                      首轮解码报告、编译统计
-├── windows/                      Windows 侧原始数据与脚本
-│   ├── data/                     4 份 method-stats 快照 + 2 份运行日志
-│   └── scripts/                  cdp.mjs、winauto.ps1、sysshot.ps1、stats*.py 等
-├── screenshots/                  blockbench/ 5 张 + runtime/ 3 张
-└── samples/                      SHA256SUMS + MANIFEST.md（.mxc 与官方 jar 不入库）
+├── REPORT.md                     Consolidated report (four routes + 5.3 overview; read first)
+├── REPORT-5.3.md                 Round 1: the 5.3 loop in detail (container, bytecode, cross-validation)
+├── REPORT-round2.md              Round 2: wine_fox full compile, complex cases, automatic harness
+├── REPORT-windows.md             Windows side: Blockbench verification + MC runtime tracing
+├── route-1-pre-intercept.md      Route ① pre-export interception
+├── route-2-dynamic-tracing.md    Route ② dynamic runtime tracing
+├── route-3-render-reverse.md     Route ③ render-side reverse engineering
+├── route-4-statistics.md         Route ④ statistics and prediction
+├── route-53-semaweave/           5.3 branch: decompile.py / verify.py / SemaweaveHarness.java / result JSON
+├── route-{1,2,3,4}-artifacts/    Evidence per route (probes, logs, statistics, comparison JSON)
+├── work/                         Toolchain and reconciliation results
+│   ├── mxc_tool.py               Standalone Python container / protobuf / physics / controller parser
+│   ├── semaw_dec.py              Semaweave bytecode decoder / decompiler
+│   ├── batch_decode.py           Batch decode (all program slots)
+│   ├── compare_*.py              Source ↔ decompiled / source ↔ restored geometry reconciliation
+│   ├── compile_all.py            wine_fox full headless compile script
+│   ├── driver/                   Official headless compile driver MxcCompile.java (+ StringUtil stub)
+│   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary)
+│   ├── cases/                    Complex cases (functions / controller / physics) and CASES.md
+│   └── out/                      Round 1 decode report, compile statistics
+├── windows/                      Raw Windows-side data and scripts
+│   ├── data/                     4 method-stats snapshots + 2 run logs
+│   └── scripts/                  cdp.mjs, winauto.ps1, sysshot.ps1, stats*.py, …
+├── screenshots/                  blockbench/ ×5 + runtime/ ×3
+└── samples/                      SHA256SUMS + MANIFEST.md (.mxc and official jar are not committed)
 ```
 
-几份关键数据文件：
+### 3.1 Key data files
 
-| 文件 | 内容 |
+| File | Contents |
 |---|---|
-| `work/harness/out/summary.md` / `summary.json` | 30 模型合计与逐模型表 |
-| `work/harness/out/<name>.json` | 单模型 compile / decode / ysmp / compare 全量结果（30 个） |
-| `work/out/decode_report.json`、`work/out/compile_all_winefox.md` | 首轮 4 样本解码报告、wine_fox 22 个编译统计 |
-| `route-53-semaweave/verify-report.json`、`results.json` | 48 例引擎往返逐例判定、真实用例编译结果 |
-| `route-3-artifacts/cube_compare.json`、`route-4-artifacts/stats.json` | 几何逐 cube 比对、语料统计 |
-| `windows/data/stats-*.json` | 启动期 / 游戏内 / 重启后 method-stats 原始快照 |
+| `work/harness/out/summary.md` / `summary.json` | 30-model totals and per-model table |
+| `work/harness/out/<name>.json` | Full compile / decode / ysmp / compare results for one model (30 files) |
+| `work/out/decode_report.json`, `work/out/compile_all_winefox.md` | Round-1 4-sample decode report; wine_fox 22 compile statistics |
+| `route-53-semaweave/verify-report.json`, `results.json` | 48 engine round-trip verdicts; real-case compile results |
+| `route-3-artifacts/cube_compare.json`, `route-4-artifacts/stats.json` | Per-cube geometry comparison; corpus statistics |
+| `windows/data/stats-*.json` | Raw method-stats snapshots (startup / in-game / after restart) |
 
----
+## 4 Reproducing the results
 
-## 如何复现（要点）
+<!-- Git  H  ub   @Sta   rs a   il   s Clover -->
 
-环境：Linux + JDK 21 + Python 3.12 + cmake / g++（编译 YSMParser 需要）。下列内容**不入库**，需自备：
+Environment: Linux + JDK 21 + Python 3.12 + cmake / g++ (needed to build YSMParser). The following assets are **not committed** and must be supplied locally:
 
-- 官方 jar `ysm-3.0-snap2-forge+mc1.20.1.jar`（SHA-256 见 [`samples/MANIFEST.md`](samples/MANIFEST.md)）
-- 官方内置源模型（从 YesSteveModel 源码的 `src/main/resources/assets/ysm/builtin/` 取）
-- `work/libs/*.jar`、解出的 `libysm.so`、本机编译的 YSMParser v0.4.1（参考各报告「复现命令」小节）
+- Official jar `ysm-3.0-snap2-forge+mc1.20.1.jar` (SHA-256 in [`samples/MANIFEST.md`](samples/MANIFEST.md))
+- Official built-in source models (from `src/main/resources/assets/ysm/builtin/` in the YesSteveModel source)
+- `work/libs/*.jar`, the extracted `libysm.so`, and a locally built YSMParser v0.4.1 (see the "reproduction commands" subsections in each report)
 
 ```text
-# 1) 官方源模型 → 无头编译为 .mxc（需工作区按原轮次布局放置 samples/、work/libs、work/native）
+# 1) Official source models → headless compile to .mxc
+#    (workspace laid out as in the original rounds: samples/, work/libs, work/native)
 python3 work/compile_all.py
 
-# 2) 自动 harness：编码 → 解码 → YSMParser 还原 → 对账 → 汇总
+# 2) Automatic harness: encode → decode → YSMParser restore → reconcile → summarise
 python3 work/harness/harness.py corpus --corpus work/harness/corpus_winefox.json --out work/harness/out
 python3 work/harness/harness.py summary --out work/harness/out
 
-# 3) 复杂用例解码验证
+# 3) Complex cases: decode verification
 python3 work/cases/verify_cases.py
 
-# 4) 5.3 Semaweave 往返验证（需官方引擎 jar 与 tools/cfr.jar，见 route-53-semaweave/REPORT.md §8）
+# 4) 5.3 Semaweave round-trip verification
+#    (needs the official engine jar and tools/cfr.jar; see route-53-semaweave/REPORT.md §8)
 python3 route-53-semaweave/verify.py
 ```
 
-> 说明：报告正文保留了各轮次的原始相对路径口径（如 `work/...`、`route-53-semaweave/...`），与仓库布局一一对应；`work/harness/README.md` 里有完整命令行。
+> Note: reports keep the relative-path wording of the original rounds (`work/...`, `route-53-semaweave/...`), which maps one-to-one onto this repository layout. Full command lines are in [`work/harness/README.md`](work/harness/README.md).
+
+## 5 Scope, limits and asset policy
+
+- **Assets not committed**: the YSM jar, the 30 `.mxc` samples and the restored YSMParser projects (55 MB) are official assets or direct derivatives; the repository only records their SHA-256 and how to generate them ([`samples/MANIFEST.md`](samples/MANIFEST.md)).
+- The 7 Java files under `route-53-semaweave/src/` are read-only copies of YSM upstream front-end sources (Apache-2.0), required only to build the harness and unmodified.
+- Evidence labels in the reports ("measured / source-inferred / estimated") follow the original rounds; every number comes from runs in this work, not from second-hand descriptions.
+- Route ① interception is recommended only when you own the authoring / export environment or hold authorised source models.
+
+## 6 References and acknowledgements
+
+**cubk's work — starting point and baseline for this repository**
+
+- Article: cubk, *Lifting the Yes Steve Model 3.0 MXC Format*, 2026-12-07 — <https://cubk.cn/articles/lifting-ysm-mxc-format>
+- Repository: **[OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser)** — YSM decrypt / to Blockbench project (MIT, v0.4.1 @ `1b84f01`). Built natively from source at v0.4.1 and used for cross-checking and geometry reconciliation on the 4 baseline samples and the 30-model corpus (upstream source untouched).
+- Same organisation: [OpenYSM/YSM-Report](https://github.com/OpenYSM/YSM-Report) (early YSM analysis reports), [OpenYSM/OpenYSM](https://github.com/OpenYSM/OpenYSM)
+- Earlier articles: [Yes Steve Model Technical Report](https://cubk.cn/en/articles/yes-steve-model-technical-report), [OpenYSM Technical Report](https://cubk.cn/en/articles/openysm-technical-report)
+
+**Official and third-party**
+
+- YesSteveModel official sources, standards and proto (Apache-2.0): <https://github.com/YesSteveModel/YesSteveModel> (`docs/standards/asset-container.md`, `src/main/proto/**`)
+- Public model corpus: <https://github.com/YesSteveModel/YSM-Model>
+- YSM-Toolbox: <https://github.com/Asuuuuuuuuu-gpu/YSM-Toolbox>
+- Toolchain: StarsailsClover/[MCDebugLauncher](https://github.com/StarsailsClover/MCDebugLauncher) (MDL), NDBlockConnect/[BCDebugJavaAgent](https://github.com/NDBlockConnect/BCDebugJavaAgent), NDBlockConnect/[Despotes](https://github.com/NDBlockConnect/Despotes), Blockbench 5.2.4, JDK 21
 
 ---
 
-## 说明与边界
+<!-- GitH   u   b@Stars  a  ilsCl  ove   r -->
 
-- **不入库的资产**：YSM jar、30 个 `.mxc` 样本、YSMParser 还原工程（55 MB）都属于官方资产或直接派生产物，仓库只登记 SHA-256 与生成方式（[`samples/MANIFEST.md`](samples/MANIFEST.md)）。
-- `route-53-semaweave/src/` 下 7 个 Java 文件是 YSM 上游前端源码的只读副本（Apache-2.0），仅为编译 harness 所需，未作修改。
-- 报告里的「已实测 / 源码推断 / 估计」标注沿用各轮原文；所有数字来自本轮实跑，未从二手描述照抄。
-- 路线① 的前置拦截仅建议在拥有作者导出环境 / 授权源模型时使用。
+License: [MIT](LICENSE) © 2026 StarsailsClover. Third-party content (YSM source copies, quoted text, …) follows its original license.
 
-## License
-
-[MIT](LICENSE) © 2026 StarsailsClover。第三方内容（YSM 源码副本、引用文本等）遵循其原始许可。
+GitHub@StarsailsClover
