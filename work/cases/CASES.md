@@ -242,3 +242,7 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
   - `./work/cases/logs/functions_case.log`
   - `./work/cases/logs/controller_case.log`
 - 编译中间目录：`./work/mxc-cases-tmp/`（三个子目录，各含 staged `<hash>.mxc`）。
+
+## 8. 补充：opcode_case（2026-12-21）
+
+补齐真实编译产物缺失的 3 个 Semaweave 节点 **Loop / ForEach / WithContext**，真实编译链覆盖 14/18 → **17/18**（仅 Math 仍为前端不可达，由合成 IR 验证）。详见 `work/cases/CASES-opcode.md`；产物 `samples/mxc-cases/opcode_case.mxc`（368,863 B，sha256 `8cc33236dbf8f447337b1f5ef51d124e3621d0c0483b73dd1c446aadb0263a2e`）。

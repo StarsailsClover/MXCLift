@@ -358,12 +358,97 @@ def verify_controller(name: str) -> dict:
     }
 
 
+def verify_opcode(name: str) -> dict:
+    """真实编译产物 opcode 普查：统计容器内所有便携程序覆盖的 ProgramNode 种类。"""
+    mxc = MXC_DIR / f"{name}.mxc"
+    info = read_log(name)
+    loaded = load_mxc(mxc)
+    md = loaded["model_data"]
+
+    programs = []  # (location, bytecode)
+
+    for u in loaded["user_functions"]:
+        bc = u["body"].get("bytecode") or b""
+        if bc:
+            programs.append((f"string_data/user_function/{u['name']}", bc))
+    for fk, af in md["animation_files"].items():
+        for an in af["animations"]:
+            for kf in an["instruction_keyframes"]:
+                for idx, p in enumerate(kf["programs"]):
+                    bc = p.get("bytecode") or b""
+                    if bc:
+                        programs.append((f"animation/{fk}/{an['name']}/instruction[{idx}]", bc))
+    for fk, cf in md["animation_controllers"].items():
+        for ctrl in cf["controllers"]:
+            for st in ctrl["states"]:
+                for tag, tag_progs in (("on_entry", st["on_entry"]), ("on_exit", st["on_exit"])):
+                    for idx, p in enumerate(tag_progs):
+                        bc = p.get("bytecode") or b""
+                        if bc:
+                            programs.append((f"controller/{fk}/{ctrl['name']}/{st['name']}/{tag}[{idx}]", bc))
+                for a in st["animations"]:
+                    bc = a["condition"].get("bytecode") or b""
+                    if bc:
+                        programs.append((f"controller/{fk}/{ctrl['name']}/{st['name']}/animation/{a['name']}", bc))
+                for tr in st["transitions"]:
+                    bc = tr["condition"].get("bytecode") or b""
+                    if bc:
+                        programs.append((f"controller/{fk}/{ctrl['name']}/{st['name']}/transition->{tr['dst']}", bc))
+
+    coverage = {}
+    decode_failures = []
+    probes = []
+    for loc, bc in programs:
+        try:
+            roots = S.decode_program(bc)
+            local = {}
+            for r in roots:
+                S.collect_opcodes(r, local)
+            for k, v in local.items():
+                coverage[k] = coverage.get(k, 0) + v
+            text, err = decompile_safe(bc)
+            if err:
+                decode_failures.append({"location": loc, "error": err})
+            if "opcode_probe" in loc:
+                probes.append({"location": loc, "bytecode_len": len(bc), "opcodes": local,
+                               "decompiled": text, "decode_error": err})
+        except Exception as e:  # noqa: BLE001
+            decode_failures.append({"location": loc, "error": f"{type(e).__name__}: {e}"})
+
+    known = set(S.KIND.values())
+    missing = sorted(known - set(coverage))
+    return {
+        "source_dir": str(CASES / name),
+        "mxc": str(mxc),
+        "modelId": info["modelId"],
+        "size_bytes": mxc.stat().st_size,
+        "sha256": hashlib.sha256(mxc.read_bytes()).hexdigest(),
+        "compile": {"status": "ok" if info["diagnostics"] is not None else "unknown",
+                    "diagnostics": info["diagnostics"], "ms": info["ms"]},
+        "decode": {
+            "program_count": len(programs),
+            "opcode_counts": dict(sorted(coverage.items(), key=lambda x: list(S.KIND.values()).index(x[0]) if x[0] in known else 99)),
+            "opcode_coverage": f"{len(known - set(missing))}/{len(known)}",
+            "missing_opcodes": missing,
+            "decode_failures": decode_failures,
+            "probe_programs": probes,
+        },
+        "notes": [
+            "opcode_probe.molang（USER_FUNCTION）与 extra 动画 opcode_probe 时间线指令（ANIMATION）"
+            "都真实走官方无头编译链产出；Loop/ForEach/WithContext 三个此前真实语料缺失的节点均在 .mxc 中被解出并反编译。",
+            "Math 仍为 17/18 中唯一未在真实编译产物出现的节点：前端把 math.* 调用降级为 EXTERNAL(math:*) 调用符号，"
+            "YSM 自身也未构造 ProgramNode.Math（仅引擎内部/合成 IR 可达）。",
+        ],
+    }
+
+
 def main() -> None:
     report = {
         "cases": {
             "physics_case": verify_physics("physics_case"),
             "functions_case": verify_functions("functions_case"),
             "controller_case": verify_controller("controller_case"),
+            "opcode_case": verify_opcode("opcode_case"),
         }
     }
     out = CASES / "cases_report.json"
@@ -377,10 +462,13 @@ def main() -> None:
         elif name == "functions_case":
             print(f"{name}: functions={dec['user_function_count']} "
                   f"fn_calls={len(dec['animation_fn_calls'])}")
-        else:
+        elif name == "controller_case":
             print(f"{name}: controllers={dec['controller_file_count']} "
                   f"states={[c['state_count'] for c in dec['controllers']]} "
                   f"ok={dec['programs_decoded_ok']} failed={dec['programs_failed']}")
+        else:
+            print(f"{name}: programs={dec['program_count']} coverage={dec['opcode_coverage']} "
+                  f"missing={dec['missing_opcodes']} failures={len(dec['decode_failures'])}")
 
 
 if __name__ == "__main__":

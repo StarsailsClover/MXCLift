@@ -375,6 +375,84 @@
           }
         ]
       }
+    },
+    "opcode_case": {
+      "source_dir": "./work/cases/opcode_case",
+      "mxc": "./samples/mxc-cases/opcode_case.mxc",
+      "modelId": "hash:d645621ecf35d794adffb0e9aac513a852fac494b2076f2d6a6bc525393bfb2b",
+      "size_bytes": 368863,
+      "sha256": "8cc33236dbf8f447337b1f5ef51d124e3621d0c0483b73dd1c446aadb0263a2e",
+      "compile": {
+        "status": "ok",
+        "diagnostics": 0,
+        "ms": 3908
+      },
+      "decode": {
+        "program_count": 6,
+        "opcode_counts": {
+          "F32": 13,
+          "Unset": 2,
+          "Symbol": 34,
+          "Unary": 4,
+          "Binary": 6,
+          "Conditional": 2,
+          "Assignment": 14,
+          "Block": 4,
+          "Control": 1,
+          "Loop": 2,
+          "ForEach": 2,
+          "WithContext": 2
+        },
+        "opcode_coverage": "12/18",
+        "missing_opcodes": [
+          "Bool",
+          "Coalesce",
+          "Index",
+          "Math",
+          "Member",
+          "String"
+        ],
+        "decode_failures": [],
+        "probe_programs": [
+          {
+            "location": "string_data/user_function/opcode_probe",
+            "bytecode_len": 276,
+            "opcodes": {
+              "Assignment": 4,
+              "Symbol": 10,
+              "F32": 3,
+              "Loop": 1,
+              "Block": 2,
+              "Binary": 1,
+              "ForEach": 1,
+              "WithContext": 1,
+              "Control": 1
+            },
+            "decompiled": "v.roaming.loop_acc = 0; loop(4, {v.roaming.loop_acc = v.roaming.loop_acc + 1;}); for_each(t.entry, v.roaming.list, {v.roaming.last_entry = t.entry;}); v.roaming.ctx_value = v.roaming.subject->v.roaming.body; return v.roaming.loop_acc;",
+            "decode_error": null
+          },
+          {
+            "location": "animation/extra/opcode_probe/instruction[0]",
+            "bytecode_len": 238,
+            "opcodes": {
+              "Loop": 1,
+              "F32": 2,
+              "Block": 2,
+              "Assignment": 3,
+              "Symbol": 8,
+              "Binary": 1,
+              "ForEach": 1,
+              "WithContext": 1
+            },
+            "decompiled": "loop(2, {v.roaming.anim_loop = v.roaming.anim_loop + 1;}); for_each(t.anim_item, v.roaming.anim_list, {v.roaming.anim_last = t.anim_item;}); v.roaming.anim_ctx = v.roaming.anim_subject->v.roaming.anim_body;",
+            "decode_error": null
+          }
+        ]
+      },
+      "notes": [
+        "opcode_probe.molang（USER_FUNCTION）与 extra 动画 opcode_probe 时间线指令（ANIMATION）都真实走官方无头编译链产出；Loop/ForEach/WithContext 三个此前真实语料缺失的节点均在 .mxc 中被解出并反编译。",
+        "Math 仍为 17/18 中唯一未在真实编译产物出现的节点：前端把 math.* 调用降级为 EXTERNAL(math:*) 调用符号，YSM 自身也未构造 ProgramNode.Math（仅引擎内部/合成 IR 可达）。"
+      ]
     }
   }
 }

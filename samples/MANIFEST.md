@@ -47,12 +47,13 @@
 | `misc_3_default_boy.mxc` | 56,295 | `7f466b7bd6b611dd134b63680b2aead8e65b01230a8b1515b48b85a5b84f4e81` |
 | `misc_4_default_controllers.mxc` | 83,176 | `8e37a21a733ccb20b83f07f93e51b41df78ef95f9874d7573439f52b90355ba5` |
 
-## 复杂用例 3 个 (`samples/mxc-cases/`)
+## 复杂用例 4 个 (`samples/mxc-cases/`)
 
 | 文件 | 字节 | SHA-256 |
 |---|---:|---|
 | `controller_case.mxc` | 368,449 | `a71ad2f1b14fadd68d82fdf9867cca7c0d927f4fdfb9929236b4fc94b5bd84ac` |
 | `functions_case.mxc` | 368,362 | `7cefd1e6990b292d75634fdbdc9da4c81bc8a2f39a7cfd55b6d605559c16c22e` |
+| `opcode_case.mxc` | 368,863 | `8cc33236dbf8f447337b1f5ef51d124e3621d0c0483b73dd1c446aadb0263a2e` |
 | `physics_case.mxc` | 368,082 | `d2234260b022d6bc4804dcd9bfb431d7fcbe723379a01854199af4c4d72fd076` |
 
 ## 官方 jar（不入库）

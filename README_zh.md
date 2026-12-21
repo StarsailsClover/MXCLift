@@ -31,7 +31,7 @@
 | 层面 | 一句话结论 |
 |---|---|
 | 容器 | `EF BB BF` + `YSGP2\n\n` + 小端固定头 + 属性表 + chunk 表（含 BLAKE3-256 校验）；manifest 是 protobuf（Info / RenderTarget / CommonAssets / Settings）。独立 Python 解析器对 4 个基线样本容器层全过（含 verification chunk 的 BLAKE3 校验）。 |
-| Semaweave 字节码 | `PortableProgram` 是 AST 式语法树（18 个 opcode，不是栈指令）。官方引擎 48 例往返：44 例逐字节一致、0 AST 不一致、4 例 Math-only IR；**30 个模型 29,259 段程序解码 0 失败**；真实语料 opcode 覆盖 14/18（缺 Math / Loop / ForEach / WithContext，Math 由合成 IR 验证）。文章样例 `v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1` 反编译文本与原文逐字节一致。 |
+| Semaweave 字节码 | `PortableProgram` 是 AST 式语法树（18 个 opcode，不是栈指令）。官方引擎 48 例往返：44 例逐字节一致、0 AST 不一致、4 例 Math-only IR；**30 个模型 29,259 段程序解码 0 失败**；opcode 覆盖 17/18：真实编译产物已覆盖除 Math 外的全部节点（前端把 `math.*` 降级为 EXTERNAL 调用，Math 由合成 IR 验证）；`work/cases/opcode_case` 补齐 Loop / ForEach / WithContext 的真实编译链覆盖。文章样例 `v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1` 反编译文本与原文逐字节一致。 |
 | 几何 | **骨骼级 `name / parent / pivot / rotation` 100% 精确**（5,962 / 5,962 根骨骼）——这是对文章「origin/size/pivot/rotation/UV 被擦除」的实测细化：被擦除的只是 **cube 级**。cube 级 0.1 舍入多重集命中：`size` 81.3%、`rotation` 82.9%、`origin` 32.0%、per-face `uv` 79.1%（16,583 / 20,955，详见 §2.3）。 |
 | 四条路线 | ① 前置拦截只在作者侧有效；③ 渲染侧逆向是主力（**视觉等价的近似重建**，不能承诺逐字段原稿）；② 动态追踪用于语义 / 求值验证；④ 统计先验只适合做歧义打分。详见 §2.2。 |
 | Windows 实机 | Blockbench 5.2.4 导入 YSMParser 还原工程 **4/4 成功**；MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 跟踪到游戏内求值热路径全部走 **AOT 生成类**（`generated/v5/*.executeFloat`），`semaweave/interpreter` 子包在游戏内增量 **0**；4 个 `.mxc` 放入 `ysm/model/` 被 `DirectContainerAdmission` 以 *no embedded preview* 拒收。 |

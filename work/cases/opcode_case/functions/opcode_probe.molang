@@ -1,0 +1,7 @@
+// opcode_probe.molang
+// 覆盖 Semaweave 真实语料中缺失的 3 个节点：Loop(15) / ForEach(16) / WithContext(17)。
+v.roaming.loop_acc = 0;
+loop(4, { v.roaming.loop_acc = v.roaming.loop_acc + 1; });
+for_each(t.entry, v.roaming.list, { v.roaming.last_entry = t.entry; });
+v.roaming.ctx_value = v.roaming.subject -> v.roaming.body;
+return v.roaming.loop_acc;
