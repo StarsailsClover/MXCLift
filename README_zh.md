@@ -34,7 +34,7 @@
 | Semaweave 字节码 | `PortableProgram` 是 AST 式语法树（18 个 opcode，不是栈指令）。官方引擎 48 例往返：44 例逐字节一致、0 AST 不一致、4 例 Math-only IR；**30 个模型 29,259 段程序解码 0 失败**；opcode 覆盖 17/18：真实编译产物已覆盖除 Math 外的全部节点（前端把 `math.*` 降级为 EXTERNAL 调用，Math 由合成 IR 验证）；`work/cases/opcode_case` 补齐 Loop / ForEach / WithContext 的真实编译链覆盖。文章样例 `v.roaming.a == 0 ? (v.wa == 2 ? 1) : 1` 反编译文本与原文逐字节一致。 |
 | 几何 | **骨骼级 `name / parent / pivot / rotation` 100% 精确**（5,962 / 5,962 根骨骼）——这是对文章「origin/size/pivot/rotation/UV 被擦除」的实测细化：被擦除的只是 **cube 级**。cube 级 0.1 舍入多重集命中：`size` 81.3%、`rotation` 82.9%、`origin` 32.0%、per-face `uv` 79.1%（16,583 / 20,955，详见 §2.3）。 |
 | 四条路线 | ① 前置拦截只在作者侧有效；③ 渲染侧逆向是主力（**视觉等价的近似重建**，不能承诺逐字段原稿）；② 动态追踪用于语义 / 求值验证；④ 统计先验只适合做歧义打分。详见 §2.2。 |
-| Windows 实机 | Blockbench 5.2.4 导入 YSMParser 还原工程 **4/4 成功**；MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 跟踪到游戏内求值热路径全部走 **AOT 生成类**（`generated/v5/*.executeFloat`），`semaweave/interpreter` 子包在游戏内增量 **0**；4 个 `.mxc` 放入 `ysm/model/` 被 `DirectContainerAdmission` 以 *no embedded preview* 拒收。 |
+| Windows 实机 | Blockbench 5.2.4 导入 YSMParser 还原工程 **4/4 成功**；MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 跟踪到游戏内求值热路径全部走 **AOT 生成类**（`generated/v5/*.executeFloat`），`semaweave/interpreter` 子包在游戏内增量 **0**；4 个 `.mxc` 放入 `ysm/model/` 被 `DirectContainerAdmission` 以 *no embedded preview* 拒收；根因是缺 `properties.thumbnail` 导致 `manifest.info.thumbnail_source` / `thumb-button` chunk 缺失，`preview_case.mxc`（源 + thumbnail，官方 snap2 链）已通过本地 admission 探针（`work/cases/CASES-preview.md`）。 |
 | physics | `3.0-snapshot1` 公开构建不落盘 physics（jar 内无相关 proto 类）；`dev/1.20`（`9f11443`，`3.0-snap4`）源码已实现：用 snap4 源码手工编译子集（Gradle 被 `maven.neoforged.net` 503 阻塞于 `neoform-runtime:2.0.31`）复跑 `physics_case`，`.mxc` 的 ModelData 字段 4 落盘 `physics.main`——3 刚体 / 2 关节 / 1 距离约束 / 3 段 Molang source（`samples/mxc-cases/physics_case_snap4.mxc`，368,555 B；`work/cases/CASES-physics-snap4.md`）。 |
 
 ### 2.2 四条路线一览
@@ -92,7 +92,7 @@ MXCLift/
 │   ├── compile_all.py            wine_fox 全量无头编译脚本
 │   ├── driver/                   官方无头编译驱动 MxcCompile.java（+ StringUtil 桩）
 │   ├── harness/                  一条命令：编译 → 解码 → YSMParser 还原 → 对账（含 summary）
-│   ├── cases/                    复杂用例（functions / controller / physics / opcode）、CASES.md 与 CASES-physics-snap4.md
+│   ├── cases/                    复杂用例（functions / controller / physics / opcode / preview）、CASES.md + CASES-physics-snap4.md + CASES-preview.md
 │   └── out/                      首轮解码报告、编译统计
 ├── windows/                      Windows 侧原始数据与脚本
 │   ├── data/                     4 份 method-stats 快照 + 2 份运行日志

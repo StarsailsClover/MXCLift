@@ -289,6 +289,50 @@
         "physics.main 中的 rigid_bodies/joints/distance_joints 仅解码核对名称、索引与基本形状；完整运行时物理解算未验证。"
       ]
     },
+    "preview_case": {
+      "source_dir": "./work/cases/preview_case",
+      "mxc": "./samples/mxc-cases/preview_case.mxc",
+      "modelId": "hash:cbb73569f0e44fa5f0978273c3a2273b5e0faed0d2a7aafef7a235752e391634",
+      "size_bytes": 372815,
+      "sha256": "e355bb976de3b1f556f0bbd368fe3fb6b7f53c370a00c03c7936c744151a3583",
+      "compile": {
+        "status": "ok",
+        "diagnostics": 0,
+        "ms": 3327
+      },
+      "decode": {
+        "container_verification_ok": true,
+        "chunk_count": 29,
+        "info_thumbnail_source": 1,
+        "info_icon_source": null,
+        "thumbnail_chunks": [
+          {
+            "type": "thumb-button",
+            "encoding": "AVIF",
+            "size": 4668,
+            "decode_size": 8388736,
+            "flags": 0,
+            "hash": "cc91e03c60338a076acb7692c7883d3ed6e4f839802b4e8704e5d5dc8b811794"
+          }
+        ],
+        "player_blob_id": 3,
+        "geo_models": [
+          "main",
+          "arm"
+        ],
+        "physics_map_keys": [],
+        "animation_file_count": 12
+      },
+      "evidence": [
+        "源模型根目录取自默认模型，仅在 ysm.json 的 properties 增加 thumbnail=\"avatar/gsl.png\"；用官方 snapshot1 无头链 MxcCompile 编译 diagnostics=0（日志 work/cases/logs/preview_case.log）。",
+        "manifest.info.thumbnail_source=1（PREVIEW_SOURCE_RAW），容器 chunk 表新增 thumb-button（AVIF，4668 B，decode=8388736）。",
+        "用 snapshot1 jar 的 DirectContainerAdmission/ManagedContainer 本地探针：无 thumbnail 的 physics_case.mxc 被 'Direct model container has no embedded preview' 拒收；本 preview_case.mxc 通过（日志 work/cases/logs/preview_admission_probe.log）。"
+      ],
+      "notes": [
+        "DirectContainerAdmission.requireEmbeddedPreview 要求 manifest.info.thumbnail_source != UNSPECIFIED，且存在 chunk 'thumb-button'；官方内置源模型未配置 properties.thumbnail，所以此前 4 个真 .mxc 均在目录扫描阶段被拒。",
+        "已通过 YSM admission 本地探针；未在本轮做 Minecraft 实机加载验证。"
+      ]
+    },
     "functions_case": {
       "source_dir": "./work/cases/functions_case",
       "mxc": "./samples/mxc-cases/functions_case.mxc",

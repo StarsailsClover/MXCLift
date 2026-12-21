@@ -227,6 +227,7 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
 - `./samples/mxc-cases/functions_case.mxc`
 - `./samples/mxc-cases/controller_case.mxc`
 - `./samples/mxc-cases/physics_case_snap4.mxc`（snap4 源码子集复跑产物）
+- `./samples/mxc-cases/preview_case.mxc`（带 thumbnail 的 admission 修复样本）
 
 ### 7.2 源用例（`work/cases/`）
 
@@ -247,6 +248,8 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
   - `./work/cases/logs/controller_case.log`
   - `./work/cases/logs/physics_case_snap4.log`
   - `./work/cases/logs/physics_probe_snap4.log`
+  - `./work/cases/logs/preview_case.log`
+  - `./work/cases/logs/preview_admission_probe.log`
 - 编译中间目录：`./work/mxc-cases-tmp/`（三个子目录，各含 staged `<hash>.mxc`）。
 
 ## 8. 补充：opcode_case（2026-12-21）
@@ -260,3 +263,7 @@ v.roaming.func_result = fn.my_func(2, 3.5); v.roaming.func_double = fn.my_func(v
 - 产物：`samples/mxc-cases/physics_case_snap4.mxc`，368,555 B，sha256 `fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e`；modelId `hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972`；两次编译逐字节一致。
 - 解码：player ModelData 顶层字段 `{1:2, 2:12, 4:1}`；`physics.main` 含 gravity `[0,-9.81,0]`、3 rigid_bodies、2 joints、1 distance_joint、3 sources；3 段字节码反编译为 `0.05 + 0.01 * math.sin(q.anim_time * 60);`、`0.1;`、`0.55;`。
 - 旧产物 `samples/mxc-cases/physics_case.mxc` 保留为公开 snapshot1 阻断基线；新报告：`work/cases/CASES-physics-snap4.md`；机器可读数据：`work/cases/cases_report.json` → `cases.physics_case_snap4`。
+
+## 10. 补充：preview_case —— 通过 DirectContainerAdmission 的 embedded preview 检查（2026-12-21）
+
+Windows 实机拒收 `no embedded preview` 的根因已定位：`DirectContainerAdmission.requireEmbeddedPreview` 要求 `manifest.info.thumbnail_source != UNSPECIFIED` 且存在 `thumb-button` chunk。默认源 `ysm.json` 缺少 `properties.thumbnail`，所以官方无头编译链不会写预览。在 `work/cases/preview_case/ysm.json` 的 `properties` 增加 `"thumbnail": "avatar/gsl.png"` 后，用官方 snapshot1 链重编得到 `samples/mxc-cases/preview_case.mxc`（372,815 B，sha256 `e355bb976de3b1f556f0bbd368fe3fb6b7f53c370a00c03c7936c744151a3583`）：`manifest.info.thumbnail_source=1`，`thumb-button` chunk 为 AVIF 4668 B。用 snap2 jar 的 `ManagedContainer.openDirect` + `DirectContainerAdmission.requireEmbeddedPreview` 本地探针验证：旧 `physics_case.mxc` 被拒，`preview_case.mxc` 通过（ADMITTED）。详见 `work/cases/CASES-preview.md`；实机加载验证待续。

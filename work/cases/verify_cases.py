@@ -263,6 +263,56 @@ def verify_physics_snap4(name: str = "physics_case") -> dict:
     }
 
 
+def verify_preview(name: str = "preview_case") -> dict:
+    """验证 preview_case 的 manifest thumbnail_source 与 thumb-button chunk。"""
+    mxc = MXC_DIR / f"{name}.mxc"
+    info = read_log(name)
+    blob = mxc.read_bytes()
+    c = M.parse_container(blob)
+    man = M.parse_manifest(M.find_chunk(c, "manifest").data)
+    thumbs = [ch for ch in c["chunks"] if ch.type in ("thumb-button", "thumb-icon")]
+    player = next(t for t in man["render_targets"] if t["target_id"] == "player")
+    pblob = M.find_chunk(c, f"blob-{player['blob_id']}")
+    md = M.parse_model_data(pblob.data)
+    return {
+        "source_dir": str(CASES / name),
+        "mxc": str(mxc),
+        "modelId": info["modelId"],
+        "size_bytes": len(blob),
+        "sha256": hashlib.sha256(blob).hexdigest(),
+        "compile": {"status": "ok" if info["diagnostics"] is not None else "unknown",
+                    "diagnostics": info["diagnostics"], "ms": info["ms"]},
+        "decode": {
+            "container_verification_ok": c["verification"]["ok"],
+            "chunk_count": len(c["chunks"]),
+            "info_thumbnail_source": man.get("info", {}).get("thumbnail_source"),
+            "info_icon_source": man.get("info", {}).get("icon_source"),
+            "thumbnail_chunks": [
+                {"type": ch.type, "encoding": ch.encoding, "size": ch.size,
+                 "decode_size": ch.decode_size, "flags": ch.flags, "hash": ch.hash.hex()}
+                for ch in thumbs
+            ],
+            "player_blob_id": player["blob_id"],
+            "geo_models": list(md["geo_models"].keys()),
+            "physics_map_keys": list(md["physics"].keys()),
+            "animation_file_count": len(md["animation_files"]),
+        },
+        "evidence": [
+            "源模型根目录取自默认模型，仅在 ysm.json 的 properties 增加 thumbnail=\"avatar/gsl.png\"；"
+            "用官方 snapshot1 无头链 MxcCompile 编译 diagnostics=0（日志 work/cases/logs/preview_case.log）。",
+            "manifest.info.thumbnail_source=1（PREVIEW_SOURCE_RAW），容器 chunk 表新增 thumb-button（AVIF，4668 B，decode=8388736）。",
+            "用 snapshot1 jar 的 DirectContainerAdmission/ManagedContainer 本地探针："
+            "无 thumbnail 的 physics_case.mxc 被 'Direct model container has no embedded preview' 拒收；"
+            "本 preview_case.mxc 通过（日志 work/cases/logs/preview_admission_probe.log）。",
+        ],
+        "notes": [
+            "DirectContainerAdmission.requireEmbeddedPreview 要求 manifest.info.thumbnail_source != UNSPECIFIED，"
+            "且存在 chunk 'thumb-button'；官方内置源模型未配置 properties.thumbnail，所以此前 4 个真 .mxc 均在目录扫描阶段被拒。",
+            "已通过 YSM admission 本地探针；未在本轮做 Minecraft 实机加载验证。",
+        ],
+    }
+
+
 def verify_functions(name: str) -> dict:
     mxc = MXC_DIR / f"{name}.mxc"
     info = read_log(name)
@@ -543,6 +593,7 @@ def main() -> None:
         "cases": {
             "physics_case": verify_physics("physics_case"),
             "physics_case_snap4": verify_physics_snap4("physics_case"),
+            "preview_case": verify_preview("preview_case"),
             "functions_case": verify_functions("functions_case"),
             "controller_case": verify_controller("controller_case"),
             "opcode_case": verify_opcode("opcode_case"),
@@ -561,6 +612,9 @@ def main() -> None:
                   f"bodies={dec['rigid_body_count']} joints={dec['joint_count']} "
                   f"distance={dec['distance_joint_count']} sources={dec['source_count']} "
                   f"top_fields={dec['player_blob_top_fields']}")
+        elif name == "preview_case":
+            print(f"{name}: thumbnail_source={dec['info_thumbnail_source']} "
+                  f"chunks={dec['thumbnail_chunks']} container_ok={dec['container_verification_ok']}")
         elif name == "functions_case":
             print(f"{name}: functions={dec['user_function_count']} "
                   f"fn_calls={len(dec['animation_fn_calls'])}")
