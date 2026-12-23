@@ -1,0 +1,948 @@
+{
+  "name": "wine_fox_18_wedding",
+  "group": "wine_fox",
+  "src": "work/models/assets/ysm/builtin/wine_fox/18_wedding",
+  "mxc_a": "samples/mxc-all/wine_fox_18_wedding.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/wine_fox_18_wedding.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 629,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding/wine_fox_18_wedding",
+    "project_name": "wine_fox_18_wedding",
+    "ysm_json_metadata_name": "Sakura Wine Fox（花嫁酒狐）",
+    "files": 45,
+    "breakdown": {
+      "models": 5,
+      "animations": 9,
+      "textures": 4,
+      "avatar": 6,
+      "lang": 2,
+      "functions": 9,
+      "controller": 0
+    },
+    "log": "work/harness/roundtrip-matrix/logs/wine_fox_18_wedding.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n  Time      0.62s\n  Speed     1.6 files/s, 2.74 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-4nigetv7\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_18_wedding.mxc  v4    1.70 MB    0.60s\n        parse 0.23s | export 0.36s | container 0.1.2-unstable, schema mixel/character, 48 chunks\n        45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 6163,
+    "compiler_ms": 5853,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_18_wedding_stage/559c820d1852809e0d4e6f6b5e456c01ec292de7a4e3eb58a3a2170f42f1e535.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_18_wedding.mxc",
+    "size": 1804749,
+    "sha256": "091256b2e3129a0e9a177f579b2d4aeb67a40e37770c929388c0cc2114a67f76",
+    "log": "work/harness/roundtrip-matrix/logs/wine_fox_18_wedding.compile.log",
+    "stdout_tail": "[17:33:14] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_18_wedding_stage/559c820d1852809e0d4e6f6b5e456c01ec292de7a4e3eb58a3a2170f42f1e535.mxc\ndiagnostics=0\nms=5853\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 1779366,
+    "sha256": "ddf961d23550358ea1fe320004a335b1dcd760f78b178304855f522795399e5d",
+    "modelId": "hash:7815cc0b4823e357bf20791fe941aa06f023fb2b497091ae33801f26597c51de",
+    "containerId": "665467309d31c1a6b4a51ac5e47ebd829894429a786881528c096a0c33312cea",
+    "verification_ok": true,
+    "chunk_count": 48,
+    "programs": 1179,
+    "targets": [
+      "player",
+      "projectile/0000",
+      "vehicle/0000",
+      "vehicle/0001"
+    ]
+  },
+  "b": {
+    "size": 1804749,
+    "sha256": "091256b2e3129a0e9a177f579b2d4aeb67a40e37770c929388c0cc2114a67f76",
+    "modelId": "hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7",
+    "containerId": "aeab6c406fef81ca2f56988700da0bdcd7f48b1295dc7c35950bb599f75bc4ba",
+    "verification_ok": true,
+    "chunk_count": 48,
+    "programs": 1165,
+    "targets": [
+      "player",
+      "projectile/0000",
+      "vehicle/0000",
+      "vehicle/0001"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 1779366,
+      "size_b": 1804749,
+      "size_delta": 25383,
+      "chunk_count_a": 48,
+      "chunk_count_b": 48,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 46
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 46
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 10,
+      "image_count_b": 10,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 10,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:7815cc0b4823e357bf20791fe941aa06f023fb2b497091ae33801f26597c51de",
+      "modelId_b": "hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7",
+      "containerId_a": "665467309d31c1a6b4a51ac5e47ebd829894429a786881528c096a0c33312cea",
+      "containerId_b": "aeab6c406fef81ca2f56988700da0bdcd7f48b1295dc7c35950bb599f75bc4ba",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "Sakura Wine Fox（花嫁酒狐）",
+      "summary_b": "Sakura Wine Fox（花嫁酒狐）"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "Sakura Wine Fox（花嫁酒狐）",
+        "metadata_tip": "一只爱喝葡萄酒的狐娘。\nA fox girl who loves to drink wine.\n乱舞参考自 VRChat 的永雏塔菲动画。\n音乐为改编的 Zufolo Impazzito。",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "Sakura Wine Fox（花嫁酒狐）",
+        "metadata_tip": "一只爱喝葡萄酒的狐娘。\nA fox girl who loves to drink wine.\n乱舞参考自 VRChat 的永雏塔菲动画。\n音乐为改编的 Zufolo Impazzito。",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 1125,
+            "b": 1111,
+            "common": 1111,
+            "missing_in_b": [
+              "anim main/parallel4.instr[0].prog[50]",
+              "anim main/parallel4.instr[0].prog[51]",
+              "anim main/parallel4.instr[0].prog[52]",
+              "anim main/parallel4.instr[0].prog[53]",
+              "anim main/parallel4.instr[0].prog[54]",
+              "anim main/parallel4.instr[0].prog[55]",
+              "anim main/parallel4.instr[0].prog[56]",
+              "anim main/parallel4.instr[0].prog[57]",
+              "anim main/parallel4.instr[0].prog[58]",
+              "anim main/parallel4.instr[0].prog[59]",
+              "anim main/parallel4.instr[0].prog[60]",
+              "anim main/parallel4.instr[0].prog[61]",
+              "anim main/parallel4.instr[0].prog[62]",
+              "anim main/parallel4.instr[0].prog[63]"
+            ],
+            "missing_count": 14,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1086,
+            "sexpr_equal": 1086,
+            "bytecode_equal": 1086,
+            "diff_locs_sample": [
+              "anim main/parallel4.instr[0].prog[25]",
+              "anim main/parallel4.instr[0].prog[26]",
+              "anim main/parallel4.instr[0].prog[27]",
+              "anim main/parallel4.instr[0].prog[28]",
+              "anim main/parallel4.instr[0].prog[29]",
+              "anim main/parallel4.instr[0].prog[30]",
+              "anim main/parallel4.instr[0].prog[31]",
+              "anim main/parallel4.instr[0].prog[32]",
+              "anim main/parallel4.instr[0].prog[33]",
+              "anim main/parallel4.instr[0].prog[34]",
+              "anim main/parallel4.instr[0].prog[35]",
+              "anim main/parallel4.instr[0].prog[36]",
+              "anim main/parallel4.instr[0].prog[37]",
+              "anim main/parallel4.instr[0].prog[38]",
+              "anim main/parallel4.instr[0].prog[39]"
+            ],
+            "all_equal": false
+          },
+          "a": 1125,
+          "b": 1111,
+          "common": 1111,
+          "missing_in_b": [
+            "anim main/parallel4.instr[0].prog[50]",
+            "anim main/parallel4.instr[0].prog[51]",
+            "anim main/parallel4.instr[0].prog[52]",
+            "anim main/parallel4.instr[0].prog[53]",
+            "anim main/parallel4.instr[0].prog[54]",
+            "anim main/parallel4.instr[0].prog[55]",
+            "anim main/parallel4.instr[0].prog[56]",
+            "anim main/parallel4.instr[0].prog[57]",
+            "anim main/parallel4.instr[0].prog[58]",
+            "anim main/parallel4.instr[0].prog[59]",
+            "anim main/parallel4.instr[0].prog[60]",
+            "anim main/parallel4.instr[0].prog[61]",
+            "anim main/parallel4.instr[0].prog[62]",
+            "anim main/parallel4.instr[0].prog[63]"
+          ],
+          "missing_count": 14,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1086,
+          "sexpr_equal": 1086,
+          "bytecode_equal": 1086,
+          "diff_locs_sample": [
+            "anim main/parallel4.instr[0].prog[25]",
+            "anim main/parallel4.instr[0].prog[26]",
+            "anim main/parallel4.instr[0].prog[27]",
+            "anim main/parallel4.instr[0].prog[28]",
+            "anim main/parallel4.instr[0].prog[29]",
+            "anim main/parallel4.instr[0].prog[30]",
+            "anim main/parallel4.instr[0].prog[31]",
+            "anim main/parallel4.instr[0].prog[32]",
+            "anim main/parallel4.instr[0].prog[33]",
+            "anim main/parallel4.instr[0].prog[34]",
+            "anim main/parallel4.instr[0].prog[35]",
+            "anim main/parallel4.instr[0].prog[36]",
+            "anim main/parallel4.instr[0].prog[37]",
+            "anim main/parallel4.instr[0].prog[38]",
+            "anim main/parallel4.instr[0].prog[39]"
+          ],
+          "raw_all_equal": false,
+          "semantic_a": 1111,
+          "semantic_b": 1111,
+          "semantic_text_equal": 1111,
+          "semantic_sexpr_equal": 1111,
+          "semantic_bytecode_equal": 1111,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 14,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 765,
+          "nonanim_b": 765,
+          "anim_programs_a": 346,
+          "anim_programs_b": 346,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 26,
+          "max_numeric_diff": 6.104e-05,
+          "samples": [
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs",
+              "reason": "list_len 64!=50",
+              "a": 64,
+              "b": 50
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[25]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\bl1_p1dot\u0000\t\t\u0005\u0001\bl1_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l1_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\t\t\u0005\u0003\u0014query:vertical_speed\u0000\u0005\u0001\u0002hv\u0000\b\u0002\u0001\u0000\u0000�A\u0001\u0000\u0000�?\u0005\u0001\u0005l1_p1\u0000"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[26]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\bl1_p1dot\u0000\t\t\u0005\u0001\bl1_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l1_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\t\t\u0005\u0003\u0014query:vertical_speed\u0000\u0005\u0001\u0002hv\u0000\b\u0002\u0001\u0000\u0000�A\u0001\u0000\u0000�?\u0005\u0001\u0005l1_p1\u0000",
+              "b": "\u0001\f\u0005\u0001\bl2_p1dot\u0000\t\t\u0005\u0001\bl2_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l2_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\t\t\t\u000b\u0001\u0000\u0000\u0000@\u0005\u0003\u0012query:ground_speed\u0000\u0005\u0001\u0002hg\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0000�A\u0005\u0001\u0005l2_"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[27]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\bl3_p1dot\u0000\t\t\u0005\u0001\bl3_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l3_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\u0005\u0003\u000fquery:yaw_speed\u0000\b\u0002\u0001\u0000\u0000\u0016D\u0001\u0000\u0000\u0016D\u0005\u0001\u0005l3_p1\u0000\t\u000b\u0005\u0001\u0005l3_k1\u0000\u0005\u0001"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[28]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\bl2_p1dot\u0000\t\t\u0005\u0001\bl2_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l2_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\t\t\t\u000b\u0001\u0000\u0000\u0000@\u0005\u0003\u0012query:ground_speed\u0000\u0005\u0001\u0002hg\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0000�A\u0005\u0001\u0005l2_",
+              "b": "\u0001\f\u0005\u0001\bl4_p1dot\u0000\t\t\u0005\u0001\bl4_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l4_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\t\t\u0005\u0003\bmath:min\u0001\u0002\u0005\u0003\u000fquery:yaw_speed\u0000\b\u0002\u0001\u0000\u0000�C\u0005\u0003\bmath:max\u0001"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[29]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\bl5_p1dot\u0000\t\t\u0005\u0001\bl5_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l5_k3\u0000\u000b\t\u0005\u0005\u0003\u000eysm:head_pitch\u0000\b\u0002\u0001\u0000\u0000 B\u0005\u0003\u000eysm:head_pitch\u0000\b\u0002\u0001\u0000\u0000 B\u0005\u0001\u0005l5_p1\u0000\t\u000b\u0005\u0001\u0005l"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[30]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\bl3_p1dot\u0000\t\t\u0005\u0001\bl3_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l3_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\u0005\u0003\u000fquery:yaw_speed\u0000\b\u0002\u0001\u0000\u0000\u0016D\u0001\u0000\u0000\u0016D\u0005\u0001\u0005l3_p1\u0000\t\u000b\u0005\u0001\u0005l3_k1\u0000\u0005\u0001",
+              "b": "\u0001\f\u0005\u0001\bl6_p1dot\u0000\t\t\u0005\u0001\bl6_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l6_k3\u0000\u0005\u0003\fysm:head_yaw\u0000\u0005\u0001\u0005l6_p1\u0000\t\u000b\u0005\u0001\u0005l6_k1\u0000\u0005\u0001\bl6_p0dot\u0000\u0005\u0001\u0005l6_k2\u0000"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[31]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\tl6_p10dot\u0000\t\t\u0005\u0001\tl6_p00dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l6_k3\u0000\u0005\u0003\u000eysm:head_pitch\u0000\u0005\u0001\u0006l6_p10\u0000\t\u000b\u0005\u0001\u0005l6_k1\u0000\u0005\u0001\tl6_p00dot\u0000\u0005\u0001\u0005l6_k2\u0000"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[32]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\bl4_p1dot\u0000\t\t\u0005\u0001\bl4_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l4_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\t\t\u0005\u0003\bmath:min\u0001\u0002\u0005\u0003\u000fquery:yaw_speed\u0000\b\u0002\u0001\u0000\u0000�C\u0005\u0003\bmath:max\u0001",
+              "b": "\u0001\f\u0005\u0001\bl7_p1dot\u0000\t\t\u0005\u0001\bl7_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l7_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\t\t\u0005\u0003\u0014query:vertical_speed\u0000\u0005\u0001\u0002bv\u0000\b\u0002\u0001\u0000\u0000�A\u0001\u0000\u0000�A\u0005\u0001\u0005l7_p1\u0000"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[33]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\bl8_p1dot\u0000\t\t\u0005\u0001\bl8_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l8_k3\u0000\u0005\u0003\nmath:clamp\u0001\u0003\t\t\u0005\u0003\u0012query:ground_speed\u0000\u0005\u0001\u0002bg\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0000�A\u0005\u0001\u0005l8_p1\u0000\t\u000b\u0005\u0001"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[34]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\bl5_p1dot\u0000\t\t\u0005\u0001\bl5_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l5_k3\u0000\u000b\t\u0005\u0005\u0003\u000eysm:head_pitch\u0000\b\u0002\u0001\u0000\u0000 B\u0005\u0003\u000eysm:head_pitch\u0000\b\u0002\u0001\u0000\u0000 B\u0005\u0001\u0005l5_p1\u0000\t\u000b\u0005\u0001\u0005l",
+              "b": "\u0001\f\u0005\u0001\bl9_p1dot\u0000\t\t\u0005\u0001\bl9_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0005l9_k3\u0000\t\u000b\u0001\u0000\u0000�B\u0005\u0003\u0014query:position_delta\u0001\u0001\u0001\u0000\u0000\u0000\u0000\u0005\u0001\u0005l9_p1\u0000\t\u000b\u0005\u0001\u0005l9_k1\u0000\u0005\u0001\bl9_p0dot"
+            },
+            {
+              "path": "anim/main/animations[36]/instruction_keyframes[0]/programs[35]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\tl10_p1dot\u0000\t\t\u0005\u0001\tl10_p0dot\u0000\t\f\t\u000b\u0001\n�#<\t\n\t\n\t\u000b\u0005\u0001\u0006l10_k3\u0000\t\u000b\u0001\u0000\u0000�B\u0005\u0003\u0014query:position_delta\u0001\u0001\u0001\u0000\u0000�?\u0005\u0001\u0006l10_p1\u0000\t\u000b\u0005\u0001\u0006l10_k1\u0000\u0005\u0001\tl10"
+            }
+          ]
+        },
+        "animation_files_raw_equal": false,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 6.104e-05,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "arm",
+          "carryon",
+          "extra",
+          "main",
+          "tac",
+          "tlm"
+        ],
+        "animation_keys_b": [
+          "arm",
+          "carryon",
+          "extra",
+          "main",
+          "tac",
+          "tlm"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "motorSynth",
+          "move@player_update",
+          "印度格挡（格挡连招控制器）@player_ctrl_use",
+          "更随机的眨眼@player_ctrl_pre_parallel_3",
+          "碰墙抬手@player_ctrl_parallel_5",
+          "碰墙抬手初始化@player_init",
+          "简单万用BC动画控制器@player_ctrl_swing",
+          "简单倒走动画@player_ctrl_main",
+          "随机眨眼初始化@player_init"
+        ],
+        "user_function_names_b": [
+          "motorSynth",
+          "move@player_update",
+          "印度格挡（格挡连招控制器）@player_ctrl_use",
+          "更随机的眨眼@player_ctrl_pre_parallel_3",
+          "碰墙抬手@player_ctrl_parallel_5",
+          "碰墙抬手初始化@player_init",
+          "简单万用BC动画控制器@player_ctrl_swing",
+          "简单倒走动画@player_ctrl_main",
+          "随机眨眼初始化@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 359,
+          "bones_equal": 359,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 4.8e-07,
+          "cubes_total_a": 1880,
+          "cubes_total_b": 1880,
+          "cubes_semantic_hit": 1880,
+          "cubes_raw_equal": 84,
+          "faces_a": 8043,
+          "faces_b": 8043,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 42,
+              "bones_b": 42,
+              "bones_equal": 42,
+              "cubes_a": 326,
+              "cubes_b": 326,
+              "faces_a": 1226,
+              "faces_b": 1226,
+              "cubes_semantic_hit": 326,
+              "cubes_raw_equal": 12,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 317,
+              "bones_b": 317,
+              "bones_equal": 317,
+              "cubes_a": 1554,
+              "cubes_b": 1554,
+              "faces_a": 6817,
+              "faces_b": 6817,
+              "cubes_semantic_hit": 1554,
+              "cubes_raw_equal": 72,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": false
+      },
+      "projectile/0000": {
+        "programs": {
+          "raw": {
+            "a": 10,
+            "b": 10,
+            "common": 10,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 10,
+            "sexpr_equal": 10,
+            "bytecode_equal": 10,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 10,
+          "b": 10,
+          "common": 10,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 10,
+          "sexpr_equal": 10,
+          "bytecode_equal": 10,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 10,
+          "semantic_b": 10,
+          "semantic_text_equal": 10,
+          "semantic_sexpr_equal": 10,
+          "semantic_bytecode_equal": 10,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 9,
+          "nonanim_b": 9,
+          "anim_programs_a": 1,
+          "anim_programs_b": 1,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "motorSynth",
+          "move@player_update",
+          "印度格挡（格挡连招控制器）@player_ctrl_use",
+          "更随机的眨眼@player_ctrl_pre_parallel_3",
+          "碰墙抬手@player_ctrl_parallel_5",
+          "碰墙抬手初始化@player_init",
+          "简单万用BC动画控制器@player_ctrl_swing",
+          "简单倒走动画@player_ctrl_main",
+          "随机眨眼初始化@player_init"
+        ],
+        "user_function_names_b": [
+          "motorSynth",
+          "move@player_update",
+          "印度格挡（格挡连招控制器）@player_ctrl_use",
+          "更随机的眨眼@player_ctrl_pre_parallel_3",
+          "碰墙抬手@player_ctrl_parallel_5",
+          "碰墙抬手初始化@player_init",
+          "简单万用BC动画控制器@player_ctrl_swing",
+          "简单倒走动画@player_ctrl_main",
+          "随机眨眼初始化@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 15,
+          "bones_equal": 15,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 53,
+          "cubes_total_b": 53,
+          "cubes_semantic_hit": 53,
+          "cubes_raw_equal": 6,
+          "faces_a": 318,
+          "faces_b": 318,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 15,
+              "bones_b": 15,
+              "bones_equal": 15,
+              "cubes_a": 53,
+              "cubes_b": 53,
+              "faces_a": 318,
+              "faces_b": 318,
+              "cubes_semantic_hit": 53,
+              "cubes_raw_equal": 6,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "vehicle/0000": {
+        "programs": {
+          "raw": {
+            "a": 22,
+            "b": 22,
+            "common": 22,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 22,
+            "sexpr_equal": 22,
+            "bytecode_equal": 22,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 22,
+          "b": 22,
+          "common": 22,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 22,
+          "sexpr_equal": 22,
+          "bytecode_equal": 22,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 22,
+          "semantic_b": 22,
+          "semantic_text_equal": 22,
+          "semantic_sexpr_equal": 22,
+          "semantic_bytecode_equal": 22,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 18,
+          "nonanim_b": 18,
+          "anim_programs_a": 4,
+          "anim_programs_b": 4,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "motorSynth",
+          "move@player_update",
+          "印度格挡（格挡连招控制器）@player_ctrl_use",
+          "更随机的眨眼@player_ctrl_pre_parallel_3",
+          "碰墙抬手@player_ctrl_parallel_5",
+          "碰墙抬手初始化@player_init",
+          "简单万用BC动画控制器@player_ctrl_swing",
+          "简单倒走动画@player_ctrl_main",
+          "随机眨眼初始化@player_init"
+        ],
+        "user_function_names_b": [
+          "motorSynth",
+          "move@player_update",
+          "印度格挡（格挡连招控制器）@player_ctrl_use",
+          "更随机的眨眼@player_ctrl_pre_parallel_3",
+          "碰墙抬手@player_ctrl_parallel_5",
+          "碰墙抬手初始化@player_init",
+          "简单万用BC动画控制器@player_ctrl_swing",
+          "简单倒走动画@player_ctrl_main",
+          "随机眨眼初始化@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 78,
+          "bones_equal": 78,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 1.2e-07,
+          "cubes_total_a": 1387,
+          "cubes_total_b": 1387,
+          "cubes_semantic_hit": 1387,
+          "cubes_raw_equal": 22,
+          "faces_a": 8317,
+          "faces_b": 8317,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 78,
+              "bones_b": 78,
+              "bones_equal": 78,
+              "cubes_a": 1387,
+              "cubes_b": 1387,
+              "faces_a": 8317,
+              "faces_b": 8317,
+              "cubes_semantic_hit": 1387,
+              "cubes_raw_equal": 22,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "vehicle/0001": {
+        "programs": {
+          "raw": {
+            "a": 22,
+            "b": 22,
+            "common": 22,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 22,
+            "sexpr_equal": 22,
+            "bytecode_equal": 22,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 22,
+          "b": 22,
+          "common": 22,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 22,
+          "sexpr_equal": 22,
+          "bytecode_equal": 22,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 22,
+          "semantic_b": 22,
+          "semantic_text_equal": 22,
+          "semantic_sexpr_equal": 22,
+          "semantic_bytecode_equal": 22,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 18,
+          "nonanim_b": 18,
+          "anim_programs_a": 4,
+          "anim_programs_b": 4,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "motorSynth",
+          "move@player_update",
+          "印度格挡（格挡连招控制器）@player_ctrl_use",
+          "更随机的眨眼@player_ctrl_pre_parallel_3",
+          "碰墙抬手@player_ctrl_parallel_5",
+          "碰墙抬手初始化@player_init",
+          "简单万用BC动画控制器@player_ctrl_swing",
+          "简单倒走动画@player_ctrl_main",
+          "随机眨眼初始化@player_init"
+        ],
+        "user_function_names_b": [
+          "motorSynth",
+          "move@player_update",
+          "印度格挡（格挡连招控制器）@player_ctrl_use",
+          "更随机的眨眼@player_ctrl_pre_parallel_3",
+          "碰墙抬手@player_ctrl_parallel_5",
+          "碰墙抬手初始化@player_init",
+          "简单万用BC动画控制器@player_ctrl_swing",
+          "简单倒走动画@player_ctrl_main",
+          "随机眨眼初始化@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 78,
+          "bones_equal": 78,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 1.2e-07,
+          "cubes_total_a": 1387,
+          "cubes_total_b": 1387,
+          "cubes_semantic_hit": 1387,
+          "cubes_raw_equal": 22,
+          "faces_a": 8317,
+          "faces_b": 8317,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 78,
+              "bones_b": 78,
+              "bones_equal": 78,
+              "cubes_a": 1387,
+              "cubes_b": 1387,
+              "faces_a": 8317,
+              "faces_b": 8317,
+              "cubes_semantic_hit": 1387,
+              "cubes_raw_equal": 22,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 4,
+      "targets_a": 4,
+      "targets_b": 4,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 1165,
+      "programs_b": 1165,
+      "programs_text_equal": 1165,
+      "programs_sexpr_equal": 1165,
+      "programs_bytecode_equal": 1165,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 1179,
+      "raw_programs_b": 1165,
+      "raw_programs_missing": 14,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 14,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 4,
+      "raw_program_targets_equal": 3,
+      "animation_targets_equal": 4,
+      "raw_animation_targets_equal": 3,
+      "controller_targets_equal": 4,
+      "physics_targets_equal": 4,
+      "user_function_targets_equal": 4,
+      "geo_targets_equal": 4,
+      "bones_total": 530,
+      "bones_equal": 530,
+      "cubes_total": 4707,
+      "cubes_semantic_hit": 4707,
+      "cubes_raw_equal": 134,
+      "targets_equal": 4,
+      "raw_targets_equal": 3
+    },
+    "all_equal": true,
+    "raw_all_equal": false
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 12181,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": false
+}

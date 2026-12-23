@@ -1,0 +1,1317 @@
+{
+  "name": "functions_case",
+  "group": "cases",
+  "src": "work/cases/functions_case",
+  "mxc_a": "samples/mxc-cases/functions_case.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/functions_case.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 402,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/functions_case/functions_case",
+    "project_name": "functions_case",
+    "ysm_json_metadata_name": "Default",
+    "files": 47,
+    "breakdown": {
+      "models": 9,
+      "animations": 15,
+      "textures": 11,
+      "avatar": 6,
+      "lang": 2,
+      "functions": 3,
+      "controller": 0
+    },
+    "log": "work/harness/roundtrip-matrix/logs/functions_case.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  47 files: models 9, animations 15, textures 11, avatar 6, functions 3, lang 2\n  Time      0.39s\n  Speed     2.6 files/s, 919 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/functions_case\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-5stda4rt\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/functions_case\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    functions_case.mxc  v4     360 KB    0.38s\n        parse 0.16s | export 0.20s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        47 files: models 9, animations 15, textures 11, avatar 6, functions 3, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 2633,
+    "compiler_ms": 2297,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:183c6d879419fee1d99832b6bf548d6da8d28980d97c0f790cc9b765621e3b7d",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_functions_case_stage/176d22a7d8ddde5ba30b26cbdd75eb4bcd2b0a2a1d497619c14402da5401f1b0.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/functions_case.mxc",
+    "size": 370843,
+    "sha256": "2da15266e202ec19c7dc01c4e16aaab2ff1800f6fbcff3d85b83f7c8bf2994a4",
+    "log": "work/harness/roundtrip-matrix/logs/functions_case.compile.log",
+    "stdout_tail": "[17:34:17] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:183c6d879419fee1d99832b6bf548d6da8d28980d97c0f790cc9b765621e3b7d\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_functions_case_stage/176d22a7d8ddde5ba30b26cbdd75eb4bcd2b0a2a1d497619c14402da5401f1b0.mxc\ndiagnostics=0\nms=2297\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 368362,
+    "sha256": "7cefd1e6990b292d75634fdbdc9da4c81bc8a2f39a7cfd55b6d605559c16c22e",
+    "modelId": "hash:02a2b3dfad05e82cacb7a38127b4a64692b4861f07620077017604e419953eb1",
+    "containerId": "d753135e127c33f1cbdc1f6fc2baacc57aba2ee509e5b475c18011cce7c49fda",
+    "verification_ok": true,
+    "chunk_count": 28,
+    "programs": 1413,
+    "targets": [
+      "player",
+      "projectile/0000",
+      "projectile/0001",
+      "projectile/0002",
+      "projectile/0003",
+      "vehicle/0000",
+      "vehicle/0001",
+      "vehicle/0002"
+    ]
+  },
+  "b": {
+    "size": 370843,
+    "sha256": "2da15266e202ec19c7dc01c4e16aaab2ff1800f6fbcff3d85b83f7c8bf2994a4",
+    "modelId": "hash:183c6d879419fee1d99832b6bf548d6da8d28980d97c0f790cc9b765621e3b7d",
+    "containerId": "79558a07e7705cde2ee4472d5c3300299e9accfdb0ff7c118c7943aded10137a",
+    "verification_ok": true,
+    "chunk_count": 28,
+    "programs": 1413,
+    "targets": [
+      "player",
+      "projectile/0000",
+      "projectile/0001",
+      "projectile/0002",
+      "projectile/0003",
+      "vehicle/0000",
+      "vehicle/0001",
+      "vehicle/0002"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 368362,
+      "size_b": 370843,
+      "size_delta": 2481,
+      "chunk_count_a": 28,
+      "chunk_count_b": 28,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 26
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 26
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 17,
+      "image_count_b": 17,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 17,
+      "image_hash_order_equal": false,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:02a2b3dfad05e82cacb7a38127b4a64692b4861f07620077017604e419953eb1",
+      "modelId_b": "hash:183c6d879419fee1d99832b6bf548d6da8d28980d97c0f790cc9b765621e3b7d",
+      "containerId_a": "d753135e127c33f1cbdc1f6fc2baacc57aba2ee509e5b475c18011cce7c49fda",
+      "containerId_b": "79558a07e7705cde2ee4472d5c3300299e9accfdb0ff7c118c7943aded10137a",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "Default",
+      "summary_b": "Default"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "Default",
+        "metadata_tip": "默认模型（Default Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "Default",
+        "metadata_tip": "默认模型（Default Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 1390,
+            "b": 1390,
+            "common": 1390,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1390,
+            "sexpr_equal": 1390,
+            "bytecode_equal": 1390,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1390,
+          "b": 1390,
+          "common": 1390,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1390,
+          "sexpr_equal": 1390,
+          "bytecode_equal": 1390,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1390,
+          "semantic_b": 1390,
+          "semantic_text_equal": 1390,
+          "semantic_sexpr_equal": 1390,
+          "semantic_bytecode_equal": 1390,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1385,
+          "nonanim_b": 1385,
+          "anim_programs_a": 5,
+          "anim_programs_b": 5,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.00012207,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.00012207,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "arm",
+          "carryon",
+          "extra",
+          "fp_arm",
+          "immersive_melodies",
+          "irons_spell_books",
+          "main",
+          "parcool",
+          "slashblade",
+          "swem",
+          "tac",
+          "tlm"
+        ],
+        "animation_keys_b": [
+          "arm",
+          "carryon",
+          "extra",
+          "fp_arm",
+          "immersive_melodies",
+          "irons_spell_books",
+          "main",
+          "parcool",
+          "slashblade",
+          "swem",
+          "tac",
+          "tlm"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "user_function_names_b": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 70,
+          "bones_equal": 70,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 182,
+          "cubes_total_b": 182,
+          "cubes_semantic_hit": 182,
+          "cubes_raw_equal": 79,
+          "faces_a": 1092,
+          "faces_b": 1092,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 6,
+              "bones_b": 6,
+              "bones_equal": 6,
+              "cubes_a": 10,
+              "cubes_b": 10,
+              "faces_a": 60,
+              "faces_b": 60,
+              "cubes_semantic_hit": 10,
+              "cubes_raw_equal": 9,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 64,
+              "bones_b": 64,
+              "bones_equal": 64,
+              "cubes_a": 172,
+              "cubes_b": 172,
+              "faces_a": 1032,
+              "faces_b": 1032,
+              "cubes_semantic_hit": 172,
+              "cubes_raw_equal": 70,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "projectile/0000": {
+        "programs": {
+          "raw": {
+            "a": 5,
+            "b": 5,
+            "common": 5,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 5,
+            "sexpr_equal": 5,
+            "bytecode_equal": 5,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 5,
+          "b": 5,
+          "common": 5,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 5,
+          "sexpr_equal": 5,
+          "bytecode_equal": 5,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 5,
+          "semantic_b": 5,
+          "semantic_text_equal": 5,
+          "semantic_sexpr_equal": 5,
+          "semantic_bytecode_equal": 5,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 5,
+          "nonanim_b": 5,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "user_function_names_b": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 2,
+          "bones_equal": 2,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 27,
+          "cubes_total_b": 27,
+          "cubes_semantic_hit": 27,
+          "cubes_raw_equal": 2,
+          "faces_a": 162,
+          "faces_b": 162,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 2,
+              "bones_b": 2,
+              "bones_equal": 2,
+              "cubes_a": 27,
+              "cubes_b": 27,
+              "faces_a": 162,
+              "faces_b": 162,
+              "cubes_semantic_hit": 27,
+              "cubes_raw_equal": 2,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "projectile/0001": {
+        "programs": {
+          "raw": {
+            "a": 3,
+            "b": 3,
+            "common": 3,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 3,
+            "sexpr_equal": 3,
+            "bytecode_equal": 3,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 3,
+          "b": 3,
+          "common": 3,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 3,
+          "sexpr_equal": 3,
+          "bytecode_equal": 3,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 3,
+          "semantic_b": 3,
+          "semantic_text_equal": 3,
+          "semantic_sexpr_equal": 3,
+          "semantic_bytecode_equal": 3,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 3,
+          "nonanim_b": 3,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [],
+        "animation_keys_b": [],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "user_function_names_b": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 1,
+          "bones_equal": 1,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 9,
+          "cubes_total_b": 9,
+          "cubes_semantic_hit": 9,
+          "cubes_raw_equal": 1,
+          "faces_a": 54,
+          "faces_b": 54,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 1,
+              "bones_b": 1,
+              "bones_equal": 1,
+              "cubes_a": 9,
+              "cubes_b": 9,
+              "faces_a": 54,
+              "faces_b": 54,
+              "cubes_semantic_hit": 9,
+              "cubes_raw_equal": 1,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "projectile/0002": {
+        "programs": {
+          "raw": {
+            "a": 3,
+            "b": 3,
+            "common": 3,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 3,
+            "sexpr_equal": 3,
+            "bytecode_equal": 3,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 3,
+          "b": 3,
+          "common": 3,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 3,
+          "sexpr_equal": 3,
+          "bytecode_equal": 3,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 3,
+          "semantic_b": 3,
+          "semantic_text_equal": 3,
+          "semantic_sexpr_equal": 3,
+          "semantic_bytecode_equal": 3,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 3,
+          "nonanim_b": 3,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [],
+        "animation_keys_b": [],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "user_function_names_b": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 1,
+          "bones_equal": 1,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 4,
+          "cubes_total_b": 4,
+          "cubes_semantic_hit": 4,
+          "cubes_raw_equal": 3,
+          "faces_a": 24,
+          "faces_b": 24,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 1,
+              "bones_b": 1,
+              "bones_equal": 1,
+              "cubes_a": 4,
+              "cubes_b": 4,
+              "faces_a": 24,
+              "faces_b": 24,
+              "cubes_semantic_hit": 4,
+              "cubes_raw_equal": 3,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "projectile/0003": {
+        "programs": {
+          "raw": {
+            "a": 3,
+            "b": 3,
+            "common": 3,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 3,
+            "sexpr_equal": 3,
+            "bytecode_equal": 3,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 3,
+          "b": 3,
+          "common": 3,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 3,
+          "sexpr_equal": 3,
+          "bytecode_equal": 3,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 3,
+          "semantic_b": 3,
+          "semantic_text_equal": 3,
+          "semantic_sexpr_equal": 3,
+          "semantic_bytecode_equal": 3,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 3,
+          "nonanim_b": 3,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [],
+        "animation_keys_b": [],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "user_function_names_b": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 1,
+          "bones_equal": 1,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 28,
+          "cubes_total_b": 28,
+          "cubes_semantic_hit": 28,
+          "cubes_raw_equal": 4,
+          "faces_a": 168,
+          "faces_b": 168,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 1,
+              "bones_b": 1,
+              "bones_equal": 1,
+              "cubes_a": 28,
+              "cubes_b": 28,
+              "faces_a": 168,
+              "faces_b": 168,
+              "cubes_semantic_hit": 28,
+              "cubes_raw_equal": 4,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "vehicle/0000": {
+        "programs": {
+          "raw": {
+            "a": 3,
+            "b": 3,
+            "common": 3,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 3,
+            "sexpr_equal": 3,
+            "bytecode_equal": 3,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 3,
+          "b": 3,
+          "common": 3,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 3,
+          "sexpr_equal": 3,
+          "bytecode_equal": 3,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 3,
+          "semantic_b": 3,
+          "semantic_text_equal": 3,
+          "semantic_sexpr_equal": 3,
+          "semantic_bytecode_equal": 3,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 3,
+          "nonanim_b": 3,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "user_function_names_b": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 5,
+          "bones_equal": 5,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 70,
+          "cubes_total_b": 70,
+          "cubes_semantic_hit": 70,
+          "cubes_raw_equal": 5,
+          "faces_a": 420,
+          "faces_b": 420,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 5,
+              "bones_b": 5,
+              "bones_equal": 5,
+              "cubes_a": 70,
+              "cubes_b": 70,
+              "faces_a": 420,
+              "faces_b": 420,
+              "cubes_semantic_hit": 70,
+              "cubes_raw_equal": 5,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "vehicle/0001": {
+        "programs": {
+          "raw": {
+            "a": 3,
+            "b": 3,
+            "common": 3,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 3,
+            "sexpr_equal": 3,
+            "bytecode_equal": 3,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 3,
+          "b": 3,
+          "common": 3,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 3,
+          "sexpr_equal": 3,
+          "bytecode_equal": 3,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 3,
+          "semantic_b": 3,
+          "semantic_text_equal": 3,
+          "semantic_sexpr_equal": 3,
+          "semantic_bytecode_equal": 3,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 3,
+          "nonanim_b": 3,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "user_function_names_b": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 5,
+          "bones_equal": 5,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 78,
+          "cubes_total_b": 78,
+          "cubes_semantic_hit": 78,
+          "cubes_raw_equal": 9,
+          "faces_a": 468,
+          "faces_b": 468,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 5,
+              "bones_b": 5,
+              "bones_equal": 5,
+              "cubes_a": 78,
+              "cubes_b": 78,
+              "faces_a": 468,
+              "faces_b": 468,
+              "cubes_semantic_hit": 78,
+              "cubes_raw_equal": 9,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "vehicle/0002": {
+        "programs": {
+          "raw": {
+            "a": 3,
+            "b": 3,
+            "common": 3,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 3,
+            "sexpr_equal": 3,
+            "bytecode_equal": 3,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 3,
+          "b": 3,
+          "common": 3,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 3,
+          "sexpr_equal": 3,
+          "bytecode_equal": 3,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 3,
+          "semantic_b": 3,
+          "semantic_text_equal": 3,
+          "semantic_sexpr_equal": 3,
+          "semantic_bytecode_equal": 3,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 3,
+          "nonanim_b": 3,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [],
+        "animation_keys_b": [],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "user_function_names_b": [
+          "@player_init",
+          "my_func",
+          "姿态调整@player_init"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 4,
+          "bones_equal": 4,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 21,
+          "cubes_total_b": 21,
+          "cubes_semantic_hit": 21,
+          "cubes_raw_equal": 9,
+          "faces_a": 126,
+          "faces_b": 126,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 4,
+              "bones_b": 4,
+              "bones_equal": 4,
+              "cubes_a": 21,
+              "cubes_b": 21,
+              "faces_a": 126,
+              "faces_b": 126,
+              "cubes_semantic_hit": 21,
+              "cubes_raw_equal": 9,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 8,
+      "targets_a": 8,
+      "targets_b": 8,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 1413,
+      "programs_b": 1413,
+      "programs_text_equal": 1413,
+      "programs_sexpr_equal": 1413,
+      "programs_bytecode_equal": 1413,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 1413,
+      "raw_programs_b": 1413,
+      "raw_programs_missing": 0,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 0,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 8,
+      "raw_program_targets_equal": 8,
+      "animation_targets_equal": 8,
+      "raw_animation_targets_equal": 8,
+      "controller_targets_equal": 8,
+      "physics_targets_equal": 8,
+      "user_function_targets_equal": 8,
+      "geo_targets_equal": 8,
+      "bones_total": 89,
+      "bones_equal": 89,
+      "cubes_total": 419,
+      "cubes_semantic_hit": 419,
+      "cubes_raw_equal": 112,
+      "targets_equal": 8,
+      "raw_targets_equal": 8
+    },
+    "all_equal": true,
+    "raw_all_equal": true
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 6645,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": true
+}

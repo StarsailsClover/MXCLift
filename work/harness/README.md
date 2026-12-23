@@ -45,6 +45,7 @@ python3 work/harness/harness.py summary --out work/harness/out
 | `corpus_cases.json` | `physics_case` / `functions_case` / `controller_case`（`samples/mxc-cases/`） |
 | （misc 4 个） | 已用 `run --recompile` 单个跑过，mxc 在 `samples/mxc-misc/` |
 
+<!-- G  it   H   ub   @ S  tar s  ai   l  s Cl   o ve r -->
 ## 输出
 
 - `work/harness/out/<name>.json`：单模型全量结果（compile / decode / ysmp / compare）
@@ -59,3 +60,32 @@ python3 work/harness/harness.py summary --out work/harness/out
 - **cube 级（0.1 舍入多重集命中）**：`origin`、`size`、`rotation`（角度归一到 (-180,180]）；`uv` 只统计源模型使用 per-face uv 对象的 cube（box-uv 数组无逐面信息，记为 `src_uv_box_uv_cubes`，不计入分母）。
 - **textures**：还原 `ysm.json` 引用的贴图文件是否实际存在。
 - 注意：参数逐字命中率 ≠ 视觉等价率；无 GUI 环境下无法做像素级验证。
+## roundtrip_matrix（34 模型 A→B 保真度）
+
+独立脚本 `roundtrip_matrix.py` 在全部 34 个唯一 `.mxc` 上验证**原始 `.mxc`（A）→ YSMParser 0.4.1 还原 → 官方无头 `MxcCompile` 重打包（B）**的保真度，不依赖官方源目录。
+
+```bash
+cd <repo-root>
+python3 work/harness/roundtrip_matrix.py run                    # 全量 34 模型
+python3 work/harness/roundtrip_matrix.py run --only default,physics_case_snap4
+python3 work/harness/roundtrip_matrix.py summary                # 只重算汇总/报告
+```
+
+输入：`samples/mxc/default.mxc`、`samples/mxc-all/wine_fox_*.mxc`（22）、`samples/mxc-misc/misc_*.mxc`（4）、`samples/mxc-cases/*.mxc`（7：`controller_case`, `functions_case`, `opcode_case`, `physics_case`, `physics_case_snap4`, `preview_case`, `roundtrip_case`）。依赖同上，另需 Python Pillow + numpy + ImageMagick `convert` 以完成 AVIF/WEBP 图片像素对账。
+
+输出：
+
+- `work/harness/roundtrip-matrix/roundtrip_matrix.json` + `roundtrip_matrix.md`：总览、逐模型矩阵、归一化明细、漂移明细
+- `work/harness/roundtrip-matrix/models/<name>.json`：34 份单模型 A/B 解码与对账记录
+- 本地产物（不入库）：`ysmp/<name>/<name>/` 还原工程、`recompiled/<name>.mxc` 重打包 B、`logs/<name>.{ysmp,compile}.log`
+
+口径：
+
+- **A/B 独立解码**：容器/chunks/images/thumbnails；manifest metadata/targets/纹理三层描述符/stats；各 target 的 `ModelData`；bones/cubes；有效 Semaweave 程序（反编译文本、S-expr、bytecode hash）；动画（raw 与归一化）；controller；physics；user functions。
+- **数值容差** `TOL = 1e-3`；颜色/字符串/bytes 精确比较。
+- **cube 语义一致**：`faceCount` + 角点 `(x,y,z,u,v)` 多重集做容差二分匹配，允许顶点/索引重排；每个 cube 内部角点也做二分匹配。
+- **空 instruction 占位归一**：YSMParser 会去掉 `format=1` 且 bytecode 为 `01 04`（解码 `''` / `(unset)`）的 keyframe 占位程序；报告同时保留 raw 槽位对比与剔除空占位后的 dense 有效程序序列对比，`strict_semantic_equal` 与 `overall_semantic_equal` 分开统计。
+- **图片**：先按 `(encoding, hash)` 多重集配对，忽略 blob id 重排；真正内容替换才记入 `image_diffs`，并用 Pillow / ImageMagick `convert` 解码比对像素（`image_pixel_diffs`，含 diff_pixels / max_abs_diff / mean_abs_diff / RMSE / PSNR）。
+- **诊断**：`MxcCompile` 非零 diagnostics 记录为 `compile_diagnostics` 漂移；若 B 仍生成则继续解码对账。
+
+最终汇总（2026-12-23）：还原 34/34，干净重编译 33/34（`wine_fox_08_sta` 2 条 `MOLANG_SYNTAX_DEGRADED`），严格一致 15/34，归一化一致 29/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,428 / 34,431` 一致（仅 `physics_case_snap4` 缺 3 个 physics sources 程序）；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个辅助图片 chunk WEBP→AVIF 重编码（PSNR ≈ 40–41 dB，`decode_size` 相同）。

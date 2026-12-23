@@ -1,0 +1,332 @@
+{
+  "name": "misc_3_default_boy",
+  "group": "misc",
+  "src": "recon/ysm-src/src/main/resources/assets/ysm/builtin/misc/3_default_boy",
+  "mxc_a": "samples/mxc-misc/misc_3_default_boy.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/misc_3_default_boy.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 100,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/misc_3_default_boy/misc_3_default_boy",
+    "project_name": "misc_3_default_boy",
+    "ysm_json_metadata_name": "Default Boy",
+    "files": 11,
+    "breakdown": {
+      "models": 2,
+      "animations": 2,
+      "textures": 2,
+      "avatar": 2,
+      "lang": 2,
+      "functions": 0,
+      "controller": 0
+    },
+    "log": "work/harness/roundtrip-matrix/logs/misc_3_default_boy.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  11 files: models 2, animations 2, textures 2, avatar 2, lang 2\n  Time      0.09s\n  Speed     11.1 files/s, 608 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_3_default_boy\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-6a6gtgut\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_3_default_boy\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    misc_3_default_boy.mxc  v4    55.0 KB    0.08s\n        parse 0.02s | export 0.05s | container 0.1.2-unstable, schema mixel/character, 8 chunks\n        11 files: models 2, animations 2, textures 2, avatar 2, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 1991,
+    "compiler_ms": 1681,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:86d1a27b531734b342085c4091556de5b40f7ae5b6afe20264abee3538782725",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_misc_3_default_boy_stage/573f4bdf079d983aac2765685b90334fddacdbb3d970d436b53818dc76f87c57.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/misc_3_default_boy.mxc",
+    "size": 56394,
+    "sha256": "90a48c14167a76fea15129ddb01c5298bc1d4369991f058ba13aa8a5156d5ba4",
+    "log": "work/harness/roundtrip-matrix/logs/misc_3_default_boy.compile.log",
+    "stdout_tail": "[17:34:05] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:86d1a27b531734b342085c4091556de5b40f7ae5b6afe20264abee3538782725\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_misc_3_default_boy_stage/573f4bdf079d983aac2765685b90334fddacdbb3d970d436b53818dc76f87c57.mxc\ndiagnostics=0\nms=1681\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 56295,
+    "sha256": "7f466b7bd6b611dd134b63680b2aead8e65b01230a8b1515b48b85a5b84f4e81",
+    "modelId": "hash:3e141a2bfcf9ab636ca5604a534a456935e377a4af8eb067087e92f4ec4f2317",
+    "containerId": "cbe0fd2380aefc7fe6b7b3a8d0bdc0fae502e56be62add23c5715d40e1b3e6c3",
+    "verification_ok": true,
+    "chunk_count": 8,
+    "programs": 307,
+    "targets": [
+      "player"
+    ]
+  },
+  "b": {
+    "size": 56394,
+    "sha256": "90a48c14167a76fea15129ddb01c5298bc1d4369991f058ba13aa8a5156d5ba4",
+    "modelId": "hash:86d1a27b531734b342085c4091556de5b40f7ae5b6afe20264abee3538782725",
+    "containerId": "b77c86e6be270fb2918f130d09de402cb5c5e25432b019d821e9602e2ae093c3",
+    "verification_ok": true,
+    "chunk_count": 8,
+    "programs": 307,
+    "targets": [
+      "player"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 56295,
+      "size_b": 56394,
+      "size_delta": 99,
+      "chunk_count_a": 8,
+      "chunk_count_b": 8,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 6
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 6
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 4,
+      "image_count_b": 4,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 4,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:3e141a2bfcf9ab636ca5604a534a456935e377a4af8eb067087e92f4ec4f2317",
+      "modelId_b": "hash:86d1a27b531734b342085c4091556de5b40f7ae5b6afe20264abee3538782725",
+      "containerId_a": "cbe0fd2380aefc7fe6b7b3a8d0bdc0fae502e56be62add23c5715d40e1b3e6c3",
+      "containerId_b": "b77c86e6be270fb2918f130d09de402cb5c5e25432b019d821e9602e2ae093c3",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "Default Boy",
+      "summary_b": "Default Boy"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "Default Boy",
+        "metadata_tip": "默认男版模型（Default Boy Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "Default Boy",
+        "metadata_tip": "默认男版模型（Default Boy Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 307,
+            "b": 307,
+            "common": 307,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 307,
+            "sexpr_equal": 307,
+            "bytecode_equal": 307,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 307,
+          "b": 307,
+          "common": 307,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 307,
+          "sexpr_equal": 307,
+          "bytecode_equal": 307,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 307,
+          "semantic_b": 307,
+          "semantic_text_equal": 307,
+          "semantic_sexpr_equal": 307,
+          "semantic_bytecode_equal": 307,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 307,
+          "nonanim_b": 307,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 7.63e-06,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 7.63e-06,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main",
+          "tac"
+        ],
+        "animation_keys_b": [
+          "main",
+          "tac"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [],
+        "user_function_names_b": [],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 65,
+          "bones_equal": 65,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 1.8e-07,
+          "cubes_total_a": 168,
+          "cubes_total_b": 168,
+          "cubes_semantic_hit": 168,
+          "cubes_raw_equal": 38,
+          "faces_a": 1008,
+          "faces_b": 1008,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 7,
+              "bones_b": 7,
+              "bones_equal": 7,
+              "cubes_a": 12,
+              "cubes_b": 12,
+              "faces_a": 72,
+              "faces_b": 72,
+              "cubes_semantic_hit": 12,
+              "cubes_raw_equal": 5,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 58,
+              "bones_b": 58,
+              "bones_equal": 58,
+              "cubes_a": 156,
+              "cubes_b": 156,
+              "faces_a": 936,
+              "faces_b": 936,
+              "cubes_semantic_hit": 156,
+              "cubes_raw_equal": 33,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 1,
+      "targets_a": 1,
+      "targets_b": 1,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 307,
+      "programs_b": 307,
+      "programs_text_equal": 307,
+      "programs_sexpr_equal": 307,
+      "programs_bytecode_equal": 307,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 307,
+      "raw_programs_b": 307,
+      "raw_programs_missing": 0,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 0,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 1,
+      "raw_program_targets_equal": 1,
+      "animation_targets_equal": 1,
+      "raw_animation_targets_equal": 1,
+      "controller_targets_equal": 1,
+      "physics_targets_equal": 1,
+      "user_function_targets_equal": 1,
+      "geo_targets_equal": 1,
+      "bones_total": 65,
+      "bones_equal": 65,
+      "cubes_total": 168,
+      "cubes_semantic_hit": 168,
+      "cubes_raw_equal": 38,
+      "targets_equal": 1,
+      "raw_targets_equal": 1
+    },
+    "all_equal": true,
+    "raw_all_equal": true
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 2626,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": true
+}

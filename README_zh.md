@@ -5,7 +5,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![JDK 21](https://img.shields.io/badge/JDK-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 
-> **MXL** | 对 Yes Steve Model 3.0 `.mxc`（Mixed Asset Container）格式的实证型逆向——四条路线调研、Semaweave 字节码反编译器、30 模型「源 → 烘焙 → 反推 → 对账」harness、Minecraft 实机运行时追踪，以及「还原 → 改色 → 重打包 → 实机渲染」全闭环。
+> **MXL** | 对 Yes Steve Model 3.0 `.mxc`（Mixed Asset Container）格式的实证型逆向——四条路线调研、Semaweave 字节码反编译器、30 模型「源 → 烘焙 → 反推 → 对账」harness、34 模型 `.mxc` roundtrip 保真度矩阵、Minecraft 实机运行时追踪，以及「还原 → 改色 → 重打包 → 实机渲染」全闭环。
 
 <!-- GitH   u   b@S   t  a rsailsCl  ov er -->
 
@@ -72,6 +72,24 @@
 - 4 个真 `.mxc` 进 `ysm/model/`：`YSM Catalog Scan` 全部发现但拒收 —— `java.io.IOException: Direct model container has no embedded preview`。补上 `properties.thumbnail` 得到 `preview_case.mxc`，已通过本地 admission 与 Windows 实机 Catalog Scan（已写入 `catalog.sqlite`；4 个对照组仍被拒）。随后在 `PlayerModelScreen` 中选中该模型并进入真实玩家渲染链：点击后立即加载 17 个 `generated/v5/*` AOT 类，约 45 分钟后 `CustomPlayerRenderer.renderReplacement=80100`、`AnimatableEntity.updatePose=80100`、`EntityExpressionRuntime.animationPassProjected=231912`，Render thread jstack 堆栈为 `renderReplacement -> updatePose -> tickAnimationNow -> animationPassProjected -> AnimationProcessor.tickAnimation`。边界：窗口截图仍停在选择界面（前台被宿主终端占用）、且该克隆模型外观与 Default 相同，故验证依赖运行时计数/日志/堆栈而非可区分截图。
 - **roundtrip 全闭环（`roundtrip_case`）**：从真实 `default.mxc` 出发 → YSMParser 0.4.1 还原 44 文件 YSM 源工程 → `textures/default.png` + `textures/blue.png` 全不透明像素改为亮 lime 渐变（保留 alpha）并生成 256×256 的 `avatar/roundtrip.png` 缩略图 → 官方无头 `MxcCompile` 重打包为 `samples/mxc-cases/roundtrip_case.mxc`（`diagnostics=0`、`ms=3371`、387,665 B、modelId `hash:35157880...f01baf`、`thumbnail_source=1`、29 chunks）。本地 admission 判定 `ADMITTED`；Windows `ysm-trace-1201` Catalog 变为 `sources=29` / `directories=2`，收录 `models/roundtrip_case.mxc` 及目录 blob 7,183 B（`YSGP2 ... RoundtripCase ... thumb-button`），旧 4 个无 preview 对照仍被拒且 `roundtrip_case` 无错误行。在 `New World` 的 `PlayerModelScreen` 搜索 `roundtrip` 得到 1 张亮绿色缩略图卡片；Shift tooltip 显示 `File: local:roundtrip_case.mxc` 与匹配 Hash；点击后 `selectModel=1`、`CurrentSelection.<init>=2`，Esc 回到世界后左上角 HUD 模型与第一人称手臂均为亮 lime 绿色（`screenshots/runtime/roundtrip_case_world.png`）。运行时证据：选择窗口新增 17 个 `generated/v5/*` AOT 类加载，`CustomPlayerRenderer.renderReplacement=18513`、`AnimatableEntity.updatePose=18513`、`EntityExpressionRuntime.animationPassProjected=53051`，并采到 Render thread 与 YSM Worker 双堆栈。边界：卡片标题/普通 tooltip 仍显示 `Default` / `Default Model`，原因是还原工程 `lang/en_us.json` + `lang/zh_cn.json` 翻译了 `metadata.name`/`metadata.tips`；容器 metadata 为 `RoundtripCase`，身份以 tooltip File/Hash 和 Catalog 条目为准。
 
+### 2.5 34 模型 `.mxc` roundtrip 保真度矩阵
+
+第二轮回归在全部 **34 个唯一 `.mxc` 样本**（default + wine_fox 22 + misc 4 + cases 7）上跑通 **原始 `.mxc`（A）→ YSMParser 0.4.1 还原 → `MxcCompile` 重打包（B）** 闭环。独立解码 A/B 后逐个渲染目标对账：容器/chunk 布局、图片 chunk/缩略图、manifest 元数据/目标/纹理层/统计、骨骼、cube 角点+UV 语义签名、有效 Semaweave 程序、动画、controller、physics、user_functions。
+
+| 指标 | 结果 |
+|---|---:|
+| 还原 → 重打包 → 解码 | **34 / 34** |
+| `MxcCompile` 干净重编译（`diagnostics=0`） | **33 / 34**（`wine_fox_08_sta` 有 2 条 `MOLANG_SYNTAX_DEGRADED`，但 B 数据仍与 A 语义一致） |
+| 严格逐项语义一致（原始槽位/原始动画结构） | **15 / 34** |
+| 归一化语义一致（折叠空 instruction 占位程序） | **29 / 34** |
+| 程序槽位 A → B / 剔除空占位后的有效程序 | **34,823 → 34,428** / **34,431 → 34,428** |
+| 有效程序反编译文本 / S-expr / bytecode 一致 | 各 **34,428 / 34,431** |
+| 空 instruction 占位程序（`format=1`、bytecode `01 04`，解码为 `(unset)`） | **392 → 0**（16 个 wine_fox 模型，语义中性） |
+| 骨骼一致 / cube 语义一致（角点+UV，容差 `1e-3`，忽略顶点序） | **6,665 / 6,665** / **29,517 / 29,517** |
+| 其余未完全一致 | 3 个辅助图片 chunk WEBP→AVIF 有损重编码（PSNR 40.05–41.23 dB，`decode_size` 不变）；`physics_case_snap4` 丢失 physics（3 个 source 程序缺失）；`wine_fox_08_sta` 仅编译诊断 |
+
+> YSMParser 会去掉 392 个空 `(unset)` 的 instruction keyframe 占位程序，`MxcCompile` 重打包时写回紧凑序列；有效程序序列、动画、几何与 manifest 仍保持一致。逐模型表与漂移明细见 [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md)，机器可读汇总见 [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json)。
+
 ## 3 仓库地图
 
 ```
@@ -93,8 +111,9 @@ MXCLift/
 │   ├── compare_*.py              源 ↔ 反编译 / 源 ↔ 还原几何 对账
 │   ├── compile_all.py            wine_fox 全量无头编译脚本
 │   ├── driver/                   官方无头编译驱动 MxcCompile.java（+ StringUtil 桩）
-│   ├── harness/                  一条命令：编译 → 解码 → YSMParser 还原 → 对账（含 summary）
+│   ├── harness/                  一条命令：编译 → 解码 → YSMParser 还原 → 对账（含 summary）；`roundtrip_matrix.py` 做 34 模型 A→B 保真度
 │   ├── cases/                    复杂用例（functions / controller / physics / opcode / preview / roundtrip）、CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
+│   ├── roundtrip-matrix/         34 模型 A→B 保真度记录（`models/*.json`）
 │   └── out/                      首轮解码报告、编译统计
 ├── windows/                      Windows 侧原始数据与脚本
 │   ├── data/                     4 份 method-stats 快照 + 2 份运行日志
@@ -111,6 +130,8 @@ MXCLift/
 |---|---|
 | `work/harness/out/summary.md` / `summary.json` | 30 模型合计与逐模型表 |
 | `work/harness/out/<name>.json` | 单模型 compile / decode / ysmp / compare 全量结果（30 个） |
+| `work/harness/roundtrip-matrix/roundtrip_matrix.md` / `roundtrip_matrix.json` | 34 模型 A→B roundtrip 保真度矩阵：严格/归一化一致、空占位、漂移明细、图片像素统计 |
+| `work/harness/roundtrip-matrix/models/<name>.json` | 单模型 A/B 解码与对账记录（34 个） |
 | `work/out/decode_report.json`、`work/out/compile_all_winefox.md` | 首轮 4 样本解码报告、wine_fox 22 个编译统计 |
 | `route-53-semaweave/verify-report.json`、`results.json` | 48 例引擎往返逐例判定、真实用例编译结果 |
 | `route-3-artifacts/cube_compare.json`、`route-4-artifacts/stats.json` | 几何逐 cube 比对、语料统计 |
@@ -131,6 +152,10 @@ python3 work/compile_all.py
 # 2) 自动 harness：编码 → 解码 → YSMParser 还原 → 对账 → 汇总
 python3 work/harness/harness.py corpus --corpus work/harness/corpus_winefox.json --out work/harness/out
 python3 work/harness/harness.py summary --out work/harness/out
+
+# 2b) 34 模型 .mxc roundtrip 保真度矩阵（A = 原始；B = YSMParser 还原 → MxcCompile 重打包）
+python3 work/harness/roundtrip_matrix.py run
+python3 work/harness/roundtrip_matrix.py summary
 
 # 3) 复杂用例解码验证（含 roundtrip_case 的 admission 与 Windows 证据检查）
 python3 work/cases/verify_cases.py

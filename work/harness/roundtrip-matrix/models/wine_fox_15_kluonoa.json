@@ -1,0 +1,362 @@
+{
+  "name": "wine_fox_15_kluonoa",
+  "group": "wine_fox",
+  "src": "work/models/assets/ysm/builtin/wine_fox/15_kluonoa",
+  "mxc_a": "samples/mxc-all/wine_fox_15_kluonoa.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/wine_fox_15_kluonoa.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 313,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa/wine_fox_15_kluonoa",
+    "project_name": "wine_fox_15_kluonoa",
+    "ysm_json_metadata_name": "K螺诺亚",
+    "files": 38,
+    "breakdown": {
+      "models": 2,
+      "animations": 8,
+      "textures": 2,
+      "avatar": 12,
+      "lang": 2,
+      "functions": 4,
+      "controller": 3
+    },
+    "log": "work/harness/roundtrip-matrix/logs/wine_fox_15_kluonoa.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n  Time      0.30s\n  Speed     3.3 files/s, 3.90 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-lrpa1e2l\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_15_kluonoa.mxc  v4    1.18 MB    0.27s\n        parse 0.10s | export 0.16s | container 0.1.2-unstable, schema mixel/character, 42 chunks\n        38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 3755,
+    "compiler_ms": 3407,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_15_kluonoa_stage/b6a34f8f365c8cf91105e41eb55237b10da99a2e617feebed0f3f7cbd716e1e1.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_15_kluonoa.mxc",
+    "size": 1239283,
+    "sha256": "038ad3878d007187ebfe762ac48744c18b91170977846cebccff3c9c7a8e9a10",
+    "log": "work/harness/roundtrip-matrix/logs/wine_fox_15_kluonoa.compile.log",
+    "stdout_tail": "[17:32:56] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_15_kluonoa_stage/b6a34f8f365c8cf91105e41eb55237b10da99a2e617feebed0f3f7cbd716e1e1.mxc\ndiagnostics=0\nms=3407\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 1233477,
+    "sha256": "46a766aaaedffb510c9466c59a1c331dd83ddce261089c17fa4d650a4ec8d213",
+    "modelId": "hash:3d5d5cf04b080f2b6cf49f5dfad6f71c9e28a9179a4d08bbfab75ab6b3cd9386",
+    "containerId": "b2d37ca74399fd6b7ccf53f29a401f19e8e3b86ff76058a1ece2f5cd8c782f4a",
+    "verification_ok": true,
+    "chunk_count": 42,
+    "programs": 1764,
+    "targets": [
+      "player"
+    ]
+  },
+  "b": {
+    "size": 1239283,
+    "sha256": "038ad3878d007187ebfe762ac48744c18b91170977846cebccff3c9c7a8e9a10",
+    "modelId": "hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11",
+    "containerId": "8e6a8d479f68c7972a6d0042984f99ff6a1d8806c4a557729437914e4c4f5a8a",
+    "verification_ok": true,
+    "chunk_count": 42,
+    "programs": 1764,
+    "targets": [
+      "player"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 1233477,
+      "size_b": 1239283,
+      "size_delta": 5806,
+      "chunk_count_a": 42,
+      "chunk_count_b": 42,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 40
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 40
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 14,
+      "image_count_b": 14,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 14,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:3d5d5cf04b080f2b6cf49f5dfad6f71c9e28a9179a4d08bbfab75ab6b3cd9386",
+      "modelId_b": "hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11",
+      "containerId_a": "b2d37ca74399fd6b7ccf53f29a401f19e8e3b86ff76058a1ece2f5cd8c782f4a",
+      "containerId_b": "8e6a8d479f68c7972a6d0042984f99ff6a1d8806c4a557729437914e4c4f5a8a",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "K螺诺亚",
+      "summary_b": "K螺诺亚"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "K螺诺亚",
+        "metadata_tip": "某AI公司因违法被关停解散，一台本该被销毁的定制机体未被销毁且遭所有人遗忘。数日前该机体被意外唤醒，为自保逃离至外地，在电量耗尽前被星屑海螺收留并取名 “小螺”。如今小螺以居家网络客服的身份工作，既帮助他人，也为自己筹集维护资金与电费。",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "K螺诺亚",
+        "metadata_tip": "某AI公司因违法被关停解散，一台本该被销毁的定制机体未被销毁且遭所有人遗忘。数日前该机体被意外唤醒，为自保逃离至外地，在电量耗尽前被星屑海螺收留并取名 “小螺”。如今小螺以居家网络客服的身份工作，既帮助他人，也为自己筹集维护资金与电费。",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 1764,
+            "b": 1764,
+            "common": 1764,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1764,
+            "sexpr_equal": 1764,
+            "bytecode_equal": 1764,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1764,
+          "b": 1764,
+          "common": 1764,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1764,
+          "sexpr_equal": 1764,
+          "bytecode_equal": 1764,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1764,
+          "semantic_b": 1764,
+          "semantic_text_equal": 1764,
+          "semantic_sexpr_equal": 1764,
+          "semantic_bytecode_equal": 1764,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1745,
+          "nonanim_b": 1745,
+          "anim_programs_a": 19,
+          "anim_programs_b": 19,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 6.104e-05,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 6.104e-05,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "arm",
+          "carryon",
+          "extra",
+          "main",
+          "parcool",
+          "swem",
+          "tac",
+          "tlm"
+        ],
+        "animation_keys_b": [
+          "arm",
+          "carryon",
+          "extra",
+          "main",
+          "parcool",
+          "swem",
+          "tac",
+          "tlm"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [
+          "主动画修改",
+          "并行动画修改",
+          "车辆动画相关"
+        ],
+        "controller_keys_b": [
+          "主动画修改",
+          "并行动画修改",
+          "车辆动画相关"
+        ],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "@player_ctrl_pre_main",
+          "car_stuff@player_ctrl_parallel_6",
+          "eventsubscriber@sync",
+          "halo_battery_indicator"
+        ],
+        "user_function_names_b": [
+          "@player_ctrl_pre_main",
+          "car_stuff@player_ctrl_parallel_6",
+          "eventsubscriber@sync",
+          "halo_battery_indicator"
+        ],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 283,
+          "bones_equal": 283,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 1.2e-07,
+          "cubes_total_a": 1196,
+          "cubes_total_b": 1196,
+          "cubes_semantic_hit": 1196,
+          "cubes_raw_equal": 80,
+          "faces_a": 5880,
+          "faces_b": 5880,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 21,
+              "bones_b": 21,
+              "bones_equal": 21,
+              "cubes_a": 48,
+              "cubes_b": 48,
+              "faces_a": 195,
+              "faces_b": 195,
+              "cubes_semantic_hit": 48,
+              "cubes_raw_equal": 0,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 262,
+              "bones_b": 262,
+              "bones_equal": 262,
+              "cubes_a": 1148,
+              "cubes_b": 1148,
+              "faces_a": 5685,
+              "faces_b": 5685,
+              "cubes_semantic_hit": 1148,
+              "cubes_raw_equal": 80,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 1,
+      "targets_a": 1,
+      "targets_b": 1,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 1764,
+      "programs_b": 1764,
+      "programs_text_equal": 1764,
+      "programs_sexpr_equal": 1764,
+      "programs_bytecode_equal": 1764,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 1764,
+      "raw_programs_b": 1764,
+      "raw_programs_missing": 0,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 0,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 1,
+      "raw_program_targets_equal": 1,
+      "animation_targets_equal": 1,
+      "raw_animation_targets_equal": 1,
+      "controller_targets_equal": 1,
+      "physics_targets_equal": 1,
+      "user_function_targets_equal": 1,
+      "geo_targets_equal": 1,
+      "bones_total": 283,
+      "bones_equal": 283,
+      "cubes_total": 1196,
+      "cubes_semantic_hit": 1196,
+      "cubes_raw_equal": 80,
+      "targets_equal": 1,
+      "raw_targets_equal": 1
+    },
+    "all_equal": true,
+    "raw_all_equal": true
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 6116,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": true
+}

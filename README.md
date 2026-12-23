@@ -5,7 +5,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![JDK 21](https://img.shields.io/badge/JDK-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 
-> **MXL** | Empirical reverse-engineering of the Yes Steve Model 3.0 `.mxc` (Mixed Asset Container) format — a four-route survey, a Semaweave bytecode decompiler, a 30-model bake → restore → score harness, live Minecraft runtime tracing, and a full restore → recolor → repack → live-render round-trip.
+> **MXL** | Empirical reverse-engineering of the Yes Steve Model 3.0 `.mxc` (Mixed Asset Container) format — a four-route survey, a Semaweave bytecode decompiler, a 30-model bake → restore → score harness, a 34-model `.mxc` roundtrip fidelity matrix, live Minecraft runtime tracing, and a full restore → recolor → repack → live-render round-trip.
 
 > [!NOTE]
 > This repository stands on cubk's article [*Lifting the Yes Steve Model 3.0 MXC Format*](https://cubk.cn/articles/lifting-ysm-mxc-format) and the parser repository [OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser). Every number below comes from runs recorded here — cross-validated against both.
@@ -70,6 +70,24 @@ The starting point is cubk's article [*Lifting the Yes Steve Model 3.0 MXC Forma
 - 4 real `.mxc` files in `ysm/model/` were rejected by `YSM Catalog Scan` — `java.io.IOException: Direct model container has no embedded preview`. Adding `properties.thumbnail` gives `preview_case.mxc`, which passes local admission and the Windows live Catalog Scan (`catalog.sqlite`; the four controls stay rejected). It was then selected from `PlayerModelScreen` and entered the real player render chain: 17 `generated/v5/*` AOT classes loaded right after the click, `CustomPlayerRenderer.renderReplacement=80100`, `AnimatableEntity.updatePose=80100`, `EntityExpressionRuntime.animationPassProjected=231912` (45 min later), with a Render-thread jstack stack `renderReplacement -> updatePose -> tickAnimationNow -> animationPassProjected -> AnimationProcessor.tickAnimation`. Boundary: the window capture stayed on the selection screen (foreground locked by the host terminal) and the clone looks identical to Default, so the proof is runtime counters/log/stack, not a distinct screenshot.
 - **Round-trip closure (`roundtrip_case`)**: started from the real `default.mxc` → YSMParser 0.4.1 restored a 44-file YSM source project → `textures/default.png` + `textures/blue.png` recolored to a vivid lime ramp (alpha kept) and a 256×256 `avatar/roundtrip.png` thumbnail added → official headless `MxcCompile` repacked `samples/mxc-cases/roundtrip_case.mxc` (`diagnostics=0`, `ms=3371`, 387,665 B, modelId `hash:35157880...f01baf`, `thumbnail_source=1`, 29 chunks). Local admission says `ADMITTED`; Windows `ysm-trace-1201` Catalog now has `sources=29` / `directories=2` and lists `models/roundtrip_case.mxc` + directory blob 7,183 B (`YSGP2 ... RoundtripCase ... thumb-button`), while the four thumbnail-less controls remain rejected and no `roundtrip_case` error appears. In `New World`, `PlayerModelScreen` search `roundtrip` shows one lime-thumbnail card; Shift tooltip gives `File: local:roundtrip_case.mxc` + matching `Hash`; clicking selects it (`selectModel=1`, `CurrentSelection.<init>=2`) and Esc back to the world shows both the HUD player model and first-person arm in bright lime green (`screenshots/runtime/roundtrip_case_world.png`). Runtime evidence: 17 new `generated/v5/*` AOT class loads at selection, `CustomPlayerRenderer.renderReplacement=18513`, `AnimatableEntity.updatePose=18513`, `EntityExpressionRuntime.animationPassProjected=53051`, plus Render-thread and YSM-Worker jstack stacks. Boundary: the card title/tooltip still reads `Default` / `Default Model` because restored `lang/en_us.json` + `lang/zh_cn.json` translate `metadata.name`/`metadata.tips`; container metadata is `RoundtripCase`, and identity is proven by the tooltip File/Hash and Catalog entry.
 
+### 2.5 34-model `.mxc` roundtrip fidelity matrix
+
+A second regression closes the **original `.mxc` (A) → YSMParser 0.4.1 restore → `MxcCompile` repack (B)** loop on all 34 unique `.mxc` samples (default + wine_fox 22 + misc 4 + cases 7). A and B are independently decoded and compared per render target: container/chunk layout, image chunks/thumbnails, manifest metadata/targets/texture layers/stats, bones, cube corner+UV signatures, effective Semaweave programs, animations, controllers, physics and user functions.
+
+| Metric | Result |
+|---|---:|
+| Restored → repacked → decoded | **34 / 34** |
+| Clean `MxcCompile` (`diagnostics=0`) | **33 / 34** (`wine_fox_08_sta` emits 2 `MOLANG_SYNTAX_DEGRADED` diagnostics but its data still matches A) |
+| Strict semantic parity (raw slots / raw animation layout) | **15 / 34** |
+| Normalized semantic parity (empty instruction placeholders collapsed) | **29 / 34** |
+| Program slots A → B / effective programs after stripping placeholders | **34,823 → 34,428** / **34,431 → 34,428** |
+| Effective programs with equal decompiled text / S-expr / bytecode | **34,428 / 34,431** each |
+| Empty instruction placeholders (`format=1`, bytecode `01 04`, decoded `(unset)`) | **392 → 0** (16 wine_fox models; semantically neutral) |
+| Bones equal / cube semantic hits (corner + UV, tolerance `1e-3`, order-insensitive) | **6,665 / 6,665** / **29,517 / 29,517** |
+| Remaining non-parity | 3 auxiliary image chunks re-encoded WEBP→AVIF (PSNR 40.05–41.23 dB, same `decode_size`); `physics_case_snap4` loses physics (3 source programs missing); `wine_fox_08_sta` diagnostics only |
+
+> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
+
 <!-- GitH  u   b@   Star  s a   ilsCl o ve   r -->
 
 ## 3 Repository map
@@ -93,8 +111,9 @@ MXCLift/
 │   ├── compare_*.py              Source ↔ decompiled / source ↔ restored geometry reconciliation
 │   ├── compile_all.py            wine_fox full headless compile script
 │   ├── driver/                   Official headless compile driver MxcCompile.java (+ StringUtil stub)
-│   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary)
+│   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary); `roundtrip_matrix.py` for 34-model A→B fidelity
 │   ├── cases/                    Complex cases (functions / controller / physics / opcode / preview / roundtrip), CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
+│   ├── roundtrip-matrix/        34-model A→B fidelity records (`models/*.json`)
 │   └── out/                      Round 1 decode report, compile statistics
 ├── windows/                      Raw Windows-side data and scripts
 │   ├── data/                     4 method-stats snapshots + 2 run logs
@@ -109,6 +128,8 @@ MXCLift/
 |---|---|
 | `work/harness/out/summary.md` / `summary.json` | 30-model totals and per-model table |
 | `work/harness/out/<name>.json` | Full compile / decode / ysmp / compare results for one model (30 files) |
+| `work/harness/roundtrip-matrix/roundtrip_matrix.md` / `roundtrip_matrix.json` | 34-model A→B roundtrip fidelity matrix: strict/normalized parity, placeholders, drift details, image pixel stats |
+| `work/harness/roundtrip-matrix/models/<name>.json` | Per-model A/B decode + parity record (34 files) |
 | `work/out/decode_report.json`, `work/out/compile_all_winefox.md` | Round-1 4-sample decode report; wine_fox 22 compile statistics |
 | `route-53-semaweave/verify-report.json`, `results.json` | 48 engine round-trip verdicts; real-case compile results |
 | `route-3-artifacts/cube_compare.json`, `route-4-artifacts/stats.json` | Per-cube geometry comparison; corpus statistics |
@@ -132,6 +153,10 @@ python3 work/compile_all.py
 # 2) Automatic harness: encode → decode → YSMParser restore → reconcile → summarise
 python3 work/harness/harness.py corpus --corpus work/harness/corpus_winefox.json --out work/harness/out
 python3 work/harness/harness.py summary --out work/harness/out
+
+# 2b) 34-model .mxc roundtrip fidelity matrix (A = original; B = YSMParser restore → MxcCompile repack)
+python3 work/harness/roundtrip_matrix.py run
+python3 work/harness/roundtrip_matrix.py summary
 
 # 3) Complex cases: decode verification (includes roundtrip_case admission / Windows evidence checks)
 python3 work/cases/verify_cases.py

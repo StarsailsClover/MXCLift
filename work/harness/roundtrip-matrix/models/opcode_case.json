@@ -1,0 +1,1285 @@
+{
+  "name": "opcode_case",
+  "group": "cases",
+  "src": null,
+  "mxc_a": "samples/mxc-cases/opcode_case.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/opcode_case.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 370,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/opcode_case/opcode_case",
+    "project_name": "opcode_case",
+    "ysm_json_metadata_name": "Default",
+    "files": 45,
+    "breakdown": {
+      "models": 9,
+      "animations": 15,
+      "textures": 11,
+      "avatar": 6,
+      "lang": 2,
+      "functions": 1,
+      "controller": 0
+    },
+    "log": "work/harness/roundtrip-matrix/logs/opcode_case.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 9, animations 15, textures 11, avatar 6, functions 1, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 998 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/opcode_case\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-flbe0f14\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/opcode_case\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    opcode_case.mxc  v4     360 KB    0.34s\n        parse 0.15s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        45 files: models 9, animations 15, textures 11, avatar 6, functions 1, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 2658,
+    "compiler_ms": 2331,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:44d46b1dbd122f1189321493f5c5524da0c813136daa0e264428e0d3531cbdc7",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_opcode_case_stage/e0906098984558f5adde58dfaaa171398b2c7f021c7a49cb7813323d83c61620.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/opcode_case.mxc",
+    "size": 371350,
+    "sha256": "4bf5a5f99f5b966f73475283f01a77d7fd1ae6a5642ca3fa88ed486a43a9d1cd",
+    "log": "work/harness/roundtrip-matrix/logs/opcode_case.compile.log",
+    "stdout_tail": "[17:34:24] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:44d46b1dbd122f1189321493f5c5524da0c813136daa0e264428e0d3531cbdc7\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_opcode_case_stage/e0906098984558f5adde58dfaaa171398b2c7f021c7a49cb7813323d83c61620.mxc\ndiagnostics=0\nms=2331\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 368863,
+    "sha256": "8cc33236dbf8f447337b1f5ef51d124e3621d0c0483b73dd1c446aadb0263a2e",
+    "modelId": "hash:d645621ecf35d794adffb0e9aac513a852fac494b2076f2d6a6bc525393bfb2b",
+    "containerId": "40b131a3f150d3db8e32d9e663b04524b9cfb3f7394a428a2048921d8c8e3043",
+    "verification_ok": true,
+    "chunk_count": 28,
+    "programs": 1397,
+    "targets": [
+      "player",
+      "projectile/0000",
+      "projectile/0001",
+      "projectile/0002",
+      "projectile/0003",
+      "vehicle/0000",
+      "vehicle/0001",
+      "vehicle/0002"
+    ]
+  },
+  "b": {
+    "size": 371350,
+    "sha256": "4bf5a5f99f5b966f73475283f01a77d7fd1ae6a5642ca3fa88ed486a43a9d1cd",
+    "modelId": "hash:44d46b1dbd122f1189321493f5c5524da0c813136daa0e264428e0d3531cbdc7",
+    "containerId": "8c9f6aae960707797db1c0591324a75510ef4318af3427a42d44279dadcd1edf",
+    "verification_ok": true,
+    "chunk_count": 28,
+    "programs": 1397,
+    "targets": [
+      "player",
+      "projectile/0000",
+      "projectile/0001",
+      "projectile/0002",
+      "projectile/0003",
+      "vehicle/0000",
+      "vehicle/0001",
+      "vehicle/0002"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 368863,
+      "size_b": 371350,
+      "size_delta": 2487,
+      "chunk_count_a": 28,
+      "chunk_count_b": 28,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 26
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 26
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 17,
+      "image_count_b": 17,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 17,
+      "image_hash_order_equal": false,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:d645621ecf35d794adffb0e9aac513a852fac494b2076f2d6a6bc525393bfb2b",
+      "modelId_b": "hash:44d46b1dbd122f1189321493f5c5524da0c813136daa0e264428e0d3531cbdc7",
+      "containerId_a": "40b131a3f150d3db8e32d9e663b04524b9cfb3f7394a428a2048921d8c8e3043",
+      "containerId_b": "8c9f6aae960707797db1c0591324a75510ef4318af3427a42d44279dadcd1edf",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "Default",
+      "summary_b": "Default"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "Default",
+        "metadata_tip": "默认模型（Default Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "Default",
+        "metadata_tip": "默认模型（Default Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 1388,
+            "b": 1388,
+            "common": 1388,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1388,
+            "sexpr_equal": 1388,
+            "bytecode_equal": 1388,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1388,
+          "b": 1388,
+          "common": 1388,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1388,
+          "sexpr_equal": 1388,
+          "bytecode_equal": 1388,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1388,
+          "semantic_b": 1388,
+          "semantic_text_equal": 1388,
+          "semantic_sexpr_equal": 1388,
+          "semantic_bytecode_equal": 1388,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1383,
+          "nonanim_b": 1383,
+          "anim_programs_a": 5,
+          "anim_programs_b": 5,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.00012207,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.00012207,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "arm",
+          "carryon",
+          "extra",
+          "fp_arm",
+          "immersive_melodies",
+          "irons_spell_books",
+          "main",
+          "parcool",
+          "slashblade",
+          "swem",
+          "tac",
+          "tlm"
+        ],
+        "animation_keys_b": [
+          "arm",
+          "carryon",
+          "extra",
+          "fp_arm",
+          "immersive_melodies",
+          "irons_spell_books",
+          "main",
+          "parcool",
+          "slashblade",
+          "swem",
+          "tac",
+          "tlm"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "opcode_probe"
+        ],
+        "user_function_names_b": [
+          "opcode_probe"
+        ],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 70,
+          "bones_equal": 70,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 182,
+          "cubes_total_b": 182,
+          "cubes_semantic_hit": 182,
+          "cubes_raw_equal": 79,
+          "faces_a": 1092,
+          "faces_b": 1092,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 6,
+              "bones_b": 6,
+              "bones_equal": 6,
+              "cubes_a": 10,
+              "cubes_b": 10,
+              "faces_a": 60,
+              "faces_b": 60,
+              "cubes_semantic_hit": 10,
+              "cubes_raw_equal": 9,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 64,
+              "bones_b": 64,
+              "bones_equal": 64,
+              "cubes_a": 172,
+              "cubes_b": 172,
+              "faces_a": 1032,
+              "faces_b": 1032,
+              "cubes_semantic_hit": 172,
+              "cubes_raw_equal": 70,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "projectile/0000": {
+        "programs": {
+          "raw": {
+            "a": 3,
+            "b": 3,
+            "common": 3,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 3,
+            "sexpr_equal": 3,
+            "bytecode_equal": 3,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 3,
+          "b": 3,
+          "common": 3,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 3,
+          "sexpr_equal": 3,
+          "bytecode_equal": 3,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 3,
+          "semantic_b": 3,
+          "semantic_text_equal": 3,
+          "semantic_sexpr_equal": 3,
+          "semantic_bytecode_equal": 3,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 3,
+          "nonanim_b": 3,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "opcode_probe"
+        ],
+        "user_function_names_b": [
+          "opcode_probe"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 2,
+          "bones_equal": 2,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 27,
+          "cubes_total_b": 27,
+          "cubes_semantic_hit": 27,
+          "cubes_raw_equal": 2,
+          "faces_a": 162,
+          "faces_b": 162,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 2,
+              "bones_b": 2,
+              "bones_equal": 2,
+              "cubes_a": 27,
+              "cubes_b": 27,
+              "faces_a": 162,
+              "faces_b": 162,
+              "cubes_semantic_hit": 27,
+              "cubes_raw_equal": 2,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "projectile/0001": {
+        "programs": {
+          "raw": {
+            "a": 1,
+            "b": 1,
+            "common": 1,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1,
+            "sexpr_equal": 1,
+            "bytecode_equal": 1,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1,
+          "b": 1,
+          "common": 1,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1,
+          "sexpr_equal": 1,
+          "bytecode_equal": 1,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1,
+          "semantic_b": 1,
+          "semantic_text_equal": 1,
+          "semantic_sexpr_equal": 1,
+          "semantic_bytecode_equal": 1,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1,
+          "nonanim_b": 1,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [],
+        "animation_keys_b": [],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "opcode_probe"
+        ],
+        "user_function_names_b": [
+          "opcode_probe"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 1,
+          "bones_equal": 1,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 9,
+          "cubes_total_b": 9,
+          "cubes_semantic_hit": 9,
+          "cubes_raw_equal": 1,
+          "faces_a": 54,
+          "faces_b": 54,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 1,
+              "bones_b": 1,
+              "bones_equal": 1,
+              "cubes_a": 9,
+              "cubes_b": 9,
+              "faces_a": 54,
+              "faces_b": 54,
+              "cubes_semantic_hit": 9,
+              "cubes_raw_equal": 1,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "projectile/0002": {
+        "programs": {
+          "raw": {
+            "a": 1,
+            "b": 1,
+            "common": 1,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1,
+            "sexpr_equal": 1,
+            "bytecode_equal": 1,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1,
+          "b": 1,
+          "common": 1,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1,
+          "sexpr_equal": 1,
+          "bytecode_equal": 1,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1,
+          "semantic_b": 1,
+          "semantic_text_equal": 1,
+          "semantic_sexpr_equal": 1,
+          "semantic_bytecode_equal": 1,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1,
+          "nonanim_b": 1,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [],
+        "animation_keys_b": [],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "opcode_probe"
+        ],
+        "user_function_names_b": [
+          "opcode_probe"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 1,
+          "bones_equal": 1,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 4,
+          "cubes_total_b": 4,
+          "cubes_semantic_hit": 4,
+          "cubes_raw_equal": 3,
+          "faces_a": 24,
+          "faces_b": 24,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 1,
+              "bones_b": 1,
+              "bones_equal": 1,
+              "cubes_a": 4,
+              "cubes_b": 4,
+              "faces_a": 24,
+              "faces_b": 24,
+              "cubes_semantic_hit": 4,
+              "cubes_raw_equal": 3,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "projectile/0003": {
+        "programs": {
+          "raw": {
+            "a": 1,
+            "b": 1,
+            "common": 1,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1,
+            "sexpr_equal": 1,
+            "bytecode_equal": 1,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1,
+          "b": 1,
+          "common": 1,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1,
+          "sexpr_equal": 1,
+          "bytecode_equal": 1,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1,
+          "semantic_b": 1,
+          "semantic_text_equal": 1,
+          "semantic_sexpr_equal": 1,
+          "semantic_bytecode_equal": 1,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1,
+          "nonanim_b": 1,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [],
+        "animation_keys_b": [],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "opcode_probe"
+        ],
+        "user_function_names_b": [
+          "opcode_probe"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 1,
+          "bones_equal": 1,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 28,
+          "cubes_total_b": 28,
+          "cubes_semantic_hit": 28,
+          "cubes_raw_equal": 4,
+          "faces_a": 168,
+          "faces_b": 168,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 1,
+              "bones_b": 1,
+              "bones_equal": 1,
+              "cubes_a": 28,
+              "cubes_b": 28,
+              "faces_a": 168,
+              "faces_b": 168,
+              "cubes_semantic_hit": 28,
+              "cubes_raw_equal": 4,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "vehicle/0000": {
+        "programs": {
+          "raw": {
+            "a": 1,
+            "b": 1,
+            "common": 1,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1,
+            "sexpr_equal": 1,
+            "bytecode_equal": 1,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1,
+          "b": 1,
+          "common": 1,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1,
+          "sexpr_equal": 1,
+          "bytecode_equal": 1,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1,
+          "semantic_b": 1,
+          "semantic_text_equal": 1,
+          "semantic_sexpr_equal": 1,
+          "semantic_bytecode_equal": 1,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1,
+          "nonanim_b": 1,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "opcode_probe"
+        ],
+        "user_function_names_b": [
+          "opcode_probe"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 5,
+          "bones_equal": 5,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 70,
+          "cubes_total_b": 70,
+          "cubes_semantic_hit": 70,
+          "cubes_raw_equal": 5,
+          "faces_a": 420,
+          "faces_b": 420,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 5,
+              "bones_b": 5,
+              "bones_equal": 5,
+              "cubes_a": 70,
+              "cubes_b": 70,
+              "faces_a": 420,
+              "faces_b": 420,
+              "cubes_semantic_hit": 70,
+              "cubes_raw_equal": 5,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "vehicle/0001": {
+        "programs": {
+          "raw": {
+            "a": 1,
+            "b": 1,
+            "common": 1,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1,
+            "sexpr_equal": 1,
+            "bytecode_equal": 1,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1,
+          "b": 1,
+          "common": 1,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1,
+          "sexpr_equal": 1,
+          "bytecode_equal": 1,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1,
+          "semantic_b": 1,
+          "semantic_text_equal": 1,
+          "semantic_sexpr_equal": 1,
+          "semantic_bytecode_equal": 1,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1,
+          "nonanim_b": 1,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main"
+        ],
+        "animation_keys_b": [
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "opcode_probe"
+        ],
+        "user_function_names_b": [
+          "opcode_probe"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 5,
+          "bones_equal": 5,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 78,
+          "cubes_total_b": 78,
+          "cubes_semantic_hit": 78,
+          "cubes_raw_equal": 9,
+          "faces_a": 468,
+          "faces_b": 468,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 5,
+              "bones_b": 5,
+              "bones_equal": 5,
+              "cubes_a": 78,
+              "cubes_b": 78,
+              "faces_a": 468,
+              "faces_b": 468,
+              "cubes_semantic_hit": 78,
+              "cubes_raw_equal": 9,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      },
+      "vehicle/0002": {
+        "programs": {
+          "raw": {
+            "a": 1,
+            "b": 1,
+            "common": 1,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1,
+            "sexpr_equal": 1,
+            "bytecode_equal": 1,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1,
+          "b": 1,
+          "common": 1,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1,
+          "sexpr_equal": 1,
+          "bytecode_equal": 1,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1,
+          "semantic_b": 1,
+          "semantic_text_equal": 1,
+          "semantic_sexpr_equal": 1,
+          "semantic_bytecode_equal": 1,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1,
+          "nonanim_b": 1,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [],
+        "animation_keys_b": [],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [
+          "opcode_probe"
+        ],
+        "user_function_names_b": [
+          "opcode_probe"
+        ],
+        "geometry": {
+          "keys_a": [
+            "main"
+          ],
+          "keys_b": [
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 4,
+          "bones_equal": 4,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 21,
+          "cubes_total_b": 21,
+          "cubes_semantic_hit": 21,
+          "cubes_raw_equal": 9,
+          "faces_a": 126,
+          "faces_b": 126,
+          "properties_equal": true,
+          "geometries": {
+            "main": {
+              "bones_a": 4,
+              "bones_b": 4,
+              "bones_equal": 4,
+              "cubes_a": 21,
+              "cubes_b": 21,
+              "faces_a": 126,
+              "faces_b": 126,
+              "cubes_semantic_hit": 21,
+              "cubes_raw_equal": 9,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 8,
+      "targets_a": 8,
+      "targets_b": 8,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 1397,
+      "programs_b": 1397,
+      "programs_text_equal": 1397,
+      "programs_sexpr_equal": 1397,
+      "programs_bytecode_equal": 1397,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 1397,
+      "raw_programs_b": 1397,
+      "raw_programs_missing": 0,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 0,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 8,
+      "raw_program_targets_equal": 8,
+      "animation_targets_equal": 8,
+      "raw_animation_targets_equal": 8,
+      "controller_targets_equal": 8,
+      "physics_targets_equal": 8,
+      "user_function_targets_equal": 8,
+      "geo_targets_equal": 8,
+      "bones_total": 89,
+      "bones_equal": 89,
+      "cubes_total": 419,
+      "cubes_semantic_hit": 419,
+      "cubes_raw_equal": 112,
+      "targets_equal": 8,
+      "raw_targets_equal": 8
+    },
+    "all_equal": true,
+    "raw_all_equal": true
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 6346,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": true
+}

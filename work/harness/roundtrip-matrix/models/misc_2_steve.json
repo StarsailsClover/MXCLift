@@ -1,0 +1,332 @@
+{
+  "name": "misc_2_steve",
+  "group": "misc",
+  "src": "recon/ysm-src/src/main/resources/assets/ysm/builtin/misc/2_steve",
+  "mxc_a": "samples/mxc-misc/misc_2_steve.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/misc_2_steve.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 131,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/misc_2_steve/misc_2_steve",
+    "project_name": "misc_2_steve",
+    "ysm_json_metadata_name": "Steve （史蒂夫）",
+    "files": 11,
+    "breakdown": {
+      "models": 2,
+      "animations": 2,
+      "textures": 1,
+      "avatar": 3,
+      "lang": 2,
+      "functions": 0,
+      "controller": 0
+    },
+    "log": "work/harness/roundtrip-matrix/logs/misc_2_steve.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  11 files: models 2, animations 2, textures 1, avatar 3, lang 2\n  Time      0.12s\n  Speed     8.3 files/s, 391 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_2_steve\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-jzfh0gth\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_2_steve\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    misc_2_steve.mxc  v4    47.2 KB    0.09s\n        parse 0.02s | export 0.06s | container 0.1.2-unstable, schema mixel/character, 8 chunks\n        11 files: models 2, animations 2, textures 1, avatar 3, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 1866,
+    "compiler_ms": 1549,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:8485f8a1f6b117914ca4e121f74d59a49cc003900e16da3fa7985aac426f7cb3",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_misc_2_steve_stage/1ba71ff0ad75bad59a6c8aaa2e394848d2980212513dda464ce5c9f7d2c2232d.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/misc_2_steve.mxc",
+    "size": 48371,
+    "sha256": "532bc02a5666da777535f18d0aebc675b63e610dd0fe82b16866adcfafffc0e3",
+    "log": "work/harness/roundtrip-matrix/logs/misc_2_steve.compile.log",
+    "stdout_tail": "[17:34:02] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:8485f8a1f6b117914ca4e121f74d59a49cc003900e16da3fa7985aac426f7cb3\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_misc_2_steve_stage/1ba71ff0ad75bad59a6c8aaa2e394848d2980212513dda464ce5c9f7d2c2232d.mxc\ndiagnostics=0\nms=1549\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 48326,
+    "sha256": "f1a59dd81c944e207fe387243eeb5ed50ee4d574c928b5462ef8eea2a43496a1",
+    "modelId": "hash:6ed0b78c6b00b108e395ebd7054a95ddd83b5d4ddd29cd51c7c8df5bd2dda8ee",
+    "containerId": "0a00013b29280ae675d92e8eab846941d207eed50a7a6673b69f196ead8f221a",
+    "verification_ok": true,
+    "chunk_count": 8,
+    "programs": 315,
+    "targets": [
+      "player"
+    ]
+  },
+  "b": {
+    "size": 48371,
+    "sha256": "532bc02a5666da777535f18d0aebc675b63e610dd0fe82b16866adcfafffc0e3",
+    "modelId": "hash:8485f8a1f6b117914ca4e121f74d59a49cc003900e16da3fa7985aac426f7cb3",
+    "containerId": "2d591424bce1ceecd69592c2ed738dc3301b76a1cd3887428791cbec438a22e5",
+    "verification_ok": true,
+    "chunk_count": 8,
+    "programs": 315,
+    "targets": [
+      "player"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 48326,
+      "size_b": 48371,
+      "size_delta": 45,
+      "chunk_count_a": 8,
+      "chunk_count_b": 8,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 6
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 6
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 4,
+      "image_count_b": 4,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 4,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:6ed0b78c6b00b108e395ebd7054a95ddd83b5d4ddd29cd51c7c8df5bd2dda8ee",
+      "modelId_b": "hash:8485f8a1f6b117914ca4e121f74d59a49cc003900e16da3fa7985aac426f7cb3",
+      "containerId_a": "0a00013b29280ae675d92e8eab846941d207eed50a7a6673b69f196ead8f221a",
+      "containerId_b": "2d591424bce1ceecd69592c2ed738dc3301b76a1cd3887428791cbec438a22e5",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "Steve （史蒂夫）",
+      "summary_b": "Steve （史蒂夫）"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "Steve （史蒂夫）",
+        "metadata_tip": "原版史蒂夫模型（Minecraft Steve Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "Steve （史蒂夫）",
+        "metadata_tip": "原版史蒂夫模型（Minecraft Steve Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 315,
+            "b": 315,
+            "common": 315,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 315,
+            "sexpr_equal": 315,
+            "bytecode_equal": 315,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 315,
+          "b": 315,
+          "common": 315,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 315,
+          "sexpr_equal": 315,
+          "bytecode_equal": 315,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 315,
+          "semantic_b": 315,
+          "semantic_text_equal": 315,
+          "semantic_sexpr_equal": 315,
+          "semantic_bytecode_equal": 315,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 315,
+          "nonanim_b": 315,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 7.63e-06,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 7.63e-06,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main",
+          "tac"
+        ],
+        "animation_keys_b": [
+          "main",
+          "tac"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [],
+        "user_function_names_b": [],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 75,
+          "bones_equal": 75,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 58,
+          "cubes_total_b": 58,
+          "cubes_semantic_hit": 58,
+          "cubes_raw_equal": 42,
+          "faces_a": 348,
+          "faces_b": 348,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 14,
+              "bones_b": 14,
+              "bones_equal": 14,
+              "cubes_a": 12,
+              "cubes_b": 12,
+              "faces_a": 72,
+              "faces_b": 72,
+              "cubes_semantic_hit": 12,
+              "cubes_raw_equal": 10,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 61,
+              "bones_b": 61,
+              "bones_equal": 61,
+              "cubes_a": 46,
+              "cubes_b": 46,
+              "faces_a": 276,
+              "faces_b": 276,
+              "cubes_semantic_hit": 46,
+              "cubes_raw_equal": 32,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 1,
+      "targets_a": 1,
+      "targets_b": 1,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 315,
+      "programs_b": 315,
+      "programs_text_equal": 315,
+      "programs_sexpr_equal": 315,
+      "programs_bytecode_equal": 315,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 315,
+      "raw_programs_b": 315,
+      "raw_programs_missing": 0,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 0,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 1,
+      "raw_program_targets_equal": 1,
+      "animation_targets_equal": 1,
+      "raw_animation_targets_equal": 1,
+      "controller_targets_equal": 1,
+      "physics_targets_equal": 1,
+      "user_function_targets_equal": 1,
+      "geo_targets_equal": 1,
+      "bones_total": 75,
+      "bones_equal": 75,
+      "cubes_total": 58,
+      "cubes_semantic_hit": 58,
+      "cubes_raw_equal": 42,
+      "targets_equal": 1,
+      "raw_targets_equal": 1
+    },
+    "all_equal": true,
+    "raw_all_equal": true
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 2444,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": true
+}

@@ -1,0 +1,338 @@
+{
+  "name": "misc_4_default_controllers",
+  "group": "misc",
+  "src": "recon/ysm-src/src/main/resources/assets/ysm/builtin/misc/4_default_controllers",
+  "mxc_a": "samples/mxc-misc/misc_4_default_controllers.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/misc_4_default_controllers.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 131,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/misc_4_default_controllers/misc_4_default_controllers",
+    "project_name": "misc_4_default_controllers",
+    "ysm_json_metadata_name": "Default Controllers Model",
+    "files": 12,
+    "breakdown": {
+      "models": 2,
+      "animations": 3,
+      "textures": 1,
+      "avatar": 2,
+      "lang": 2,
+      "functions": 0,
+      "controller": 1
+    },
+    "log": "work/harness/roundtrip-matrix/logs/misc_4_default_controllers.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  12 files: models 2, animations 3, textures 1, controller 1, avatar 2, lang 2\n  Time      0.12s\n  Speed     8.3 files/s, 673 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_4_default_controllers\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-tgvn1iii\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_4_default_controllers\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    misc_4_default_controllers.mxc  v4    81.2 KB    0.11s\n        parse 0.03s | export 0.06s | container 0.1.2-unstable, schema mixel/character, 7 chunks\n        12 files: models 2, animations 3, textures 1, controller 1, avatar 2, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 2157,
+    "compiler_ms": 1829,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:20db75f261d51a29cd90c03bee48c2a77376ad403eed545545868f035426751d",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_misc_4_default_controllers_stage/d19740e8ceec5965a7756ec6115ad48136201b8c2692c91f146700e84f3c9587.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/misc_4_default_controllers.mxc",
+    "size": 84519,
+    "sha256": "8c68f27947db7e81f9690db1c3e67adcd545746b80fadce97d1d4ca41765f866",
+    "log": "work/harness/roundtrip-matrix/logs/misc_4_default_controllers.compile.log",
+    "stdout_tail": "[17:34:07] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:20db75f261d51a29cd90c03bee48c2a77376ad403eed545545868f035426751d\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_misc_4_default_controllers_stage/d19740e8ceec5965a7756ec6115ad48136201b8c2692c91f146700e84f3c9587.mxc\ndiagnostics=0\nms=1829\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 83176,
+    "sha256": "8e37a21a733ccb20b83f07f93e51b41df78ef95f9874d7573439f52b90355ba5",
+    "modelId": "hash:7c8065bf9ea4a030f8c5a57f85f851d570d63e6bc5f009f4b72e611d4ba4ca07",
+    "containerId": "a8907bc8d143357577d89f45d1538b068f3df83158e05a8f006a3981c06d1fe3",
+    "verification_ok": true,
+    "chunk_count": 7,
+    "programs": 879,
+    "targets": [
+      "player"
+    ]
+  },
+  "b": {
+    "size": 84519,
+    "sha256": "8c68f27947db7e81f9690db1c3e67adcd545746b80fadce97d1d4ca41765f866",
+    "modelId": "hash:20db75f261d51a29cd90c03bee48c2a77376ad403eed545545868f035426751d",
+    "containerId": "75253721530b1416ddc3152debf67705f3dd1d5708058b87c8e710e1a92c120c",
+    "verification_ok": true,
+    "chunk_count": 7,
+    "programs": 879,
+    "targets": [
+      "player"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 83176,
+      "size_b": 84519,
+      "size_delta": 1343,
+      "chunk_count_a": 7,
+      "chunk_count_b": 7,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 5
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 5
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 3,
+      "image_count_b": 3,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 3,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:7c8065bf9ea4a030f8c5a57f85f851d570d63e6bc5f009f4b72e611d4ba4ca07",
+      "modelId_b": "hash:20db75f261d51a29cd90c03bee48c2a77376ad403eed545545868f035426751d",
+      "containerId_a": "a8907bc8d143357577d89f45d1538b068f3df83158e05a8f006a3981c06d1fe3",
+      "containerId_b": "75253721530b1416ddc3152debf67705f3dd1d5708058b87c8e710e1a92c120c",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "Default Controllers Model",
+      "summary_b": "Default Controllers Model"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "Default Controllers Model",
+        "metadata_tip": "默认控制器测试模型",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "Default Controllers Model",
+        "metadata_tip": "默认控制器测试模型",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 879,
+            "b": 879,
+            "common": 879,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 879,
+            "sexpr_equal": 879,
+            "bytecode_equal": 879,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 879,
+          "b": 879,
+          "common": 879,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 879,
+          "sexpr_equal": 879,
+          "bytecode_equal": 879,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 879,
+          "semantic_b": 879,
+          "semantic_text_equal": 879,
+          "semantic_sexpr_equal": 879,
+          "semantic_bytecode_equal": 879,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 871,
+          "nonanim_b": 871,
+          "anim_programs_a": 8,
+          "anim_programs_b": 8,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 7.63e-06,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 7.63e-06,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "arm",
+          "main",
+          "tac"
+        ],
+        "animation_keys_b": [
+          "arm",
+          "main",
+          "tac"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [
+          "main_controllers"
+        ],
+        "controller_keys_b": [
+          "main_controllers"
+        ],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [],
+        "user_function_names_b": [],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 149,
+          "bones_equal": 149,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 1.2e-07,
+          "cubes_total_a": 255,
+          "cubes_total_b": 255,
+          "cubes_semantic_hit": 255,
+          "cubes_raw_equal": 54,
+          "faces_a": 1530,
+          "faces_b": 1530,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 8,
+              "bones_b": 8,
+              "bones_equal": 8,
+              "cubes_a": 8,
+              "cubes_b": 8,
+              "faces_a": 48,
+              "faces_b": 48,
+              "cubes_semantic_hit": 8,
+              "cubes_raw_equal": 0,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 141,
+              "bones_b": 141,
+              "bones_equal": 141,
+              "cubes_a": 247,
+              "cubes_b": 247,
+              "faces_a": 1482,
+              "faces_b": 1482,
+              "cubes_semantic_hit": 247,
+              "cubes_raw_equal": 54,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 1,
+      "targets_a": 1,
+      "targets_b": 1,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 879,
+      "programs_b": 879,
+      "programs_text_equal": 879,
+      "programs_sexpr_equal": 879,
+      "programs_bytecode_equal": 879,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 879,
+      "raw_programs_b": 879,
+      "raw_programs_missing": 0,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 0,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 1,
+      "raw_program_targets_equal": 1,
+      "animation_targets_equal": 1,
+      "raw_animation_targets_equal": 1,
+      "controller_targets_equal": 1,
+      "physics_targets_equal": 1,
+      "user_function_targets_equal": 1,
+      "geo_targets_equal": 1,
+      "bones_total": 149,
+      "bones_equal": 149,
+      "cubes_total": 255,
+      "cubes_semantic_hit": 255,
+      "cubes_raw_equal": 54,
+      "targets_equal": 1,
+      "raw_targets_equal": 1
+    },
+    "all_equal": true,
+    "raw_all_equal": true
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 2994,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": true
+}

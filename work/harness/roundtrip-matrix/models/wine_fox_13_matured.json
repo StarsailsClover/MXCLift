@@ -1,0 +1,378 @@
+{
+  "name": "wine_fox_13_matured",
+  "group": "wine_fox",
+  "src": "work/models/assets/ysm/builtin/wine_fox/13_matured",
+  "mxc_a": "samples/mxc-all/wine_fox_13_matured.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/wine_fox_13_matured.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 342,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_13_matured/wine_fox_13_matured",
+    "project_name": "wine_fox_13_matured",
+    "ysm_json_metadata_name": "大酒狐",
+    "files": 13,
+    "breakdown": {
+      "models": 2,
+      "animations": 6,
+      "textures": 1,
+      "avatar": 1,
+      "lang": 2,
+      "functions": 0,
+      "controller": 0
+    },
+    "log": "work/harness/roundtrip-matrix/logs/wine_fox_13_matured.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  13 files: models 2, animations 6, textures 1, avatar 1, lang 2\n  Time      0.33s\n  Speed     3.0 files/s, 1.37 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_13_matured\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-lji1rxx4\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_13_matured\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_13_matured.mxc  v4     465 KB    0.31s\n        parse 0.24s | export 0.07s | container 0.1.2-unstable, schema mixel/character, 6 chunks\n        13 files: models 2, animations 6, textures 1, avatar 1, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 2884,
+    "compiler_ms": 2565,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:b3274122a35011517c884df60a2f7bcf505fd15d81f4a17f201c33929a4c16c2",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_13_matured_stage/af8d3659beadc75cebc5cc0ee5d369352b25db9afa322bbdfe54e78cf8130adf.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_13_matured.mxc",
+    "size": 482591,
+    "sha256": "1cae8b0c7b844f305d27344d6366e0b03d8908a7c4a8d9b9a70792ac261bc526",
+    "log": "work/harness/roundtrip-matrix/logs/wine_fox_13_matured.compile.log",
+    "stdout_tail": "[17:32:40] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:b3274122a35011517c884df60a2f7bcf505fd15d81f4a17f201c33929a4c16c2\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_13_matured_stage/af8d3659beadc75cebc5cc0ee5d369352b25db9afa322bbdfe54e78cf8130adf.mxc\ndiagnostics=0\nms=2565\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 475902,
+    "sha256": "632c04acfb7178c5497fdeefabe88b490ccfa139c9b16ba7cfa4ca328c023469",
+    "modelId": "hash:76afb570bdd88363d4376d424b5b5c6281322771741fdaea56571e1dbc4762e1",
+    "containerId": "b10c802bd5a0f7072420654a3f1c4dfff34ace3560d7c296fa27d54fb95066e5",
+    "verification_ok": true,
+    "chunk_count": 6,
+    "programs": 1560,
+    "targets": [
+      "player"
+    ]
+  },
+  "b": {
+    "size": 482591,
+    "sha256": "1cae8b0c7b844f305d27344d6366e0b03d8908a7c4a8d9b9a70792ac261bc526",
+    "modelId": "hash:b3274122a35011517c884df60a2f7bcf505fd15d81f4a17f201c33929a4c16c2",
+    "containerId": "01f77dd6faaf1b73dc4fafd913507d83d58930b59a698e56375cef26df8e8a4e",
+    "verification_ok": true,
+    "chunk_count": 6,
+    "programs": 1560,
+    "targets": [
+      "player"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 475902,
+      "size_b": 482591,
+      "size_delta": 6689,
+      "chunk_count_a": 6,
+      "chunk_count_b": 6,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 4
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 4
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 2,
+      "image_count_b": 2,
+      "image_multiset_equal": false,
+      "image_dimension_multiset_equal": false,
+      "image_multiset_hit": 1,
+      "image_hash_order_equal": false,
+      "image_diffs": [
+        {
+          "chunk_type": "blob-3",
+          "a_chunk_type": "blob-3",
+          "b_chunk_type": "blob-3",
+          "a": {
+            "type": "blob-3",
+            "encoding": "WEBP",
+            "size": 3672,
+            "decode_size": 8388736,
+            "hash": "426c057493d94eb0239b4be25f1c9494efcd360cdda2aade414c888aeee2b642"
+          },
+          "b": {
+            "type": "blob-3",
+            "encoding": "AVIF",
+            "size": 4191,
+            "decode_size": 8388736,
+            "hash": "b00d1199365ec2b4047bffd4c3c6dd2532e11de667a5d660811a2aaa742108b3"
+          },
+          "referenced_by_render_target_a": false,
+          "referenced_by_render_target_b": false
+        }
+      ],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:76afb570bdd88363d4376d424b5b5c6281322771741fdaea56571e1dbc4762e1",
+      "modelId_b": "hash:b3274122a35011517c884df60a2f7bcf505fd15d81f4a17f201c33929a4c16c2",
+      "containerId_a": "b10c802bd5a0f7072420654a3f1c4dfff34ace3560d7c296fa27d54fb95066e5",
+      "containerId_b": "01f77dd6faaf1b73dc4fafd913507d83d58930b59a698e56375cef26df8e8a4e",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "大酒狐",
+      "summary_b": "大酒狐"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "大酒狐",
+        "metadata_tip": "§7喜欢喝葡萄酒的狐娘。加入了部分小巧思",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "大酒狐",
+        "metadata_tip": "§7喜欢喝葡萄酒的狐娘。加入了部分小巧思",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 1560,
+            "b": 1560,
+            "common": 1560,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 1560,
+            "sexpr_equal": 1560,
+            "bytecode_equal": 1560,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 1560,
+          "b": 1560,
+          "common": 1560,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 1560,
+          "sexpr_equal": 1560,
+          "bytecode_equal": 1560,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 1560,
+          "semantic_b": 1560,
+          "semantic_text_equal": 1560,
+          "semantic_sexpr_equal": 1560,
+          "semantic_bytecode_equal": 1560,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 1431,
+          "nonanim_b": 1431,
+          "anim_programs_a": 129,
+          "anim_programs_b": 129,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 0.00012207,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 0.00012207,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "arm",
+          "extra",
+          "main",
+          "slashblade",
+          "tac",
+          "tlm"
+        ],
+        "animation_keys_b": [
+          "arm",
+          "extra",
+          "main",
+          "slashblade",
+          "tac",
+          "tlm"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [],
+        "user_function_names_b": [],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 272,
+          "bones_equal": 272,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 4.8e-07,
+          "cubes_total_a": 668,
+          "cubes_total_b": 668,
+          "cubes_semantic_hit": 668,
+          "cubes_raw_equal": 65,
+          "faces_a": 3980,
+          "faces_b": 3980,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 12,
+              "bones_b": 12,
+              "bones_equal": 12,
+              "cubes_a": 34,
+              "cubes_b": 34,
+              "faces_a": 204,
+              "faces_b": 204,
+              "cubes_semantic_hit": 34,
+              "cubes_raw_equal": 4,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 260,
+              "bones_b": 260,
+              "bones_equal": 260,
+              "cubes_a": 634,
+              "cubes_b": 634,
+              "faces_a": 3776,
+              "faces_b": 3776,
+              "cubes_semantic_hit": 634,
+              "cubes_raw_equal": 61,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 1,
+      "targets_a": 1,
+      "targets_b": 1,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 1560,
+      "programs_b": 1560,
+      "programs_text_equal": 1560,
+      "programs_sexpr_equal": 1560,
+      "programs_bytecode_equal": 1560,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 1560,
+      "raw_programs_b": 1560,
+      "raw_programs_missing": 0,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 0,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 1,
+      "raw_program_targets_equal": 1,
+      "animation_targets_equal": 1,
+      "raw_animation_targets_equal": 1,
+      "controller_targets_equal": 1,
+      "physics_targets_equal": 1,
+      "user_function_targets_equal": 1,
+      "geo_targets_equal": 1,
+      "bones_total": 272,
+      "bones_equal": 272,
+      "cubes_total": 668,
+      "cubes_semantic_hit": 668,
+      "cubes_raw_equal": 65,
+      "targets_equal": 1,
+      "raw_targets_equal": 1
+    },
+    "all_equal": false,
+    "raw_all_equal": false
+  },
+  "image_pixel_diffs": [
+    {
+      "chunk_type": "blob-3",
+      "a_encoding": "WEBP",
+      "b_encoding": "AVIF",
+      "width": 128,
+      "height": 128,
+      "pixels": 16384,
+      "diff_pixels": 16290,
+      "max_abs_diff": 15,
+      "mean_abs_diff": 1.4573,
+      "rmse": 2.2137,
+      "psnr_db": 41.23
+    }
+  ],
+  "error": null,
+  "elapsed_ms": 7711,
+  "drift_categories": [
+    "images"
+  ],
+  "overall_semantic_equal": false,
+  "strict_semantic_equal": false
+}

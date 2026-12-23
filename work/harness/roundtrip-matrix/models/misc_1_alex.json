@@ -1,0 +1,332 @@
+{
+  "name": "misc_1_alex",
+  "group": "misc",
+  "src": "recon/ysm-src/src/main/resources/assets/ysm/builtin/misc/1_alex",
+  "mxc_a": "samples/mxc-misc/misc_1_alex.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/misc_1_alex.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 100,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/misc_1_alex/misc_1_alex",
+    "project_name": "misc_1_alex",
+    "ysm_json_metadata_name": "Alex （艾利克斯）",
+    "files": 11,
+    "breakdown": {
+      "models": 2,
+      "animations": 2,
+      "textures": 1,
+      "avatar": 3,
+      "lang": 2,
+      "functions": 0,
+      "controller": 0
+    },
+    "log": "work/harness/roundtrip-matrix/logs/misc_1_alex.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  11 files: models 2, animations 2, textures 1, avatar 3, lang 2\n  Time      0.09s\n  Speed     11.1 files/s, 491 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_1_alex\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-gy_6d0pj\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_1_alex\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    misc_1_alex.mxc  v4    44.4 KB    0.09s\n        parse 0.02s | export 0.06s | container 0.1.2-unstable, schema mixel/character, 8 chunks\n        11 files: models 2, animations 2, textures 1, avatar 3, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 1940,
+    "compiler_ms": 1617,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:5dd4daec3142e68e3b353e98839c3b7433a91a43e64088461fe34be0470ab3c1",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_misc_1_alex_stage/390c8853314317c6d610875fec35fca15050147cd6c33909b8df1c9dcac0b1fc.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/misc_1_alex.mxc",
+    "size": 45531,
+    "sha256": "00f8c3f4839e6ecbc0b171c7f228fb3a1b26d581cd9c874c3139824612681f56",
+    "log": "work/harness/roundtrip-matrix/logs/misc_1_alex.compile.log",
+    "stdout_tail": "[17:34:00] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:5dd4daec3142e68e3b353e98839c3b7433a91a43e64088461fe34be0470ab3c1\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_misc_1_alex_stage/390c8853314317c6d610875fec35fca15050147cd6c33909b8df1c9dcac0b1fc.mxc\ndiagnostics=0\nms=1617\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 45506,
+    "sha256": "406e40d036c8649d60cf7e32ac3fe837065eaa5ed5864ffde5b0d636568be378",
+    "modelId": "hash:ab8cc05ca378ca7748a0a1b26cfacce071efdcc91f514de9f45df9c82cfe0f55",
+    "containerId": "c7161bff4766f5b1118bcdc56b0382cd38f019072e83812aeae07fd24866872f",
+    "verification_ok": true,
+    "chunk_count": 8,
+    "programs": 315,
+    "targets": [
+      "player"
+    ]
+  },
+  "b": {
+    "size": 45531,
+    "sha256": "00f8c3f4839e6ecbc0b171c7f228fb3a1b26d581cd9c874c3139824612681f56",
+    "modelId": "hash:5dd4daec3142e68e3b353e98839c3b7433a91a43e64088461fe34be0470ab3c1",
+    "containerId": "8e6fda1d40906f2b6efde87a450d77f7887c4091b88aedd0b10d80640b1b7f6c",
+    "verification_ok": true,
+    "chunk_count": 8,
+    "programs": 315,
+    "targets": [
+      "player"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 45506,
+      "size_b": 45531,
+      "size_delta": 25,
+      "chunk_count_a": 8,
+      "chunk_count_b": 8,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 6
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 6
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 4,
+      "image_count_b": 4,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 4,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:ab8cc05ca378ca7748a0a1b26cfacce071efdcc91f514de9f45df9c82cfe0f55",
+      "modelId_b": "hash:5dd4daec3142e68e3b353e98839c3b7433a91a43e64088461fe34be0470ab3c1",
+      "containerId_a": "c7161bff4766f5b1118bcdc56b0382cd38f019072e83812aeae07fd24866872f",
+      "containerId_b": "8e6fda1d40906f2b6efde87a450d77f7887c4091b88aedd0b10d80640b1b7f6c",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "Alex （艾利克斯）",
+      "summary_b": "Alex （艾利克斯）"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "Alex （艾利克斯）",
+        "metadata_tip": "原版艾利克斯模型（Minecraft Alex Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "Alex （艾利克斯）",
+        "metadata_tip": "原版艾利克斯模型（Minecraft Alex Model）",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 315,
+            "b": 315,
+            "common": 315,
+            "missing_in_b": [],
+            "missing_count": 0,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 315,
+            "sexpr_equal": 315,
+            "bytecode_equal": 315,
+            "diff_locs_sample": [],
+            "all_equal": true
+          },
+          "a": 315,
+          "b": 315,
+          "common": 315,
+          "missing_in_b": [],
+          "missing_count": 0,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 315,
+          "sexpr_equal": 315,
+          "bytecode_equal": 315,
+          "diff_locs_sample": [],
+          "raw_all_equal": true,
+          "semantic_a": 315,
+          "semantic_b": 315,
+          "semantic_text_equal": 315,
+          "semantic_sexpr_equal": 315,
+          "semantic_bytecode_equal": 315,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 0,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 315,
+          "nonanim_b": 315,
+          "anim_programs_a": 0,
+          "anim_programs_b": 0,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 0,
+          "max_numeric_diff": 7.63e-06,
+          "samples": []
+        },
+        "animation_files_raw_equal": true,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 7.63e-06,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "main",
+          "tac"
+        ],
+        "animation_keys_b": [
+          "main",
+          "tac"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [],
+        "user_function_names_b": [],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 75,
+          "bones_equal": 75,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 60,
+          "cubes_total_b": 60,
+          "cubes_semantic_hit": 60,
+          "cubes_raw_equal": 44,
+          "faces_a": 360,
+          "faces_b": 360,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 14,
+              "bones_b": 14,
+              "bones_equal": 14,
+              "cubes_a": 13,
+              "cubes_b": 13,
+              "faces_a": 78,
+              "faces_b": 78,
+              "cubes_semantic_hit": 13,
+              "cubes_raw_equal": 11,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 61,
+              "bones_b": 61,
+              "bones_equal": 61,
+              "cubes_a": 47,
+              "cubes_b": 47,
+              "faces_a": 282,
+              "faces_b": 282,
+              "cubes_semantic_hit": 47,
+              "cubes_raw_equal": 33,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": true
+      }
+    },
+    "totals": {
+      "targets_common": 1,
+      "targets_a": 1,
+      "targets_b": 1,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 315,
+      "programs_b": 315,
+      "programs_text_equal": 315,
+      "programs_sexpr_equal": 315,
+      "programs_bytecode_equal": 315,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 315,
+      "raw_programs_b": 315,
+      "raw_programs_missing": 0,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 0,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 1,
+      "raw_program_targets_equal": 1,
+      "animation_targets_equal": 1,
+      "raw_animation_targets_equal": 1,
+      "controller_targets_equal": 1,
+      "physics_targets_equal": 1,
+      "user_function_targets_equal": 1,
+      "geo_targets_equal": 1,
+      "bones_total": 75,
+      "bones_equal": 75,
+      "cubes_total": 60,
+      "cubes_semantic_hit": 60,
+      "cubes_raw_equal": 44,
+      "targets_equal": 1,
+      "raw_targets_equal": 1
+    },
+    "all_equal": true,
+    "raw_all_equal": true
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 2499,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": true
+}

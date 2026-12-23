@@ -1,0 +1,469 @@
+{
+  "name": "wine_fox_10_zhiban",
+  "group": "wine_fox",
+  "src": "work/models/assets/ysm/builtin/wine_fox/10_zhiban",
+  "mxc_a": "samples/mxc-all/wine_fox_10_zhiban.mxc",
+  "mxc_b": "work/harness/roundtrip-matrix/recompiled/wine_fox_10_zhiban.mxc",
+  "ysmp": {
+    "ok": true,
+    "returncode": 0,
+    "ms": 130,
+    "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_10_zhiban/wine_fox_10_zhiban",
+    "project_name": "wine_fox_10_zhiban",
+    "ysm_json_metadata_name": "纸板",
+    "files": 10,
+    "breakdown": {
+      "models": 2,
+      "animations": 2,
+      "textures": 1,
+      "avatar": 2,
+      "lang": 2,
+      "functions": 0,
+      "controller": 0
+    },
+    "log": "work/harness/roundtrip-matrix/logs/wine_fox_10_zhiban.ysmp.log",
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  10 files: models 2, animations 2, textures 1, avatar 2, lang 2\n  Time      0.12s\n  Speed     8.3 files/s, 1.52 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_10_zhiban\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-whodrel0\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_10_zhiban\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_10_zhiban.mxc  v4     188 KB    0.12s\n        parse 0.06s | export 0.05s | container 0.1.2-unstable, schema mixel/character, 7 chunks\n        10 files: models 2, animations 2, textures 1, avatar 2, lang 2\n"
+  },
+  "compile": {
+    "ok": true,
+    "returncode": 0,
+    "wall_ms": 2212,
+    "compiler_ms": 1893,
+    "diagnostics": 0,
+    "diag_messages": [],
+    "modelId": "hash:7b994e1e701b0e37a624a56b482b21af3c6e8728472a2ae3d980907971793fa8",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_10_zhiban_stage/47190abae5c5b29d7c936bb49edbefaacacad1321be8f1522646b230fc168872.mxc",
+    "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_10_zhiban.mxc",
+    "size": 200655,
+    "sha256": "50957946761bfd5499c05c67df2485ed6568028a20c5e1b0a2f698db84570b0d",
+    "log": "work/harness/roundtrip-matrix/logs/wine_fox_10_zhiban.compile.log",
+    "stdout_tail": "[17:32:28] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:7b994e1e701b0e37a624a56b482b21af3c6e8728472a2ae3d980907971793fa8\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_10_zhiban_stage/47190abae5c5b29d7c936bb49edbefaacacad1321be8f1522646b230fc168872.mxc\ndiagnostics=0\nms=1893\n",
+    "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
+  },
+  "a": {
+    "size": 192541,
+    "sha256": "0d5bac465364a81c463910fcfa428e85c9e8458e8f1844bea238a8121d2c0bf4",
+    "modelId": "hash:e2aafc30396cfc835b06e8ac3c165778900f301567a6604e0da7512558e97816",
+    "containerId": "c418040990ecb6152dfb01494cdcdfb753748de9c41741f0b62231fda2915720",
+    "verification_ok": true,
+    "chunk_count": 7,
+    "programs": 968,
+    "targets": [
+      "player"
+    ]
+  },
+  "b": {
+    "size": 200655,
+    "sha256": "50957946761bfd5499c05c67df2485ed6568028a20c5e1b0a2f698db84570b0d",
+    "modelId": "hash:7b994e1e701b0e37a624a56b482b21af3c6e8728472a2ae3d980907971793fa8",
+    "containerId": "4c6b08e78c2a26515093943395c4d2cfde3d9a6b7a0324bd9e36eb3482812930",
+    "verification_ok": true,
+    "chunk_count": 7,
+    "programs": 786,
+    "targets": [
+      "player"
+    ]
+  },
+  "parity": {
+    "container": {
+      "verification_ok": true,
+      "size_a": 192541,
+      "size_b": 200655,
+      "size_delta": 8114,
+      "chunk_count_a": 7,
+      "chunk_count_b": 7,
+      "chunk_count_equal": true,
+      "chunk_kinds_a": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 5
+      },
+      "chunk_kinds_b": {
+        "verification": 1,
+        "manifest": 1,
+        "blob": 5
+      },
+      "chunk_kinds_equal": true,
+      "image_count_a": 3,
+      "image_count_b": 3,
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 3,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
+      "thumbnail_count_a": 0,
+      "thumbnail_count_b": 0,
+      "thumbnails_equal": true,
+      "thumbnail_source_a": null,
+      "thumbnail_source_b": null,
+      "modelId_a": "hash:e2aafc30396cfc835b06e8ac3c165778900f301567a6604e0da7512558e97816",
+      "modelId_b": "hash:7b994e1e701b0e37a624a56b482b21af3c6e8728472a2ae3d980907971793fa8",
+      "containerId_a": "c418040990ecb6152dfb01494cdcdfb753748de9c41741f0b62231fda2915720",
+      "containerId_b": "4c6b08e78c2a26515093943395c4d2cfde3d9a6b7a0324bd9e36eb3482812930",
+      "modelId_changed": true,
+      "containerId_changed": true,
+      "summary_a": "纸板",
+      "summary_b": "纸板"
+    },
+    "manifest": {
+      "info_a": {
+        "metadata_name": "纸板",
+        "metadata_tip": "无敌纸板大王",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_b": {
+        "metadata_name": "纸板",
+        "metadata_tip": "无敌纸板大王",
+        "thumbnail_source": null,
+        "properties_count": 1
+      },
+      "info_equal": true,
+      "info_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "targets_equal": true,
+      "targets_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "stats_equal": true,
+      "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      }
+    },
+    "targets": {
+      "player": {
+        "programs": {
+          "raw": {
+            "a": 968,
+            "b": 786,
+            "common": 786,
+            "missing_in_b": [
+              "anim main/parallel0.instr[0].prog[197]",
+              "anim main/parallel0.instr[0].prog[198]",
+              "anim main/parallel0.instr[0].prog[199]",
+              "anim main/parallel0.instr[0].prog[200]",
+              "anim main/parallel0.instr[0].prog[201]",
+              "anim main/parallel0.instr[0].prog[202]",
+              "anim main/parallel0.instr[0].prog[203]",
+              "anim main/parallel0.instr[0].prog[204]",
+              "anim main/parallel0.instr[0].prog[205]",
+              "anim main/parallel0.instr[0].prog[206]",
+              "anim main/parallel0.instr[0].prog[207]",
+              "anim main/parallel0.instr[0].prog[208]",
+              "anim main/parallel0.instr[0].prog[209]",
+              "anim main/parallel0.instr[0].prog[210]",
+              "anim main/parallel0.instr[0].prog[211]"
+            ],
+            "missing_count": 182,
+            "extra_in_b": [],
+            "extra_count": 0,
+            "text_equal": 564,
+            "sexpr_equal": 564,
+            "bytecode_equal": 564,
+            "diff_locs_sample": [
+              "anim main/parallel0.instr[0].prog[0]",
+              "anim main/parallel0.instr[0].prog[100]",
+              "anim main/parallel0.instr[0].prog[101]",
+              "anim main/parallel0.instr[0].prog[102]",
+              "anim main/parallel0.instr[0].prog[103]",
+              "anim main/parallel0.instr[0].prog[104]",
+              "anim main/parallel0.instr[0].prog[105]",
+              "anim main/parallel0.instr[0].prog[106]",
+              "anim main/parallel0.instr[0].prog[107]",
+              "anim main/parallel0.instr[0].prog[108]",
+              "anim main/parallel0.instr[0].prog[109]",
+              "anim main/parallel0.instr[0].prog[10]",
+              "anim main/parallel0.instr[0].prog[110]",
+              "anim main/parallel0.instr[0].prog[111]",
+              "anim main/parallel0.instr[0].prog[112]"
+            ],
+            "all_equal": false
+          },
+          "a": 968,
+          "b": 786,
+          "common": 786,
+          "missing_in_b": [
+            "anim main/parallel0.instr[0].prog[197]",
+            "anim main/parallel0.instr[0].prog[198]",
+            "anim main/parallel0.instr[0].prog[199]",
+            "anim main/parallel0.instr[0].prog[200]",
+            "anim main/parallel0.instr[0].prog[201]",
+            "anim main/parallel0.instr[0].prog[202]",
+            "anim main/parallel0.instr[0].prog[203]",
+            "anim main/parallel0.instr[0].prog[204]",
+            "anim main/parallel0.instr[0].prog[205]",
+            "anim main/parallel0.instr[0].prog[206]",
+            "anim main/parallel0.instr[0].prog[207]",
+            "anim main/parallel0.instr[0].prog[208]",
+            "anim main/parallel0.instr[0].prog[209]",
+            "anim main/parallel0.instr[0].prog[210]",
+            "anim main/parallel0.instr[0].prog[211]"
+          ],
+          "missing_count": 182,
+          "extra_in_b": [],
+          "extra_count": 0,
+          "text_equal": 564,
+          "sexpr_equal": 564,
+          "bytecode_equal": 564,
+          "diff_locs_sample": [
+            "anim main/parallel0.instr[0].prog[0]",
+            "anim main/parallel0.instr[0].prog[100]",
+            "anim main/parallel0.instr[0].prog[101]",
+            "anim main/parallel0.instr[0].prog[102]",
+            "anim main/parallel0.instr[0].prog[103]",
+            "anim main/parallel0.instr[0].prog[104]",
+            "anim main/parallel0.instr[0].prog[105]",
+            "anim main/parallel0.instr[0].prog[106]",
+            "anim main/parallel0.instr[0].prog[107]",
+            "anim main/parallel0.instr[0].prog[108]",
+            "anim main/parallel0.instr[0].prog[109]",
+            "anim main/parallel0.instr[0].prog[10]",
+            "anim main/parallel0.instr[0].prog[110]",
+            "anim main/parallel0.instr[0].prog[111]",
+            "anim main/parallel0.instr[0].prog[112]"
+          ],
+          "raw_all_equal": false,
+          "semantic_a": 786,
+          "semantic_b": 786,
+          "semantic_text_equal": 786,
+          "semantic_sexpr_equal": 786,
+          "semantic_bytecode_equal": 786,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
+          "semantic_extra": [],
+          "semantic_extra_count": 0,
+          "empty_placeholders_a": 182,
+          "empty_placeholders_b": 0,
+          "nonanim_a": 332,
+          "nonanim_b": 332,
+          "anim_programs_a": 454,
+          "anim_programs_b": 454,
+          "semantic_diff_locs_sample": [],
+          "all_equal": true
+        },
+        "animation_files_raw": {
+          "count": 225,
+          "max_numeric_diff": 3.052e-05,
+          "samples": [
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs",
+              "reason": "list_len 354!=197",
+              "a": 354,
+              "b": 197
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[0]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\u0004time\u0000\t\f\u0001\u0000\u0000�?\u0001\u0000\u0000pB"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[1]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\u0004time\u0000\t\f\u0001\u0000\u0000�?\u0001\u0000\u0000pB",
+              "b": "\u0001\f\u0005\u0001\u0007mhair_f\u0000\u0001\u0000\u0000�?"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[2]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\u0007mhair_c\u0000\u0001��\u0019?"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[3]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\u0007mhair_r\u0000\u0001���>"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[4]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\bmhair_k1\u0000\t\f\t\f\u0005\u0001\u0007mhair_c\u0000\u0001�\u000fI@\u0005\u0001\u0007mhair_f\u0000"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[5]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\bmhair_k2\u0000\t\f\u0001\u0000\u0000�?\u0005\u0003\bmath:pow\u0001\u0002\t\u000b\t\u000b\u0001\u0000\u0000\u0000@\u0001�\u000fI@\u0005\u0001\u0007mhair_f\u0000\u0001\u0000\u0000\u0000@"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[6]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\u0007mhair_f\u0000\u0001\u0000\u0000�?",
+              "b": "\u0001\f\u0005\u0001\bmhair_k3\u0000\t\f\t\f\t\f\t\u000b\u0005\u0001\u0007mhair_r\u0000\u0005\u0001\u0007mhair_c\u0000\u0001\u0000\u0000\u0000@\u0001�\u000fI@\u0005\u0001\u0007mhair_f\u0000"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[7]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\u000bmhair_p0dot\u0000\t\f\t\n\u000b\t\u0005\u0005\u0003\u000eysm:head_pitch\u0000\b\u0002\u0001\u0000\u0000�B\u0005\u0003\u000eysm:head_pitch\u0000\b\u0002\u0001\u0000\u0000�B\u0005\u0001\bmhair_p0\u0000\u0005\u0001\u0004time\u0000"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[8]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\u0007mhair_c\u0000\u0001��\u0019?",
+              "b": "\u0001\f\u0005\u0001\bmhair_p0\u0000\u000b\t\u0005\u0005\u0003\u000eysm:head_pitch\u0000\b\u0002\u0001\u0000\u0000�B\u0005\u0003\u000eysm:head_pitch\u0000\b\u0002\u0001\u0000\u0000�B"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[9]/bytecode",
+              "reason": "value",
+              "a": "\u0001\u0004",
+              "b": "\u0001\f\u0005\u0001\tmhair_pa1\u0000\t\t\u0005\u0001\tmhair_pa0\u0000\t\u000b\u0005\u0001\u0004time\u0000\u0005\u0001\fmhair_pa0dot\u0000"
+            },
+            {
+              "path": "anim/main/animations[14]/instruction_keyframes[0]/programs[10]/bytecode",
+              "reason": "value",
+              "a": "\u0001\f\u0005\u0001\u0007mhair_r\u0000\u0001���>",
+              "b": "\u0001\f\u0005\u0001\fmhair_pa1dot\u0000\t\t\u0005\u0001\fmhair_pa0dot\u0000\t\f\t\u000b\u0005\u0001\u0004time\u0000\t\n\t\n\t\t\u0005\u0001\bmhair_p0\u0000\t\u000b\u0005\u0001\bmhair_k3\u0000\u0005\u0001\u000bmhair_p0dot\u0000\u0005\u0001\tmhair_pa1\u0000\t\u000b\u0005\u0001\bmhair_k"
+            }
+          ]
+        },
+        "animation_files_raw_equal": false,
+        "animation_files": {
+          "count": 0,
+          "max_numeric_diff": 3.052e-05,
+          "samples": []
+        },
+        "animation_files_equal": true,
+        "animation_keys_a": [
+          "extra",
+          "main"
+        ],
+        "animation_keys_b": [
+          "extra",
+          "main"
+        ],
+        "controllers": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "controllers_equal": true,
+        "controller_keys_a": [],
+        "controller_keys_b": [],
+        "physics": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "physics_equal": true,
+        "physics_keys_a": [],
+        "physics_keys_b": [],
+        "user_functions": {
+          "count": 0,
+          "max_numeric_diff": 0.0,
+          "samples": []
+        },
+        "user_functions_equal": true,
+        "user_function_names_a": [],
+        "user_function_names_b": [],
+        "geometry": {
+          "keys_a": [
+            "arm",
+            "main"
+          ],
+          "keys_b": [
+            "arm",
+            "main"
+          ],
+          "missing_geo": [],
+          "extra_geo": [],
+          "bones_total": 246,
+          "bones_equal": 246,
+          "bones_missing": [],
+          "bones_extra": [],
+          "bones_max_pivot_diff": 0.0,
+          "bones_max_rotate_diff": 0.0,
+          "cubes_total_a": 1008,
+          "cubes_total_b": 1008,
+          "cubes_semantic_hit": 1008,
+          "cubes_raw_equal": 21,
+          "faces_a": 5986,
+          "faces_b": 5986,
+          "properties_equal": true,
+          "geometries": {
+            "arm": {
+              "bones_a": 19,
+              "bones_b": 19,
+              "bones_equal": 19,
+              "cubes_a": 32,
+              "cubes_b": 32,
+              "faces_a": 192,
+              "faces_b": 192,
+              "cubes_semantic_hit": 32,
+              "cubes_raw_equal": 0,
+              "properties_equal": true
+            },
+            "main": {
+              "bones_a": 227,
+              "bones_b": 227,
+              "bones_equal": 227,
+              "cubes_a": 976,
+              "cubes_b": 976,
+              "faces_a": 5794,
+              "faces_b": 5794,
+              "cubes_semantic_hit": 976,
+              "cubes_raw_equal": 21,
+              "properties_equal": true
+            }
+          },
+          "all_equal": true
+        },
+        "all_equal": true,
+        "raw_all_equal": false
+      }
+    },
+    "totals": {
+      "targets_common": 1,
+      "targets_a": 1,
+      "targets_b": 1,
+      "targets_missing_in_b": [],
+      "targets_extra_in_b": [],
+      "programs_a": 786,
+      "programs_b": 786,
+      "programs_text_equal": 786,
+      "programs_sexpr_equal": 786,
+      "programs_bytecode_equal": 786,
+      "programs_missing": 0,
+      "programs_extra": 0,
+      "raw_programs_a": 968,
+      "raw_programs_b": 786,
+      "raw_programs_missing": 182,
+      "raw_programs_extra": 0,
+      "empty_placeholders_a": 182,
+      "empty_placeholders_b": 0,
+      "program_targets_equal": 1,
+      "raw_program_targets_equal": 0,
+      "animation_targets_equal": 1,
+      "raw_animation_targets_equal": 0,
+      "controller_targets_equal": 1,
+      "physics_targets_equal": 1,
+      "user_function_targets_equal": 1,
+      "geo_targets_equal": 1,
+      "bones_total": 246,
+      "bones_equal": 246,
+      "cubes_total": 1008,
+      "cubes_semantic_hit": 1008,
+      "cubes_raw_equal": 21,
+      "targets_equal": 1,
+      "raw_targets_equal": 0
+    },
+    "all_equal": true,
+    "raw_all_equal": false
+  },
+  "image_pixel_diffs": [],
+  "error": null,
+  "elapsed_ms": 3636,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": false
+}
