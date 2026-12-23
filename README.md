@@ -193,7 +193,7 @@ python3 route-53-semaweave/verify.py
 **cubk's work — starting point and baseline for this repository**
 
 - Article: cubk, *Lifting the Yes Steve Model 3.0 MXC Format*, 2026-12-07 — <https://cubk.cn/articles/lifting-ysm-mxc-format>
-- Repository: **[OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser)** — YSM decrypt / to Blockbench project (MIT, v0.4.1 @ `1b84f01`). Built natively from source at v0.4.1 and used for cross-checking and geometry reconciliation on the 4 baseline samples and the 30-model corpus (upstream source untouched).
+- Repository: **[OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser)** — YSM decrypt / to Blockbench project (MIT, v0.4.1 @ `1b84f01`). Built natively from source at v0.4.1 and used for cross-checking and geometry reconciliation on the 4 baseline samples and the 30-model corpus (upstream `main` left untouched). Local fixes are kept as patches under `work/harness/patches/` and submitted upstream as [OpenYSM/YSMParser#46](https://github.com/OpenYSM/YSMParser/pull/46).
 - Same organisation: [OpenYSM/YSM-Report](https://github.com/OpenYSM/YSM-Report) (early YSM analysis reports), [OpenYSM/OpenYSM](https://github.com/OpenYSM/OpenYSM)
 - Earlier articles: [Yes Steve Model Technical Report](https://cubk.cn/en/articles/yes-steve-model-technical-report), [OpenYSM Technical Report](https://cubk.cn/en/articles/openysm-technical-report)
 

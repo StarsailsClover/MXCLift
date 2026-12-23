@@ -192,7 +192,7 @@ python3 route-53-semaweave/verify.py
 **cubk 的工作（本仓库的出发点与对照基准）**
 
 - 文章：cubk, *Lifting the Yes Steve Model 3.0 MXC Format*, 2026-12-07 — <https://cubk.cn/articles/lifting-ysm-mxc-format>
-- 仓库：**[OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser)** — YSM 全版本解密 / 转 Blockbench 工程（MIT，v0.4.1 @ `1b84f01`）。本仓库从源码原生编译 v0.4.1，在 4 个基线样本与 30 个模型语料上用它做交叉复核与几何对账（未改动其源码）。
+- 仓库：**[OpenYSM/YSMParser](https://github.com/OpenYSM/YSMParser)** — YSM 全版本解密 / 转 Blockbench 工程（MIT，v0.4.1 @ `1b84f01`）。本仓库从源码原生编译 v0.4.1，在 4 个基线样本与 30 个模型语料上用它做交叉复核与几何对账（上游 `main` 未改动）。本地修复保存在 `work/harness/patches/`，并已向上游提交 [OpenYSM/YSMParser#46](https://github.com/OpenYSM/YSMParser/pull/46)。
 - 同组织其他仓库：[OpenYSM/YSM-Report](https://github.com/OpenYSM/YSM-Report)（早期 YSM 分析报告）、[OpenYSM/OpenYSM](https://github.com/OpenYSM/OpenYSM)
 - 前文：[Yes Steve Model Technical Report](https://cubk.cn/en/articles/yes-steve-model-technical-report)、[OpenYSM Technical Report](https://cubk.cn/en/articles/openysm-technical-report)
 
