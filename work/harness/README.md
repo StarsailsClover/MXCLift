@@ -13,6 +13,7 @@
 | 原生库 | `work/native/META-INF/native/libysm.so` |
 | 独立解码器 | `work/mxc_tool.py`（容器/proto/physics/controller/StringData）、`work/semaw_dec.py`（Semaweave 字节码） |
 | YSMParser 本机编译 | `work/ysmp-build/YSMParser/YSMParser`（v0.4.1 源码构建；release 二进制要 glibc 2.38，本机 2.35 跑不起） |
+| 音频解码校验 | `ffmpeg`（PATH 中可用；对发生 Opus 转码的音轨解码 PCM 比对时长/SNR/相关性） |
 
 ## 用法
 
@@ -91,24 +92,43 @@ python3 work/harness/roundtrip_matrix.py summary --out work/harness/external-che
 - **cube 语义一致**：`faceCount` + 角点 `(x,y,z,u,v)` 多重集做容差二分匹配，允许顶点/索引重排；每个 cube 内部角点也做二分匹配。
 - **空 instruction 占位归一**：YSMParser 会去掉 `format=1` 且 bytecode 为 `01 04`（解码 `''` / `(unset)`）的 keyframe 占位程序；报告同时保留 raw 槽位对比与剔除空占位后的 dense 有效程序序列对比，`strict_semantic_equal` 与 `overall_semantic_equal` 分开统计。
 - **图片**：先按 `(encoding, hash)` 多重集配对，忽略 blob id 重排；真正内容替换才记入 `image_diffs`，并用 Pillow / ImageMagick `convert` 解码比对像素（`image_pixel_diffs`，含 diff_pixels / max_abs_diff / mean_abs_diff / RMSE / PSNR）。
+- **音频 / Opus**：按 `manifest.common.sounds` 的每条 `SoundProto`（`first_page + 有序 chunk_ids`）重组 Ogg 流，检查页结构/EOS 并比较 metadata 与流 hash；发生字节变化时用 `ffmpeg` 解码 PCM，核对帧数、SNR 与相关系数。`audio_compat` 只允许官方 MxcCompile 的预期 Opus 有损转码：同名同序、`encoding/channels/sample_rate/samples` 不变、PCM 时长一致、SNR ≥ 15 dB 且 corr ≥ 0.95；其余音频差异记为未兼容漂移。
 - **诊断**：`MxcCompile` 非零 diagnostics 记录为 `compile_diagnostics` 漂移；若 B 仍生成则继续解码对账。
 - **编译路径**：默认用公开 snap2 jar 的官方无头 `MxcCompile`；`physics_case_snap4` 因 snap2 jar 不含 `Player ModelData.physics` 字段，单独使用 snap4 raw 编译子集（`compile_toolchain = ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)`），记录在每个模型 JSON 与矩阵报告中。
 - **Legacy source（`format=0`）**：旧版 `0.1.0-unstable` 容器可直接存 Molang source（没有 bytecode）。矩阵会调用官方 snap2 前端（`route-53-semaweave/harness/SemaweaveHarness.java`，按需编译，需 JDK 21 与 `route-53-semaweave/libs/semaweave-engine-*.jar`）以 `EXPRESSION` 模式把 source 规范化为 bytecode，再与重编译 B 逐程序比对；`legacy_compat` 单独汇总兼容判定，只允许 `thumbnail_source` 变化、snap2 缩略图重编码与解码像素一致的有损图片重编码为预期迁移差异，其余仍按真实漂移处理。
 
 <!-- G  i  t  H  ub  @  Stars  a  i l  sC  l ov  e r -->
 
-最终汇总（2026-12-23，YSMParser + radio-value fix + physics restore + WEBP avatar passthrough）：还原 34/34，干净重编译 34/34，严格一致 18/34，归一化一致 34/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,431 / 34,431` 一致（无缺失；`physics_case_snap4` 的 3 个 physics sources 已恢复）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个 WEBP 头像 chunk 原始字节直通，无图片漂移。`physics_case_snap4` 为严格一致：45 个还原文件（含 `physics/main.json`）、snap4 重编译 `diagnostics=0`、physics 全字段与 3 个 source 程序字节码一致、player 有效程序 1,391/1,391（raw 1,391/1,391）。
+最终汇总（2026-12-23，YSMParser + radio-value fix + physics restore + WEBP avatar passthrough）：还原 34/34，干净重编译 34/34，严格一致 17/34，归一化一致 34/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,431 / 34,431` 一致（无缺失；`physics_case_snap4` 的 3 个 physics sources 已恢复）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个 WEBP 头像 chunk 原始字节直通，无图片漂移；音频 Ogg/Opus 共 11 个模型 / 54 条 `SoundProto`，34/54 条流逐字节一致，9 个模型 / 20 条流被官方 MxcCompile 按 70 kbps 目标有损转码后兼容（PCM 时长 20/20 一致，min SNR 24.18 dB，min corr 0.99809）。`physics_case_snap4` 为严格一致：45 个还原文件（含 `physics/main.json`）、snap4 重编译 `diagnostics=0`、physics 全字段与 3 个 source 程序字节码一致、player 有效程序 1,391/1,391（raw 1,391/1,391）。
 
-### external_matrix（外部真实 `.mxc` 验证）
+### external_matrix（Tier A 真实 `.mxc` + Tier B 社区源工程烘焙验证）
 
-`work/harness/external_corpus.json` 只登记外部真实作者导出 `.mxc` 的 `name / url / sha256 / size / license / author / source / notes`，不提交模型二进制。`external_matrix.py` 将文件下载到临时目录、校验大小与 SHA-256、通过 `roundtrip_matrix.py run --sample ...` 执行还原/重编译/兼容语义判定，结束后默认连同临时下载与矩阵输出一起清理；传 `--out` 可保留矩阵报告，`--keep-downloads` 才会把 `.mxc` 复制到 `<out>/downloads/`。
+`work/harness/external_corpus.json` 不提交模型二进制，只记录外部样本的 `name / kind / url / sha256 / size / license / author / source / notes`（Tier B 额外记录 `baked` 的目标大小与哈希）：
+
+- **Tier A `author_export`**：作者直接导出/发布的真实 `.mxc`，直接进入 roundtrip matrix。
+- **Tier B `community_source_baked`**：公开独立作者的模型源工程 zip（含 `ysm.json`）；`external_matrix.py` 校验源 zip 大小/SHA-256 后在临时目录解压，调用官方 `MxcCompile` 烘焙为 `.mxc`，再走同一条 roundtrip matrix。它明确归类为源工程烘焙验证，不冒充作者直接导出的 `.mxc`。
+
+`external_matrix.py` 默认使用临时目录并自动清理下载、源包、烘焙产物与矩阵输出；传 `--out` 保留矩阵报告，`--keep-downloads` 才会把 `.mxc` 与源 zip 复制到 `<out>/downloads/`。
 
 ```bash
 python3 work/harness/external_matrix.py
 python3 work/harness/external_matrix.py --name sekka_ysm_q --out work/harness/external-check
+python3 work/harness/external_matrix.py --name hikari_zero --name megu --out work/harness/external-check-tier-b
 ```
 
-当前清单包含 `Nopsil/ysm-models` 的 3 个真实发布版 `.mxc`（`sekka-v1.4`、`v1.3`、`v1.2b`，均 CC-BY-NC-SA-4.0）：3/3 通过 YSMParser 还原、snap2 `MxcCompile` `diagnostics=0`、`legacy_compat=true`、`unexpected_drifts=[]`。三个版本分别是 legacy `format=0` source 程序 199 / 179 / 143 条，规范化后逐程序 521/521 与重编译 B 的 text/S-expr/bytecode 全一致；骨骼 310/310、cube 语义 8,613/8,613。清单是外部验证入口，不改变 34 模型官方基线。
+当前清单：
+
+- **Tier A**：`Nopsil/ysm-models` 的 3 个真实发布版 `.mxc`（`sekka-v1.4`、`v1.3`、`v1.2b`，均 CC-BY-NC-SA-4.0）：3/3 通过 YSMParser 还原、snap2 `MxcCompile` `diagnostics=0`、`legacy_compat=true`、`unexpected_drifts=[]`。三个版本分别是 legacy `format=0` source 程序 199 / 179 / 143 条，规范化后逐程序 521/521 与重编译 B 的 text/S-expr/bytecode 全一致；骨骼 310/310、cube 语义 8,613/8,613。
+- **Tier B**：`hikari_zero`（`lq-wylqpd/hikari-zero-ysm` v1.0.0，源 zip 680,716 B，烘焙 `.mxc` 561,886 B）与 `megu`（`DeerInForestovo/My-YSM-Models` v1.0.0 的 `Chimame-Megu-Summer-v1.0.0.zip`，源 zip 419,297 B，烘焙 `.mxc` 418,234 B），均为 CC-BY-NC-SA-4.0；`MxcCompile diagnostics=0`、`strict=true`、`overall=true`、`drift=[]`，分别 398/2,372 个程序、101/167 骨骼、1,623/748 cube，全部一致。此结果仅用于抽样增强验证，不改变 34 模型官方基线。
+
+### 音频 Ogg/Opus 专项对账
+
+官方 `MxcCompile` 的 `SoundMediaGeneration.normalize` 会保留低码率 Opus 原始字节，但对超过约 70 kbps 目标的高码率音轨生成更小的 Opus 转码候选并替换。新增对账不会把这种迁移误判为还原丢失：
+
+- `snapshot_sounds` 从每条 `SoundProto` 重组 `first_page + ordered chunk_ids` 的 Ogg 流，记录 metadata、流大小/hash、Ogg 页数与 EOS/OpusHead 检查结果。
+- 流字节变化时，`audio_decode_diffs` 用 `ffmpeg` 解码两侧 PCM，核对帧数、RMS、SNR、相关系数；`audio_compat.compatible=true` 需同名同序且 metadata 一致、PCM 时长一致、SNR ≥ 15 dB、corr ≥ 0.95。
+- 34 模型结果：有音效模型 11 个、音轨 54 条；34/54 条流逐字节一致（2 个模型全量字节一致），9 个模型 / 20 条流触发官方有损转码迁移；20/20 条 PCM 帧数一致，min SNR **24.18 dB**，min corr **0.99809**；YSMParser 还原出的 `sounds/*.ogg` 与原始 A 音轨逐字节一致，确认差异来自 MxcCompile 重打包阶段而非还原阶段。
+- 报告：`work/harness/roundtrip-matrix/roundtrip_matrix.md` §5 与各模型 JSON 的 `audio_compat` / `audio_decode_diffs`。
 
 ### YSMParser radio-value patch
 

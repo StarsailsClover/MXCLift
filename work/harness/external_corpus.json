@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Real author-exported .mxc samples for private validation. Binaries are never committed; only URL, SHA-256, license and observed compatibility notes are recorded.",
+  "description": "External validation samples for private testing. Tier A (author_export) records real author-exported .mxc; Tier B (community_source_baked) records public modeled source archives (ysm.json) that are baked by official MxcCompile before the same roundtrip matrix. Binaries are never committed; only URLs, SHA-256, licenses and observed compatibility notes are recorded.",
   "samples": [
     {
       "name": "sekka_ysm_q",
@@ -10,7 +10,8 @@
       "license": "CC-BY-NC-SA-4.0",
       "author": "Nopsil",
       "source": "https://github.com/Nopsil/ysm-models/releases/tag/sekka-v1.4",
-      "notes": "Legacy 0.1.0-unstable, format=0 Molang source, 104 bones, 3341 cubes, 2 render targets. Expected migration: thumbnail_source 2->1, generated thumbnail PNG 256x256 -> AVIF 156x156, lossy WebP re-encode with pixel-identical decode."
+      "notes": "Legacy 0.1.0-unstable, format=0 Molang source, 104 bones, 3341 cubes, 2 render targets. Expected migration: thumbnail_source 2->1, generated thumbnail PNG 256x256 -> AVIF 156x156, lossy WebP re-encode with pixel-identical decode.",
+      "kind": "author_export"
     },
     {
       "name": "sekka_ysm_q_v1_3",
@@ -20,7 +21,8 @@
       "license": "CC-BY-NC-SA-4.0",
       "author": "Nopsil",
       "source": "https://github.com/Nopsil/ysm-models/releases/tag/sekka-v1.3",
-      "notes": "Older release (v1.3) of the same free author-exported model family; cross-version coverage."
+      "notes": "Older release (v1.3) of the same free author-exported model family; cross-version coverage.",
+      "kind": "author_export"
     },
     {
       "name": "sekka_ysm_q_v1_2b",
@@ -30,7 +32,38 @@
       "license": "CC-BY-NC-SA-4.0",
       "author": "Nopsil",
       "source": "https://github.com/Nopsil/ysm-models/releases/tag/sekka-v1.2b",
-      "notes": "Older release (v1.2b) of the same free author-exported model family; cross-version coverage."
+      "notes": "Older release (v1.2b) of the same free author-exported model family; cross-version coverage.",
+      "kind": "author_export"
+    },
+    {
+      "name": "hikari_zero",
+      "kind": "community_source_baked",
+      "url": "https://github.com/lq-wylqpd/hikari-zero-ysm/releases/download/v1.0.0/hikari_zero.zip",
+      "sha256": "670ff9ce0fdf81116e48a6486be1a692a9c389c82641e1627ef7b35ddc55beff",
+      "size": 680716,
+      "license": "CC-BY-NC-SA-4.0",
+      "author": "lq-wylqpd",
+      "source": "https://github.com/lq-wylqpd/hikari-zero-ysm/releases/tag/v1.0.0",
+      "baked": {
+        "size": 561886,
+        "sha256": "6569807844df4f03154ad7fa516725e3766e2571ccbd15a74b28ddea0c7192fd"
+      },
+      "notes": "Independent community source project (ysm.json), not an author-exported .mxc. Official MxcCompile diagnostics=0; strict/overall parity true, drift=[], 398 programs, 101 bones, 1623 cubes."
+    },
+    {
+      "name": "megu",
+      "kind": "community_source_baked",
+      "url": "https://github.com/DeerInForestovo/My-YSM-Models/releases/download/v1.0.0/Chimame-Megu-Summer-v1.0.0.zip",
+      "sha256": "8813388b43c322f3afaeab9a686a0632b4919c4fb4762df333e882a2e924069f",
+      "size": 419297,
+      "license": "CC-BY-NC-SA-4.0",
+      "author": "DeerInForestovo",
+      "source": "https://github.com/DeerInForestovo/My-YSM-Models/releases/tag/v1.0.0",
+      "baked": {
+        "size": 418234,
+        "sha256": "c5231bec7d2a06d98df12a7466b34a050804ede85649b8d79b9737f7da2eff0d"
+      },
+      "notes": "Independent community source project Chimame-Megu-Summer v1.0.0 (ysm.json), not an author-exported .mxc. Official MxcCompile diagnostics=0; strict/overall parity true, drift=[], 2372 programs, 167 bones, 748 cubes."
     }
   ]
 }

@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 431,
+    "ms": 346,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding/wine_fox_18_wedding",
     "project_name": "wine_fox_18_wedding",
     "ysm_json_metadata_name": "Sakura Wine Fox（花嫁酒狐）",
@@ -22,24 +22,24 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_18_wedding.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n  Time      0.42s\n  Speed     2.4 files/s, 4.03 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-yn00xq8o\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_18_wedding.mxc  v4    1.70 MB    0.41s\n        parse 0.22s | export 0.17s | container 0.1.2-unstable, schema mixel/character, 48 chunks\n        45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n  Time      0.33s\n  Speed     3.0 files/s, 5.09 MB/s\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     work/harness/roundtrip-matrix/rt-in-uzbqh9b0\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_18_wedding.mxc  v4    1.70 MB    0.31s\n        parse 0.29s | export 0.02s | container 0.1.2-unstable, schema mixel/character, 48 chunks\n        45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 6201,
-    "compiler_ms": 5876,
+    "wall_ms": 6366,
+    "compiler_ms": 5907,
     "diagnostics": 0,
     "diag_messages": [],
-    "modelId": "hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7",
-    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_18_wedding_stage/559c820d1852809e0d4e6f6b5e456c01ec292de7a4e3eb58a3a2170f42f1e535.mxc",
+    "modelId": "hash:7eae5972702aedf56dc3c0a5c1eec0d87afaf86f3ad242196b0b6ffe0aa00720",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_18_wedding_stage/78643f32c809e019f3f317d6a8820b735a5dfdd6452302860a2046b9e6d1c58a.mxc",
     "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_18_wedding.mxc",
     "size": 1804749,
-    "sha256": "091256b2e3129a0e9a177f579b2d4aeb67a40e37770c929388c0cc2114a67f76",
+    "sha256": "d91ec36c61e5a71e56f70d83f62f88429d80c7cf850f4fd64b3a92a159c92126",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_18_wedding.compile.log",
     "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
-    "stdout_tail": "[18:16:21] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_18_wedding_stage/559c820d1852809e0d4e6f6b5e456c01ec292de7a4e3eb58a3a2170f42f1e535.mxc\ndiagnostics=0\nms=5876\n",
+    "stdout_tail": "[22:31:56] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:7eae5972702aedf56dc3c0a5c1eec0d87afaf86f3ad242196b0b6ffe0aa00720\nstaged=work/harness/roundtrip-matrix/recompiled/_wine_fox_18_wedding_stage/78643f32c809e019f3f317d6a8820b735a5dfdd6452302860a2046b9e6d1c58a.mxc\ndiagnostics=0\nms=5907\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -50,6 +50,7 @@
     "verification_ok": true,
     "chunk_count": 48,
     "programs": 1179,
+    "legacy_source_programs": 0,
     "targets": [
       "player",
       "projectile/0000",
@@ -59,12 +60,13 @@
   },
   "b": {
     "size": 1804749,
-    "sha256": "091256b2e3129a0e9a177f579b2d4aeb67a40e37770c929388c0cc2114a67f76",
-    "modelId": "hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7",
-    "containerId": "aeab6c406fef81ca2f56988700da0bdcd7f48b1295dc7c35950bb599f75bc4ba",
+    "sha256": "d91ec36c61e5a71e56f70d83f62f88429d80c7cf850f4fd64b3a92a159c92126",
+    "modelId": "hash:7eae5972702aedf56dc3c0a5c1eec0d87afaf86f3ad242196b0b6ffe0aa00720",
+    "containerId": "70031a8b384087dc818231996e3154cf6aa690806681fca921e95498c50ea9b8",
     "verification_ok": true,
     "chunk_count": 48,
     "programs": 1165,
+    "legacy_source_programs": 0,
     "targets": [
       "player",
       "projectile/0000",
@@ -104,10 +106,360 @@
       "thumbnails_equal": true,
       "thumbnail_source_a": null,
       "thumbnail_source_b": null,
+      "sound_count_a": 9,
+      "sound_count_b": 9,
+      "sounds_equal": false,
+      "sound_changed_count": 3,
+      "sound_diffs": [
+        {
+          "name": "motor",
+          "fields": {
+            "first_page_sha256": {
+              "a": "09f827dc9debde1b3285e81342da4cf7eab6217ca880caab209556f130b3b709",
+              "b": "fb0b884c5f094fe4f3c00ed45a2e9e3c075440559dceba4851e93cde9bcd2b30"
+            },
+            "stream_size": {
+              "a": 2473,
+              "b": 2425
+            },
+            "stream_sha256": {
+              "a": "52aaeed56675065e7cab74ce830b3d493109666d79e824bd5df175c08bb0c1fd",
+              "b": "00bbd641bb202d86422ba6d8fc2fbfafba479c3062fed32760103d27889d3ceb"
+            }
+          }
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "fields": {
+            "first_page_sha256": {
+              "a": "16e899b836e741b43ffd8140cecc05533d1d9a5086b520cd1dadc7452edbc16d",
+              "b": "d4358b8c447d061475bd3972eb6587f2f29915fe8d3b5b8f826ef6acbd47187a"
+            },
+            "stream_size": {
+              "a": 599929,
+              "b": 596694
+            },
+            "stream_sha256": {
+              "a": "621886146b8de6f5f3627835569cd52c1ddb9ca3ccae4b78e4b14a6759c2c902",
+              "b": "620143b9053853de5e9d9489277174ec8f9b552c845ad15bf80e486ae1b91b56"
+            }
+          }
+        },
+        {
+          "name": "zufolo_impazzito",
+          "fields": {
+            "first_page_sha256": {
+              "a": "3b66a7a02f44c88f3b1746f86106848e79da6c6df6d51d8fa42c96e6ddb09d5a",
+              "b": "7055ba6323497136feaf9ca04b861ee63fb662ce82762c88170492a183a36a7d"
+            },
+            "stream_size": {
+              "a": 178231,
+              "b": 177028
+            },
+            "stream_sha256": {
+              "a": "b7c2945424c6b4b72f8ae893527ddd91981c500c839d255314f5e2da7457d694",
+              "b": "cd9218a96b028073917278e8759a9559b1bf87223bccf64f5d36663ab0f8c094"
+            }
+          }
+        }
+      ],
+      "sounds_b": [
+        {
+          "name": "def1",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 126643,
+          "first_page_size": 47,
+          "first_page_sha256": "80130fe25e9595d046d4df83c821e5f3cabe186225bd7a779eb204a82c85d3b4",
+          "chunk_ids": [
+            16
+          ],
+          "chunk_count": 1,
+          "chunk_sizes": [
+            22793
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 22840,
+          "stream_sha256": "5adcc4d8facf9e4b44193a6f3ad473b11f7d84a33506e0b0cc83c244585226bb",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 3,
+          "ogg_error": null
+        },
+        {
+          "name": "def2",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 126643,
+          "first_page_size": 47,
+          "first_page_sha256": "819a11560cfa9e88dd0c602b9a0c380ef83dfa33eaf3721fd6593a910fae7d95",
+          "chunk_ids": [
+            17
+          ],
+          "chunk_count": 1,
+          "chunk_sizes": [
+            22874
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 22921,
+          "stream_sha256": "cbb3ee91eb22b3a9cd4a0213d76426d18da457ee1f5efd4649e15fb8141bd9ef",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 3,
+          "ogg_error": null
+        },
+        {
+          "name": "get_down",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 1801126,
+          "first_page_size": 47,
+          "first_page_sha256": "ab18d21c49a5312bd0dcb8e276146cf60f923a11d30f52efd8807711f616ee6e",
+          "chunk_ids": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "chunk_count": 8,
+          "chunk_sizes": [
+            43816,
+            42133,
+            42728,
+            42440,
+            42197,
+            42529,
+            45542,
+            16593
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 318025,
+          "stream_sha256": "a3214e895cdfb879e852cdaafb06e458f0ddd5b88fbbe3cb6ffc7bea275c69da",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 10,
+          "ogg_error": null
+        },
+        {
+          "name": "motor",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 8143,
+          "first_page_size": 47,
+          "first_page_sha256": "fb0b884c5f094fe4f3c00ed45a2e9e3c075440559dceba4851e93cde9bcd2b30",
+          "chunk_ids": [
+            26
+          ],
+          "chunk_count": 1,
+          "chunk_sizes": [
+            2378
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 2425,
+          "stream_sha256": "00bbd641bb202d86422ba6d8fc2fbfafba479c3062fed32760103d27889d3ceb",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 3,
+          "ogg_error": null
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 2417053,
+          "first_page_size": 47,
+          "first_page_sha256": "d4358b8c447d061475bd3972eb6587f2f29915fe8d3b5b8f826ef6acbd47187a",
+          "chunk_ids": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "chunk_count": 13,
+          "chunk_sizes": [
+            48259,
+            49345,
+            49988,
+            47113,
+            49618,
+            48167,
+            49747,
+            48158,
+            48696,
+            46566,
+            50460,
+            48375,
+            12155
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 596694,
+          "stream_sha256": "620143b9053853de5e9d9489277174ec8f9b552c845ad15bf80e486ae1b91b56",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 15,
+          "ogg_error": null
+        },
+        {
+          "name": "swingsword",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 21000,
+          "first_page_size": 47,
+          "first_page_sha256": "b568a3c414023ca92befdae91ca67a49b050635eb672edf4b68e7f34deff9694",
+          "chunk_ids": [
+            40
+          ],
+          "chunk_count": 1,
+          "chunk_sizes": [
+            3576
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 3623,
+          "stream_sha256": "631eee8c3a1c5a29e6c814712c74ac8e8fdd5f535839bb30941568eff2e2ac17",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 3,
+          "ogg_error": null
+        },
+        {
+          "name": "swingswordspin",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 30214,
+          "first_page_size": 47,
+          "first_page_sha256": "be1f5b478838b718d75cc27f888afe29e8f2aae0486328c5787d0e3d5e459ebb",
+          "chunk_ids": [
+            41
+          ],
+          "chunk_count": 1,
+          "chunk_sizes": [
+            4788
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 4835,
+          "stream_sha256": "1955b845ec348761c5af890d2f8e71e01596339ecff26a66bc5c03423423d0f5",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 3,
+          "ogg_error": null
+        },
+        {
+          "name": "swingswordtwo",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 21000,
+          "first_page_size": 47,
+          "first_page_sha256": "920857706e4a5af7ce2c827e831cb72247357e375d4b1999bb80b723a1cad4a4",
+          "chunk_ids": [
+            42
+          ],
+          "chunk_count": 1,
+          "chunk_sizes": [
+            3745
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 3792,
+          "stream_sha256": "8b72aa432708d0f755a385f1ebebf673b5fa0b21597522585d58c524188ca4f8",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 3,
+          "ogg_error": null
+        },
+        {
+          "name": "zufolo_impazzito",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 736433,
+          "first_page_size": 47,
+          "first_page_sha256": "7055ba6323497136feaf9ca04b861ee63fb662ce82762c88170492a183a36a7d",
+          "chunk_ids": [
+            43,
+            44,
+            45,
+            46
+          ],
+          "chunk_count": 4,
+          "chunk_sizes": [
+            43329,
+            42510,
+            42421,
+            48721
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 177028,
+          "stream_sha256": "cd9218a96b028073917278e8759a9559b1bf87223bccf64f5d36663ab0f8c094",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 7,
+          "ogg_error": null
+        }
+      ],
+      "sound_names_a": [
+        "def1",
+        "def2",
+        "get_down",
+        "motor",
+        "otoko_wa_tsurai_yo",
+        "swingsword",
+        "swingswordspin",
+        "swingswordtwo",
+        "zufolo_impazzito"
+      ],
+      "sound_names_b": [
+        "def1",
+        "def2",
+        "get_down",
+        "motor",
+        "otoko_wa_tsurai_yo",
+        "swingsword",
+        "swingswordspin",
+        "swingswordtwo",
+        "zufolo_impazzito"
+      ],
       "modelId_a": "hash:7815cc0b4823e357bf20791fe941aa06f023fb2b497091ae33801f26597c51de",
-      "modelId_b": "hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7",
+      "modelId_b": "hash:7eae5972702aedf56dc3c0a5c1eec0d87afaf86f3ad242196b0b6ffe0aa00720",
       "containerId_a": "665467309d31c1a6b4a51ac5e47ebd829894429a786881528c096a0c33312cea",
-      "containerId_b": "aeab6c406fef81ca2f56988700da0bdcd7f48b1295dc7c35950bb599f75bc4ba",
+      "containerId_b": "70031a8b384087dc818231996e3154cf6aa690806681fca921e95498c50ea9b8",
       "modelId_changed": true,
       "containerId_changed": true,
       "summary_a": "Sakura Wine Fox（花嫁酒狐）",
@@ -947,9 +1299,120 @@
     "raw_all_equal": false
   },
   "image_pixel_diffs": [],
+  "audio_decode_diffs": [
+    {
+      "name": "motor",
+      "decoded_channels": 1,
+      "pcm_frames_a": 8143,
+      "pcm_frames_b": 8143,
+      "duration_equal": true,
+      "rms_a": 21373.823,
+      "rms_b": 21336.972,
+      "rms_diff": 943.119,
+      "silent": false,
+      "snr_db": 27.11,
+      "correlation": 0.99913,
+      "max_abs_diff": 3933,
+      "bitrate_b_est": 114355.9
+    },
+    {
+      "name": "otoko_wa_tsurai_yo",
+      "decoded_channels": 1,
+      "pcm_frames_a": 2417053,
+      "pcm_frames_b": 2417053,
+      "duration_equal": true,
+      "rms_a": 2203.319,
+      "rms_b": 2203.856,
+      "rms_diff": 23.882,
+      "silent": false,
+      "snr_db": 39.3,
+      "correlation": 0.99994,
+      "max_abs_diff": 530,
+      "bitrate_b_est": 94797.5
+    },
+    {
+      "name": "zufolo_impazzito",
+      "decoded_channels": 1,
+      "pcm_frames_a": 736433,
+      "pcm_frames_b": 736433,
+      "duration_equal": true,
+      "rms_a": 7057.411,
+      "rms_b": 7047.966,
+      "rms_diff": 436.385,
+      "silent": false,
+      "snr_db": 24.18,
+      "correlation": 0.99809,
+      "max_abs_diff": 4183,
+      "bitrate_b_est": 92308.1
+    }
+  ],
+  "audio_compat": {
+    "compatible": true,
+    "migration": true,
+    "reason": "opus_lossy_transcode",
+    "changed_sounds": [
+      {
+        "name": "motor",
+        "decoded_channels": 1,
+        "pcm_frames_a": 8143,
+        "pcm_frames_b": 8143,
+        "duration_equal": true,
+        "rms_a": 21373.823,
+        "rms_b": 21336.972,
+        "rms_diff": 943.119,
+        "silent": false,
+        "snr_db": 27.11,
+        "correlation": 0.99913,
+        "max_abs_diff": 3933,
+        "bitrate_b_est": 114355.9
+      },
+      {
+        "name": "otoko_wa_tsurai_yo",
+        "decoded_channels": 1,
+        "pcm_frames_a": 2417053,
+        "pcm_frames_b": 2417053,
+        "duration_equal": true,
+        "rms_a": 2203.319,
+        "rms_b": 2203.856,
+        "rms_diff": 23.882,
+        "silent": false,
+        "snr_db": 39.3,
+        "correlation": 0.99994,
+        "max_abs_diff": 530,
+        "bitrate_b_est": 94797.5
+      },
+      {
+        "name": "zufolo_impazzito",
+        "decoded_channels": 1,
+        "pcm_frames_a": 736433,
+        "pcm_frames_b": 736433,
+        "duration_equal": true,
+        "rms_a": 7057.411,
+        "rms_b": 7047.966,
+        "rms_diff": 436.385,
+        "silent": false,
+        "snr_db": 24.18,
+        "correlation": 0.99809,
+        "max_abs_diff": 4183,
+        "bitrate_b_est": 92308.1
+      }
+    ],
+    "problems": [],
+    "rules": {
+      "same_name_set_and_metadata": true,
+      "ogg_opus_valid": true,
+      "decoded_duration_equal": true,
+      "min_snr_db": 15.0,
+      "min_correlation": 0.95
+    }
+  },
   "error": null,
-  "elapsed_ms": 12080,
-  "drift_categories": [],
+  "elapsed_ms": 16799,
+  "drift_categories": [
+    "audio"
+  ],
+  "legacy_compat": null,
+  "compat_semantic_equal": null,
   "overall_semantic_equal": true,
   "strict_semantic_equal": false
 }

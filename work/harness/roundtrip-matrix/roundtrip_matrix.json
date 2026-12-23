@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-23T19:47:28+08:00",
+  "generated_at": "2026-12-23T22:34:10+08:00",
   "tool_versions": {
     "ysmp": "0.4.1+radio-value-fix+physics-restore+webp-avatar-passthrough",
     "official_jar": "ysm-3.0-snap2-forge+mc1.20.1.jar",
     "snap4_subset": "dev/1.20 9f11443 raw compiler (physics_case_snap4)",
-    "tolerance": 0.001
+    "tolerance": 0.001,
+    "audio_audit": "Ogg page structure + Opus stream bytes + ffmpeg PCM duration/SNR/correlation"
   },
   "corpus": [
     {
@@ -222,10 +223,10 @@
       "size_b": 370941,
       "size_delta": 2492,
       "modelId_a": "hash:788c85227cda2e2fee9fab19084bf231f7da5479bb78ebcddbb0c7397162b5ef",
-      "modelId_b": "hash:0e64968fc61cd913e34e214c1a5112d225419330af82f950011e6eb8c827c643",
+      "modelId_b": "hash:c177d2dbd6cb668d22edb30e83e1d5d5d279aa546037a14c523b831d6c30ef46",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 371,
+      "ysmp_ms": 194,
       "ysmp_files": 45,
       "ysmp_breakdown": {
         "models": 9,
@@ -237,8 +238,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 2198,
-      "wall_ms": 2518,
+      "compile_ms": 2634,
+      "wall_ms": 3117,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -253,6 +254,18 @@
       "image_multiset_hit": 17,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -263,6 +276,9 @@
       "manifest_settings_diff": null,
       "targets_a": 8,
       "targets_b": 8,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1400,
       "programs_b": 1400,
       "programs_text_equal": 1400,
@@ -293,7 +309,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 6444,
+      "elapsed_ms": 7254,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -306,10 +322,10 @@
       "size_b": 370575,
       "size_delta": 2493,
       "modelId_a": "hash:dab790f5bf1f0b9013b47f6b3544d23326dc11718e115cf5936dc42b9d8fe305",
-      "modelId_b": "hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad",
+      "modelId_b": "hash:f87c016e8ebf9fd3e6aa702e3007e469b5a8e749031b3765411ab884b68b16cf",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 401,
+      "ysmp_ms": 195,
       "ysmp_files": 44,
       "ysmp_breakdown": {
         "models": 9,
@@ -321,8 +337,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2314,
-      "wall_ms": 2631,
+      "compile_ms": 2664,
+      "wall_ms": 3136,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -337,6 +353,18 @@
       "image_multiset_hit": 17,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -347,6 +375,9 @@
       "manifest_settings_diff": null,
       "targets_a": 8,
       "targets_b": 8,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1388,
       "programs_b": 1388,
       "programs_text_equal": 1388,
@@ -377,7 +408,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 6556,
+      "elapsed_ms": 7466,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -390,10 +421,10 @@
       "size_b": 370843,
       "size_delta": 2481,
       "modelId_a": "hash:02a2b3dfad05e82cacb7a38127b4a64692b4861f07620077017604e419953eb1",
-      "modelId_b": "hash:183c6d879419fee1d99832b6bf548d6da8d28980d97c0f790cc9b765621e3b7d",
+      "modelId_b": "hash:2c4e796beb24d88a523b24142f1364e0904d3268d9caaf7b01976b9925a4f0ad",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 371,
+      "ysmp_ms": 197,
       "ysmp_files": 47,
       "ysmp_breakdown": {
         "models": 9,
@@ -405,8 +436,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2234,
-      "wall_ms": 2538,
+      "compile_ms": 2720,
+      "wall_ms": 3222,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -421,6 +452,18 @@
       "image_multiset_hit": 17,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -431,6 +474,9 @@
       "manifest_settings_diff": null,
       "targets_a": 8,
       "targets_b": 8,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1413,
       "programs_b": 1413,
       "programs_text_equal": 1413,
@@ -461,7 +507,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 6223,
+      "elapsed_ms": 7224,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -477,7 +523,7 @@
       "modelId_b": "hash:5dd4daec3142e68e3b353e98839c3b7433a91a43e64088461fe34be0470ab3c1",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 102,
+      "ysmp_ms": 42,
       "ysmp_files": 11,
       "ysmp_breakdown": {
         "models": 2,
@@ -489,8 +535,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1558,
-      "wall_ms": 1877,
+      "compile_ms": 1986,
+      "wall_ms": 2454,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -505,6 +551,18 @@
       "image_multiset_hit": 4,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -515,6 +573,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 315,
       "programs_b": 315,
       "programs_text_equal": 315,
@@ -545,7 +606,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 2425,
+      "elapsed_ms": 2833,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -561,7 +622,7 @@
       "modelId_b": "hash:8485f8a1f6b117914ca4e121f74d59a49cc003900e16da3fa7985aac426f7cb3",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 130,
+      "ysmp_ms": 42,
       "ysmp_files": 11,
       "ysmp_breakdown": {
         "models": 2,
@@ -573,8 +634,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1545,
-      "wall_ms": 1850,
+      "compile_ms": 1901,
+      "wall_ms": 2357,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -589,6 +650,18 @@
       "image_multiset_hit": 4,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -599,6 +672,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 315,
       "programs_b": 315,
       "programs_text_equal": 315,
@@ -629,7 +705,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 2448,
+      "elapsed_ms": 2732,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -645,7 +721,7 @@
       "modelId_b": "hash:86d1a27b531734b342085c4091556de5b40f7ae5b6afe20264abee3538782725",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 100,
+      "ysmp_ms": 42,
       "ysmp_files": 11,
       "ysmp_breakdown": {
         "models": 2,
@@ -657,8 +733,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1583,
-      "wall_ms": 1887,
+      "compile_ms": 2003,
+      "wall_ms": 2461,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -673,6 +749,18 @@
       "image_multiset_hit": 4,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -683,6 +771,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 307,
       "programs_b": 307,
       "programs_text_equal": 307,
@@ -713,7 +804,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 2508,
+      "elapsed_ms": 2897,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -729,7 +820,7 @@
       "modelId_b": "hash:20db75f261d51a29cd90c03bee48c2a77376ad403eed545545868f035426751d",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 129,
+      "ysmp_ms": 73,
       "ysmp_files": 12,
       "ysmp_breakdown": {
         "models": 2,
@@ -741,8 +832,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 1687,
-      "wall_ms": 2022,
+      "compile_ms": 2131,
+      "wall_ms": 2596,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -757,6 +848,18 @@
       "image_multiset_hit": 3,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -767,6 +870,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 879,
       "programs_b": 879,
       "programs_text_equal": 879,
@@ -797,7 +903,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 2835,
+      "elapsed_ms": 3189,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -810,10 +916,10 @@
       "size_b": 371350,
       "size_delta": 2487,
       "modelId_a": "hash:d645621ecf35d794adffb0e9aac513a852fac494b2076f2d6a6bc525393bfb2b",
-      "modelId_b": "hash:44d46b1dbd122f1189321493f5c5524da0c813136daa0e264428e0d3531cbdc7",
+      "modelId_b": "hash:ce3010499d0029b46618c7f30c3d526970185395c39f319885dc9c16da0b21a5",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 371,
+      "ysmp_ms": 195,
       "ysmp_files": 45,
       "ysmp_breakdown": {
         "models": 9,
@@ -825,8 +931,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2192,
-      "wall_ms": 2492,
+      "compile_ms": 2692,
+      "wall_ms": 3194,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -841,6 +947,18 @@
       "image_multiset_hit": 17,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -851,6 +969,9 @@
       "manifest_settings_diff": null,
       "targets_a": 8,
       "targets_b": 8,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1397,
       "programs_b": 1397,
       "programs_text_equal": 1397,
@@ -881,7 +1002,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 6368,
+      "elapsed_ms": 7229,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -894,10 +1015,10 @@
       "size_b": 370575,
       "size_delta": 2493,
       "modelId_a": "hash:43e9ee6ec5af44c1265e2fdbf2954a7e349376ecd3716bd656da1d9482ea69b5",
-      "modelId_b": "hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad",
+      "modelId_b": "hash:f87c016e8ebf9fd3e6aa702e3007e469b5a8e749031b3765411ab884b68b16cf",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 340,
+      "ysmp_ms": 193,
       "ysmp_files": 44,
       "ysmp_breakdown": {
         "models": 9,
@@ -909,8 +1030,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2225,
-      "wall_ms": 2537,
+      "compile_ms": 2628,
+      "wall_ms": 3091,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -925,6 +1046,18 @@
       "image_multiset_hit": 17,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -935,6 +1068,9 @@
       "manifest_settings_diff": null,
       "targets_a": 8,
       "targets_b": 8,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1388,
       "programs_b": 1388,
       "programs_text_equal": 1388,
@@ -965,7 +1101,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 6291,
+      "elapsed_ms": 7195,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -978,10 +1114,10 @@
       "size_b": 371049,
       "size_delta": 2494,
       "modelId_a": "hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972",
-      "modelId_b": "hash:f7e60079e43be73d02bbd5d89ebb18779a04b232e214079de5e016eb888eadc5",
+      "modelId_b": "hash:c74a81a7dbea3f4e7639973286f1075ab190dfb797e9c7069da92dff81806058",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 403,
+      "ysmp_ms": 195,
       "ysmp_files": 45,
       "ysmp_breakdown": {
         "models": 9,
@@ -993,8 +1129,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 4224,
-      "wall_ms": 4601,
+      "compile_ms": 4330,
+      "wall_ms": 4903,
       "compile_toolchain": "ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1009,6 +1145,18 @@
       "image_multiset_hit": 17,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1019,6 +1167,9 @@
       "manifest_settings_diff": null,
       "targets_a": 8,
       "targets_b": 8,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1391,
       "programs_b": 1391,
       "programs_text_equal": 1391,
@@ -1049,7 +1200,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 8527,
+      "elapsed_ms": 8966,
       "physics_keys_a": [
         "main"
       ],
@@ -1066,10 +1217,10 @@
       "size_b": 375308,
       "size_delta": 2493,
       "modelId_a": "hash:cbb73569f0e44fa5f0978273c3a2273b5e0faed0d2a7aafef7a235752e391634",
-      "modelId_b": "hash:7e69609453101ec9728af6384eacb7b6d2359421fa0310d2169857c63a033733",
+      "modelId_b": "hash:11401cb0243344690bb4bc3ee22d6b7bd1a99e823d725ca08b15e5f7c97aea0d",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 371,
+      "ysmp_ms": 197,
       "ysmp_files": 45,
       "ysmp_breakdown": {
         "models": 9,
@@ -1081,8 +1232,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2215,
-      "wall_ms": 2533,
+      "compile_ms": 2668,
+      "wall_ms": 3156,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1097,6 +1248,18 @@
       "image_multiset_hit": 18,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 1,
       "thumbnail_count_b": 1,
@@ -1107,6 +1270,9 @@
       "manifest_settings_diff": null,
       "targets_a": 8,
       "targets_b": 8,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1388,
       "programs_b": 1388,
       "programs_text_equal": 1388,
@@ -1137,7 +1303,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 6353,
+      "elapsed_ms": 7235,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1153,7 +1319,7 @@
       "modelId_b": "hash:cecbff23677064d83e6f29b5c5fab765faff4b05037490fb634053555d262f44",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 342,
+      "ysmp_ms": 195,
       "ysmp_files": 45,
       "ysmp_breakdown": {
         "models": 9,
@@ -1165,8 +1331,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2068,
-      "wall_ms": 2331,
+      "compile_ms": 2668,
+      "wall_ms": 3150,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1181,6 +1347,18 @@
       "image_multiset_hit": 18,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 1,
       "thumbnail_count_b": 1,
@@ -1191,6 +1369,9 @@
       "manifest_settings_diff": null,
       "targets_a": 8,
       "targets_b": 8,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1388,
       "programs_b": 1388,
       "programs_text_equal": 1388,
@@ -1221,7 +1402,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 6046,
+      "elapsed_ms": 7158,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1234,10 +1415,10 @@
       "size_b": 1549169,
       "size_delta": 2737,
       "modelId_a": "hash:d7f5dcab932774001381895f52936b455c67b77a5df907574d86660ef7550dd2",
-      "modelId_b": "hash:3d5215ea60d91af2ae24644ba785e8b7977d71ef031e78a7550d968c3f045b79",
+      "modelId_b": "hash:d1146764e27b1de83c414c3be2ce59a30d31aba87f0e225a8279a9c073495ac0",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 371,
+      "ysmp_ms": 195,
       "ysmp_files": 46,
       "ysmp_breakdown": {
         "models": 8,
@@ -1249,8 +1430,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 4947,
-      "wall_ms": 5269,
+      "compile_ms": 5456,
+      "wall_ms": 5944,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1265,6 +1446,170 @@
       "image_multiset_hit": 20,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 5,
+      "sound_count_b": 5,
+      "sound_changed_count": 3,
+      "sound_diffs": [
+        {
+          "name": "car_run",
+          "fields": {
+            "first_page_sha256": {
+              "a": "95591630f629e9d30e5febe75495dd2a07f11ce09358f4823f3081b3f6cc9764",
+              "b": "abe3106571238054ca11f4d49bdd1afce4236e2565353f3c0162fe560f59540a"
+            },
+            "stream_size": {
+              "a": 58871,
+              "b": 57893
+            },
+            "stream_sha256": {
+              "a": "6026d1af2d10cdf9035d0346df5b71072e3c0e306a4caa4876966cb6ac76bfd3",
+              "b": "1e8bfc43d1f37eaa9c174ea218661a773fb3339d6dc631ca93abe5ef78a4dcf7"
+            }
+          }
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "fields": {
+            "first_page_sha256": {
+              "a": "16e899b836e741b43ffd8140cecc05533d1d9a5086b520cd1dadc7452edbc16d",
+              "b": "d4358b8c447d061475bd3972eb6587f2f29915fe8d3b5b8f826ef6acbd47187a"
+            },
+            "stream_size": {
+              "a": 599929,
+              "b": 596694
+            },
+            "stream_sha256": {
+              "a": "621886146b8de6f5f3627835569cd52c1ddb9ca3ccae4b78e4b14a6759c2c902",
+              "b": "620143b9053853de5e9d9489277174ec8f9b552c845ad15bf80e486ae1b91b56"
+            }
+          }
+        },
+        {
+          "name": "zufolo_impazzito",
+          "fields": {
+            "first_page_sha256": {
+              "a": "3b66a7a02f44c88f3b1746f86106848e79da6c6df6d51d8fa42c96e6ddb09d5a",
+              "b": "7055ba6323497136feaf9ca04b861ee63fb662ce82762c88170492a183a36a7d"
+            },
+            "stream_size": {
+              "a": 178231,
+              "b": 177028
+            },
+            "stream_sha256": {
+              "a": "b7c2945424c6b4b72f8ae893527ddd91981c500c839d255314f5e2da7457d694",
+              "b": "cd9218a96b028073917278e8759a9559b1bf87223bccf64f5d36663ab0f8c094"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "car_run",
+            "decoded_channels": 1,
+            "pcm_frames_a": 320065,
+            "pcm_frames_b": 320065,
+            "duration_equal": true,
+            "rms_a": 2514.791,
+            "rms_b": 2515.471,
+            "rms_diff": 134.786,
+            "silent": false,
+            "snr_db": 25.42,
+            "correlation": 0.99856,
+            "max_abs_diff": 1333,
+            "bitrate_b_est": 69457.5
+          },
+          {
+            "name": "otoko_wa_tsurai_yo",
+            "decoded_channels": 1,
+            "pcm_frames_a": 2417053,
+            "pcm_frames_b": 2417053,
+            "duration_equal": true,
+            "rms_a": 2203.319,
+            "rms_b": 2203.856,
+            "rms_diff": 23.882,
+            "silent": false,
+            "snr_db": 39.3,
+            "correlation": 0.99994,
+            "max_abs_diff": 530,
+            "bitrate_b_est": 94797.5
+          },
+          {
+            "name": "zufolo_impazzito",
+            "decoded_channels": 1,
+            "pcm_frames_a": 736433,
+            "pcm_frames_b": 736433,
+            "duration_equal": true,
+            "rms_a": 7057.411,
+            "rms_b": 7047.966,
+            "rms_diff": 436.385,
+            "silent": false,
+            "snr_db": 24.18,
+            "correlation": 0.99809,
+            "max_abs_diff": 4183,
+            "bitrate_b_est": 92308.1
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "car_run",
+          "decoded_channels": 1,
+          "pcm_frames_a": 320065,
+          "pcm_frames_b": 320065,
+          "duration_equal": true,
+          "rms_a": 2514.791,
+          "rms_b": 2515.471,
+          "rms_diff": 134.786,
+          "silent": false,
+          "snr_db": 25.42,
+          "correlation": 0.99856,
+          "max_abs_diff": 1333,
+          "bitrate_b_est": 69457.5
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "decoded_channels": 1,
+          "pcm_frames_a": 2417053,
+          "pcm_frames_b": 2417053,
+          "duration_equal": true,
+          "rms_a": 2203.319,
+          "rms_b": 2203.856,
+          "rms_diff": 23.882,
+          "silent": false,
+          "snr_db": 39.3,
+          "correlation": 0.99994,
+          "max_abs_diff": 530,
+          "bitrate_b_est": 94797.5
+        },
+        {
+          "name": "zufolo_impazzito",
+          "decoded_channels": 1,
+          "pcm_frames_a": 736433,
+          "pcm_frames_b": 736433,
+          "duration_equal": true,
+          "rms_a": 7057.411,
+          "rms_b": 7047.966,
+          "rms_diff": 436.385,
+          "silent": false,
+          "snr_db": 24.18,
+          "correlation": 0.99809,
+          "max_abs_diff": 4183,
+          "bitrate_b_est": 92308.1
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1275,6 +1620,9 @@
       "manifest_settings_diff": null,
       "targets_a": 7,
       "targets_b": 7,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 867,
       "programs_b": 867,
       "programs_text_equal": 867,
@@ -1303,9 +1651,11 @@
       "targets_common": 7,
       "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [],
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 9117,
+      "elapsed_ms": 13127,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1321,7 +1671,7 @@
       "modelId_b": "hash:52c1defde3757937f69eb8606e7fb62bcd4bd2ff30a17c0925fe7ba5792d64dc",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 130,
+      "ysmp_ms": 72,
       "ysmp_files": 12,
       "ysmp_breakdown": {
         "models": 2,
@@ -1333,8 +1683,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1632,
-      "wall_ms": 1932,
+      "compile_ms": 2159,
+      "wall_ms": 2616,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1349,6 +1699,18 @@
       "image_multiset_hit": 3,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1359,6 +1721,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 772,
       "programs_b": 772,
       "programs_text_equal": 772,
@@ -1389,7 +1754,7 @@
       "strict_semantic_equal": false,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 2998,
+      "elapsed_ms": 3552,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1405,7 +1770,7 @@
       "modelId_b": "hash:ba96deefe5dfc02642e0bceb9939e3b8043ffeddb8fdacc03e0ca1cb7f6b345c",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 161,
+      "ysmp_ms": 74,
       "ysmp_files": 16,
       "ysmp_breakdown": {
         "models": 2,
@@ -1417,8 +1782,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 1783,
-      "wall_ms": 2098,
+      "compile_ms": 2291,
+      "wall_ms": 2756,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1433,6 +1798,18 @@
       "image_multiset_hit": 5,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1443,6 +1820,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 624,
       "programs_b": 624,
       "programs_text_equal": 624,
@@ -1473,7 +1853,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 3620,
+      "elapsed_ms": 4146,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1489,7 +1869,7 @@
       "modelId_b": "hash:1050e74f5b71a4b0097e6108a5839a4ea52a45f7aa7f3ac64a7a61ae6d3ca31d",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 163,
+      "ysmp_ms": 105,
       "ysmp_files": 16,
       "ysmp_breakdown": {
         "models": 2,
@@ -1501,8 +1881,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1829,
-      "wall_ms": 2134,
+      "compile_ms": 2354,
+      "wall_ms": 2842,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1517,6 +1897,18 @@
       "image_multiset_hit": 7,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1527,6 +1919,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 825,
       "programs_b": 825,
       "programs_text_equal": 825,
@@ -1557,7 +1952,7 @@
       "strict_semantic_equal": false,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 3505,
+      "elapsed_ms": 4199,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1573,7 +1968,7 @@
       "modelId_b": "hash:c345836e0f2eb43c99e623c05435bb197544eadf49ecc7f7f4e2c4600c54e563",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 220,
+      "ysmp_ms": 135,
       "ysmp_files": 21,
       "ysmp_breakdown": {
         "models": 2,
@@ -1585,8 +1980,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 2047,
-      "wall_ms": 2351,
+      "compile_ms": 2627,
+      "wall_ms": 3088,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1601,6 +1996,18 @@
       "image_multiset_hit": 8,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1611,6 +2018,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1297,
       "programs_b": 1297,
       "programs_text_equal": 1297,
@@ -1641,7 +2051,7 @@
       "strict_semantic_equal": false,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 5191,
+      "elapsed_ms": 5864,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1657,7 +2067,7 @@
       "modelId_b": "hash:fc998ebcf911fb296e9d7f364f221b14e7b44e180194339f648402c7cdabeca5",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 161,
+      "ysmp_ms": 105,
       "ysmp_files": 11,
       "ysmp_breakdown": {
         "models": 2,
@@ -1669,8 +2079,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1762,
-      "wall_ms": 2081,
+      "compile_ms": 2352,
+      "wall_ms": 2826,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1685,6 +2095,18 @@
       "image_multiset_hit": 2,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1695,6 +2117,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1137,
       "programs_b": 1137,
       "programs_text_equal": 1137,
@@ -1725,7 +2150,7 @@
       "strict_semantic_equal": false,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 3466,
+      "elapsed_ms": 4086,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1738,10 +2163,10 @@
       "size_b": 831757,
       "size_delta": 1491,
       "modelId_a": "hash:346b6d2d7c31c3ef9a1df9bb92545a04258ae0bb0d0d6e5399fbec0d80ccc68b",
-      "modelId_b": "hash:f86cf98cf9a86735fc3f19f07c370b17bb76e611c94bed7f8ce7b1b8ec3b13f1",
+      "modelId_b": "hash:981e7a7efb2919d4fc2ec5ef9393126f6b0d77e2d8d46eaa0cf764da38789272",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 160,
+      "ysmp_ms": 104,
       "ysmp_files": 16,
       "ysmp_breakdown": {
         "models": 2,
@@ -1753,8 +2178,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2885,
-      "wall_ms": 3187,
+      "compile_ms": 3094,
+      "wall_ms": 3563,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1769,6 +2194,76 @@
       "image_multiset_hit": 5,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 1,
+      "sound_count_b": 1,
+      "sound_changed_count": 1,
+      "sound_diffs": [
+        {
+          "name": "minuet",
+          "fields": {
+            "first_page_sha256": {
+              "a": "43c217bde7a04cd4314ffd26e77efdd99ed73853058a7f0639ae14fe4d35f9c0",
+              "b": "934bcc9151003a420db383d760b2562334efd15a0c66a992c36f1482f608bfc0"
+            },
+            "stream_size": {
+              "a": 690015,
+              "b": 689415
+            },
+            "stream_sha256": {
+              "a": "3c782e1cdc8ff87ca8ade185c766a5ff096de6f2a5486d80d26249b4c5d2bd00",
+              "b": "6aeb7ae630e1f2006c59816287a8ea8422a8ca233f96c6b8c4bd42b9a620b01d"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "minuet",
+            "decoded_channels": 1,
+            "pcm_frames_a": 3200000,
+            "pcm_frames_b": 3200000,
+            "duration_equal": true,
+            "rms_a": 2195.963,
+            "rms_b": 2195.879,
+            "rms_diff": 54.833,
+            "silent": false,
+            "snr_db": 32.05,
+            "correlation": 0.99969,
+            "max_abs_diff": 750,
+            "bitrate_b_est": 82729.8
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "minuet",
+          "decoded_channels": 1,
+          "pcm_frames_a": 3200000,
+          "pcm_frames_b": 3200000,
+          "duration_equal": true,
+          "rms_a": 2195.963,
+          "rms_b": 2195.879,
+          "rms_diff": 54.833,
+          "silent": false,
+          "snr_db": 32.05,
+          "correlation": 0.99969,
+          "max_abs_diff": 750,
+          "bitrate_b_est": 82729.8
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1779,6 +2274,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 783,
       "programs_b": 783,
       "programs_text_equal": 783,
@@ -1807,9 +2305,11 @@
       "targets_common": 1,
       "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [],
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 4536,
+      "elapsed_ms": 6245,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1825,7 +2325,7 @@
       "modelId_b": "hash:0a95407e10b4f48a842eaf06e4ab952c371fd63d9ea0be2a17c4cf5020648808",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 462,
+      "ysmp_ms": 406,
       "ysmp_files": 18,
       "ysmp_breakdown": {
         "models": 2,
@@ -1837,8 +2337,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 3052,
-      "wall_ms": 3356,
+      "compile_ms": 3459,
+      "wall_ms": 3930,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1853,6 +2353,18 @@
       "image_multiset_hit": 4,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 1,
+      "sound_count_b": 1,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1863,6 +2375,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 871,
       "programs_b": 871,
       "programs_text_equal": 871,
@@ -1893,7 +2408,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 11414,
+      "elapsed_ms": 12490,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1909,7 +2424,7 @@
       "modelId_b": "hash:dc36b4aa01d9313ed4cc5c3642eb3d7aee2d67d961286341136c136fc5bcb1dc",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 131,
+      "ysmp_ms": 73,
       "ysmp_files": 12,
       "ysmp_breakdown": {
         "models": 2,
@@ -1921,8 +2436,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1763,
-      "wall_ms": 2089,
+      "compile_ms": 2149,
+      "wall_ms": 2630,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1937,6 +2452,18 @@
       "image_multiset_hit": 5,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -1947,6 +2474,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 108,
       "programs_b": 108,
       "programs_text_equal": 108,
@@ -1977,7 +2507,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 3178,
+      "elapsed_ms": 3482,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -1993,7 +2523,7 @@
       "modelId_b": "hash:7b994e1e701b0e37a624a56b482b21af3c6e8728472a2ae3d980907971793fa8",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 161,
+      "ysmp_ms": 135,
       "ysmp_files": 10,
       "ysmp_breakdown": {
         "models": 2,
@@ -2005,8 +2535,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1914,
-      "wall_ms": 2231,
+      "compile_ms": 2337,
+      "wall_ms": 2814,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2021,6 +2551,18 @@
       "image_multiset_hit": 3,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2031,6 +2573,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 786,
       "programs_b": 786,
       "programs_text_equal": 786,
@@ -2061,7 +2606,7 @@
       "strict_semantic_equal": false,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 3620,
+      "elapsed_ms": 4017,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2077,7 +2622,7 @@
       "modelId_b": "hash:158d68f30a2ebaeca5f0c9e66bec18bd1db71be0993fa4e3038ce3a0a2c5aa9b",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 160,
+      "ysmp_ms": 75,
       "ysmp_files": 14,
       "ysmp_breakdown": {
         "models": 2,
@@ -2089,8 +2634,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1736,
-      "wall_ms": 2046,
+      "compile_ms": 2230,
+      "wall_ms": 2717,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2105,6 +2650,18 @@
       "image_multiset_hit": 5,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2115,6 +2672,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 781,
       "programs_b": 781,
       "programs_text_equal": 781,
@@ -2145,7 +2705,7 @@
       "strict_semantic_equal": false,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 3264,
+      "elapsed_ms": 3760,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2161,7 +2721,7 @@
       "modelId_b": "hash:e0fc416bde43729db2a0a944858da98366f30fa9301f172b17c1393253be8d97",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 190,
+      "ysmp_ms": 135,
       "ysmp_files": 17,
       "ysmp_breakdown": {
         "models": 3,
@@ -2173,8 +2733,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1892,
-      "wall_ms": 2207,
+      "compile_ms": 2449,
+      "wall_ms": 2927,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2189,6 +2749,18 @@
       "image_multiset_hit": 5,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2199,6 +2771,9 @@
       "manifest_settings_diff": null,
       "targets_a": 2,
       "targets_b": 2,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 808,
       "programs_b": 808,
       "programs_text_equal": 808,
@@ -2229,7 +2804,7 @@
       "strict_semantic_equal": false,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 4516,
+      "elapsed_ms": 5403,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2245,7 +2820,7 @@
       "modelId_b": "hash:1aa0658b46beff877471f3d59f27b67b367e347af141ffebe117b64c63897111",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 334,
+      "ysmp_ms": 439,
       "ysmp_files": 13,
       "ysmp_breakdown": {
         "models": 2,
@@ -2257,8 +2832,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2379,
-      "wall_ms": 2694,
+      "compile_ms": 3128,
+      "wall_ms": 3603,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2273,6 +2848,18 @@
       "image_multiset_hit": 2,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2283,6 +2870,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1560,
       "programs_b": 1560,
       "programs_text_equal": 1560,
@@ -2313,7 +2903,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 7427,
+      "elapsed_ms": 9365,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2329,7 +2919,7 @@
       "modelId_b": "hash:319b463ba2a941ffd805712df32dca139e1187893fffced248c466d7916e1059",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 220,
+      "ysmp_ms": 164,
       "ysmp_files": 21,
       "ysmp_breakdown": {
         "models": 2,
@@ -2341,8 +2931,8 @@
         "controller": 2
       },
       "compile_ok": true,
-      "compile_ms": 5381,
-      "wall_ms": 5679,
+      "compile_ms": 5261,
+      "wall_ms": 5732,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2357,6 +2947,18 @@
       "image_multiset_hit": 4,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 4,
+      "sound_count_b": 4,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2367,6 +2969,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1078,
       "programs_b": 1078,
       "programs_text_equal": 1078,
@@ -2397,7 +3002,7 @@
       "strict_semantic_equal": false,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 7893,
+      "elapsed_ms": 7884,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2413,7 +3018,7 @@
       "modelId_b": "hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 283,
+      "ysmp_ms": 134,
       "ysmp_files": 38,
       "ysmp_breakdown": {
         "models": 2,
@@ -2425,8 +3030,8 @@
         "controller": 3
       },
       "compile_ok": true,
-      "compile_ms": 3369,
-      "wall_ms": 3680,
+      "compile_ms": 3921,
+      "wall_ms": 4385,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2441,6 +3046,76 @@
       "image_multiset_hit": 14,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 4,
+      "sound_count_b": 4,
+      "sound_changed_count": 1,
+      "sound_diffs": [
+        {
+          "name": "horn_long",
+          "fields": {
+            "first_page_sha256": {
+              "a": "de5d37097108d77a9d17a72a33ce595ba4de070e9e1f401db9ff9af198e43214",
+              "b": "7eb3892510b5f7d0ee17eb892eecc10bf967ae6866a128bb61116a312f1bc7b5"
+            },
+            "stream_size": {
+              "a": 99589,
+              "b": 98941
+            },
+            "stream_sha256": {
+              "a": "bf397886094b6c7b5c398bf055085f30ae878798a422c355b2b2fae110753656",
+              "b": "b7b2ea0f57e91c7d38fbd0fbdac7247e2ab66c30ec3dd890f3d80c9234ecc153"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "horn_long",
+            "decoded_channels": 1,
+            "pcm_frames_a": 368539,
+            "pcm_frames_b": 368539,
+            "duration_equal": true,
+            "rms_a": 6218.076,
+            "rms_b": 6217.561,
+            "rms_diff": 47.714,
+            "silent": false,
+            "snr_db": 42.3,
+            "correlation": 0.99997,
+            "max_abs_diff": 646,
+            "bitrate_b_est": 103091.8
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "horn_long",
+          "decoded_channels": 1,
+          "pcm_frames_a": 368539,
+          "pcm_frames_b": 368539,
+          "duration_equal": true,
+          "rms_a": 6218.076,
+          "rms_b": 6217.561,
+          "rms_diff": 47.714,
+          "silent": false,
+          "snr_db": 42.3,
+          "correlation": 0.99997,
+          "max_abs_diff": 646,
+          "bitrate_b_est": 103091.8
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2451,6 +3126,9 @@
       "manifest_settings_diff": null,
       "targets_a": 1,
       "targets_b": 1,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1764,
       "programs_b": 1764,
       "programs_text_equal": 1764,
@@ -2478,10 +3156,12 @@
       "targets_equal": 1,
       "targets_common": 1,
       "overall_semantic_equal": true,
-      "strict_semantic_equal": true,
-      "drift_categories": [],
+      "strict_semantic_equal": false,
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 5997,
+      "elapsed_ms": 7678,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2497,7 +3177,7 @@
       "modelId_b": "hash:ccaabf7f39788b60223853fb1a03a59be2efc4b86352decfc6d3bb8a5c88855d",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 310,
+      "ysmp_ms": 165,
       "ysmp_files": 34,
       "ysmp_breakdown": {
         "models": 7,
@@ -2509,8 +3189,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 4315,
-      "wall_ms": 4647,
+      "compile_ms": 4944,
+      "wall_ms": 5441,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2525,6 +3205,170 @@
       "image_multiset_hit": 10,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 5,
+      "sound_count_b": 5,
+      "sound_changed_count": 3,
+      "sound_diffs": [
+        {
+          "name": "car_run",
+          "fields": {
+            "first_page_sha256": {
+              "a": "95591630f629e9d30e5febe75495dd2a07f11ce09358f4823f3081b3f6cc9764",
+              "b": "abe3106571238054ca11f4d49bdd1afce4236e2565353f3c0162fe560f59540a"
+            },
+            "stream_size": {
+              "a": 58871,
+              "b": 57893
+            },
+            "stream_sha256": {
+              "a": "6026d1af2d10cdf9035d0346df5b71072e3c0e306a4caa4876966cb6ac76bfd3",
+              "b": "1e8bfc43d1f37eaa9c174ea218661a773fb3339d6dc631ca93abe5ef78a4dcf7"
+            }
+          }
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "fields": {
+            "first_page_sha256": {
+              "a": "16e899b836e741b43ffd8140cecc05533d1d9a5086b520cd1dadc7452edbc16d",
+              "b": "d4358b8c447d061475bd3972eb6587f2f29915fe8d3b5b8f826ef6acbd47187a"
+            },
+            "stream_size": {
+              "a": 599929,
+              "b": 596694
+            },
+            "stream_sha256": {
+              "a": "621886146b8de6f5f3627835569cd52c1ddb9ca3ccae4b78e4b14a6759c2c902",
+              "b": "620143b9053853de5e9d9489277174ec8f9b552c845ad15bf80e486ae1b91b56"
+            }
+          }
+        },
+        {
+          "name": "zufolo_impazzito",
+          "fields": {
+            "first_page_sha256": {
+              "a": "3b66a7a02f44c88f3b1746f86106848e79da6c6df6d51d8fa42c96e6ddb09d5a",
+              "b": "7055ba6323497136feaf9ca04b861ee63fb662ce82762c88170492a183a36a7d"
+            },
+            "stream_size": {
+              "a": 178231,
+              "b": 177028
+            },
+            "stream_sha256": {
+              "a": "b7c2945424c6b4b72f8ae893527ddd91981c500c839d255314f5e2da7457d694",
+              "b": "cd9218a96b028073917278e8759a9559b1bf87223bccf64f5d36663ab0f8c094"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "car_run",
+            "decoded_channels": 1,
+            "pcm_frames_a": 320065,
+            "pcm_frames_b": 320065,
+            "duration_equal": true,
+            "rms_a": 2514.791,
+            "rms_b": 2515.471,
+            "rms_diff": 134.786,
+            "silent": false,
+            "snr_db": 25.42,
+            "correlation": 0.99856,
+            "max_abs_diff": 1333,
+            "bitrate_b_est": 69457.5
+          },
+          {
+            "name": "otoko_wa_tsurai_yo",
+            "decoded_channels": 1,
+            "pcm_frames_a": 2417053,
+            "pcm_frames_b": 2417053,
+            "duration_equal": true,
+            "rms_a": 2203.319,
+            "rms_b": 2203.856,
+            "rms_diff": 23.882,
+            "silent": false,
+            "snr_db": 39.3,
+            "correlation": 0.99994,
+            "max_abs_diff": 530,
+            "bitrate_b_est": 94797.5
+          },
+          {
+            "name": "zufolo_impazzito",
+            "decoded_channels": 1,
+            "pcm_frames_a": 736433,
+            "pcm_frames_b": 736433,
+            "duration_equal": true,
+            "rms_a": 7057.411,
+            "rms_b": 7047.966,
+            "rms_diff": 436.385,
+            "silent": false,
+            "snr_db": 24.18,
+            "correlation": 0.99809,
+            "max_abs_diff": 4183,
+            "bitrate_b_est": 92308.1
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "car_run",
+          "decoded_channels": 1,
+          "pcm_frames_a": 320065,
+          "pcm_frames_b": 320065,
+          "duration_equal": true,
+          "rms_a": 2514.791,
+          "rms_b": 2515.471,
+          "rms_diff": 134.786,
+          "silent": false,
+          "snr_db": 25.42,
+          "correlation": 0.99856,
+          "max_abs_diff": 1333,
+          "bitrate_b_est": 69457.5
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "decoded_channels": 1,
+          "pcm_frames_a": 2417053,
+          "pcm_frames_b": 2417053,
+          "duration_equal": true,
+          "rms_a": 2203.319,
+          "rms_b": 2203.856,
+          "rms_diff": 23.882,
+          "silent": false,
+          "snr_db": 39.3,
+          "correlation": 0.99994,
+          "max_abs_diff": 530,
+          "bitrate_b_est": 94797.5
+        },
+        {
+          "name": "zufolo_impazzito",
+          "decoded_channels": 1,
+          "pcm_frames_a": 736433,
+          "pcm_frames_b": 736433,
+          "duration_equal": true,
+          "rms_a": 7057.411,
+          "rms_b": 7047.966,
+          "rms_diff": 436.385,
+          "silent": false,
+          "snr_db": 24.18,
+          "correlation": 0.99809,
+          "max_abs_diff": 4183,
+          "bitrate_b_est": 92308.1
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2535,6 +3379,9 @@
       "manifest_settings_diff": null,
       "targets_a": 6,
       "targets_b": 6,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 976,
       "programs_b": 976,
       "programs_text_equal": 976,
@@ -2563,9 +3410,11 @@
       "targets_common": 6,
       "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [],
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 7670,
+      "elapsed_ms": 11083,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2578,10 +3427,10 @@
       "size_b": 180562,
       "size_delta": 2622,
       "modelId_a": "hash:d2be3ac5d410243481fab113cda69c0a80a4dd67ea1c499d4764cf7b42d38b23",
-      "modelId_b": "hash:03f60ff2bab82659ecbf9a98b77afeb9bc1a48b780b6be599343e98a869546e5",
+      "modelId_b": "hash:4f06485cb61f12ce44e73f51f3cfcc951be5cd281a30e68330e3fd57922fac69",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 220,
+      "ysmp_ms": 195,
       "ysmp_files": 17,
       "ysmp_breakdown": {
         "models": 4,
@@ -2593,8 +3442,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 1865,
-      "wall_ms": 2174,
+      "compile_ms": 2482,
+      "wall_ms": 2968,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2609,6 +3458,18 @@
       "image_multiset_hit": 6,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": true,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "audio_compat": {
+        "compatible": true,
+        "migration": false,
+        "reason": "byte_equal",
+        "changed_sounds": []
+      },
+      "audio_decode_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2619,6 +3480,9 @@
       "manifest_settings_diff": null,
       "targets_a": 3,
       "targets_b": 3,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 426,
       "programs_b": 426,
       "programs_text_equal": 426,
@@ -2649,7 +3513,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 4244,
+      "elapsed_ms": 4786,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2662,10 +3526,10 @@
       "size_b": 1804749,
       "size_delta": 25383,
       "modelId_a": "hash:7815cc0b4823e357bf20791fe941aa06f023fb2b497091ae33801f26597c51de",
-      "modelId_b": "hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7",
+      "modelId_b": "hash:7eae5972702aedf56dc3c0a5c1eec0d87afaf86f3ad242196b0b6ffe0aa00720",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 431,
+      "ysmp_ms": 346,
       "ysmp_files": 45,
       "ysmp_breakdown": {
         "models": 5,
@@ -2677,8 +3541,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 5876,
-      "wall_ms": 6201,
+      "compile_ms": 5907,
+      "wall_ms": 6366,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2693,6 +3557,170 @@
       "image_multiset_hit": 10,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 9,
+      "sound_count_b": 9,
+      "sound_changed_count": 3,
+      "sound_diffs": [
+        {
+          "name": "motor",
+          "fields": {
+            "first_page_sha256": {
+              "a": "09f827dc9debde1b3285e81342da4cf7eab6217ca880caab209556f130b3b709",
+              "b": "fb0b884c5f094fe4f3c00ed45a2e9e3c075440559dceba4851e93cde9bcd2b30"
+            },
+            "stream_size": {
+              "a": 2473,
+              "b": 2425
+            },
+            "stream_sha256": {
+              "a": "52aaeed56675065e7cab74ce830b3d493109666d79e824bd5df175c08bb0c1fd",
+              "b": "00bbd641bb202d86422ba6d8fc2fbfafba479c3062fed32760103d27889d3ceb"
+            }
+          }
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "fields": {
+            "first_page_sha256": {
+              "a": "16e899b836e741b43ffd8140cecc05533d1d9a5086b520cd1dadc7452edbc16d",
+              "b": "d4358b8c447d061475bd3972eb6587f2f29915fe8d3b5b8f826ef6acbd47187a"
+            },
+            "stream_size": {
+              "a": 599929,
+              "b": 596694
+            },
+            "stream_sha256": {
+              "a": "621886146b8de6f5f3627835569cd52c1ddb9ca3ccae4b78e4b14a6759c2c902",
+              "b": "620143b9053853de5e9d9489277174ec8f9b552c845ad15bf80e486ae1b91b56"
+            }
+          }
+        },
+        {
+          "name": "zufolo_impazzito",
+          "fields": {
+            "first_page_sha256": {
+              "a": "3b66a7a02f44c88f3b1746f86106848e79da6c6df6d51d8fa42c96e6ddb09d5a",
+              "b": "7055ba6323497136feaf9ca04b861ee63fb662ce82762c88170492a183a36a7d"
+            },
+            "stream_size": {
+              "a": 178231,
+              "b": 177028
+            },
+            "stream_sha256": {
+              "a": "b7c2945424c6b4b72f8ae893527ddd91981c500c839d255314f5e2da7457d694",
+              "b": "cd9218a96b028073917278e8759a9559b1bf87223bccf64f5d36663ab0f8c094"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "motor",
+            "decoded_channels": 1,
+            "pcm_frames_a": 8143,
+            "pcm_frames_b": 8143,
+            "duration_equal": true,
+            "rms_a": 21373.823,
+            "rms_b": 21336.972,
+            "rms_diff": 943.119,
+            "silent": false,
+            "snr_db": 27.11,
+            "correlation": 0.99913,
+            "max_abs_diff": 3933,
+            "bitrate_b_est": 114355.9
+          },
+          {
+            "name": "otoko_wa_tsurai_yo",
+            "decoded_channels": 1,
+            "pcm_frames_a": 2417053,
+            "pcm_frames_b": 2417053,
+            "duration_equal": true,
+            "rms_a": 2203.319,
+            "rms_b": 2203.856,
+            "rms_diff": 23.882,
+            "silent": false,
+            "snr_db": 39.3,
+            "correlation": 0.99994,
+            "max_abs_diff": 530,
+            "bitrate_b_est": 94797.5
+          },
+          {
+            "name": "zufolo_impazzito",
+            "decoded_channels": 1,
+            "pcm_frames_a": 736433,
+            "pcm_frames_b": 736433,
+            "duration_equal": true,
+            "rms_a": 7057.411,
+            "rms_b": 7047.966,
+            "rms_diff": 436.385,
+            "silent": false,
+            "snr_db": 24.18,
+            "correlation": 0.99809,
+            "max_abs_diff": 4183,
+            "bitrate_b_est": 92308.1
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "motor",
+          "decoded_channels": 1,
+          "pcm_frames_a": 8143,
+          "pcm_frames_b": 8143,
+          "duration_equal": true,
+          "rms_a": 21373.823,
+          "rms_b": 21336.972,
+          "rms_diff": 943.119,
+          "silent": false,
+          "snr_db": 27.11,
+          "correlation": 0.99913,
+          "max_abs_diff": 3933,
+          "bitrate_b_est": 114355.9
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "decoded_channels": 1,
+          "pcm_frames_a": 2417053,
+          "pcm_frames_b": 2417053,
+          "duration_equal": true,
+          "rms_a": 2203.319,
+          "rms_b": 2203.856,
+          "rms_diff": 23.882,
+          "silent": false,
+          "snr_db": 39.3,
+          "correlation": 0.99994,
+          "max_abs_diff": 530,
+          "bitrate_b_est": 94797.5
+        },
+        {
+          "name": "zufolo_impazzito",
+          "decoded_channels": 1,
+          "pcm_frames_a": 736433,
+          "pcm_frames_b": 736433,
+          "duration_equal": true,
+          "rms_a": 7057.411,
+          "rms_b": 7047.966,
+          "rms_diff": 436.385,
+          "silent": false,
+          "snr_db": 24.18,
+          "correlation": 0.99809,
+          "max_abs_diff": 4183,
+          "bitrate_b_est": 92308.1
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2703,6 +3731,9 @@
       "manifest_settings_diff": null,
       "targets_a": 4,
       "targets_b": 4,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1165,
       "programs_b": 1165,
       "programs_text_equal": 1165,
@@ -2731,9 +3762,11 @@
       "targets_common": 4,
       "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [],
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 12080,
+      "elapsed_ms": 16799,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2746,10 +3779,10 @@
       "size_b": 1451279,
       "size_delta": -797,
       "modelId_a": "hash:7fa62bde88ba8fc8a7515892f2600dfca3892ec60f6976352f4df0f49166f468",
-      "modelId_b": "hash:403d9ad96df8be5a00f1f715096bf1068bd5c0229905d64cc5784b9735ef56a9",
+      "modelId_b": "hash:5635be6d4858f7ac42c0d670e20aca37f62a4378861557cff92351ef664ac00f",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 372,
+      "ysmp_ms": 168,
       "ysmp_files": 43,
       "ysmp_breakdown": {
         "models": 7,
@@ -2761,8 +3794,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 4542,
-      "wall_ms": 4864,
+      "compile_ms": 5021,
+      "wall_ms": 5544,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2777,6 +3810,170 @@
       "image_multiset_hit": 18,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 5,
+      "sound_count_b": 5,
+      "sound_changed_count": 3,
+      "sound_diffs": [
+        {
+          "name": "car_run",
+          "fields": {
+            "first_page_sha256": {
+              "a": "95591630f629e9d30e5febe75495dd2a07f11ce09358f4823f3081b3f6cc9764",
+              "b": "abe3106571238054ca11f4d49bdd1afce4236e2565353f3c0162fe560f59540a"
+            },
+            "stream_size": {
+              "a": 58871,
+              "b": 57893
+            },
+            "stream_sha256": {
+              "a": "6026d1af2d10cdf9035d0346df5b71072e3c0e306a4caa4876966cb6ac76bfd3",
+              "b": "1e8bfc43d1f37eaa9c174ea218661a773fb3339d6dc631ca93abe5ef78a4dcf7"
+            }
+          }
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "fields": {
+            "first_page_sha256": {
+              "a": "16e899b836e741b43ffd8140cecc05533d1d9a5086b520cd1dadc7452edbc16d",
+              "b": "d4358b8c447d061475bd3972eb6587f2f29915fe8d3b5b8f826ef6acbd47187a"
+            },
+            "stream_size": {
+              "a": 599929,
+              "b": 596694
+            },
+            "stream_sha256": {
+              "a": "621886146b8de6f5f3627835569cd52c1ddb9ca3ccae4b78e4b14a6759c2c902",
+              "b": "620143b9053853de5e9d9489277174ec8f9b552c845ad15bf80e486ae1b91b56"
+            }
+          }
+        },
+        {
+          "name": "zufolo_impazzito",
+          "fields": {
+            "first_page_sha256": {
+              "a": "3b66a7a02f44c88f3b1746f86106848e79da6c6df6d51d8fa42c96e6ddb09d5a",
+              "b": "7055ba6323497136feaf9ca04b861ee63fb662ce82762c88170492a183a36a7d"
+            },
+            "stream_size": {
+              "a": 178231,
+              "b": 177028
+            },
+            "stream_sha256": {
+              "a": "b7c2945424c6b4b72f8ae893527ddd91981c500c839d255314f5e2da7457d694",
+              "b": "cd9218a96b028073917278e8759a9559b1bf87223bccf64f5d36663ab0f8c094"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "car_run",
+            "decoded_channels": 1,
+            "pcm_frames_a": 320065,
+            "pcm_frames_b": 320065,
+            "duration_equal": true,
+            "rms_a": 2514.791,
+            "rms_b": 2515.471,
+            "rms_diff": 134.786,
+            "silent": false,
+            "snr_db": 25.42,
+            "correlation": 0.99856,
+            "max_abs_diff": 1333,
+            "bitrate_b_est": 69457.5
+          },
+          {
+            "name": "otoko_wa_tsurai_yo",
+            "decoded_channels": 1,
+            "pcm_frames_a": 2417053,
+            "pcm_frames_b": 2417053,
+            "duration_equal": true,
+            "rms_a": 2203.319,
+            "rms_b": 2203.856,
+            "rms_diff": 23.882,
+            "silent": false,
+            "snr_db": 39.3,
+            "correlation": 0.99994,
+            "max_abs_diff": 530,
+            "bitrate_b_est": 94797.5
+          },
+          {
+            "name": "zufolo_impazzito",
+            "decoded_channels": 1,
+            "pcm_frames_a": 736433,
+            "pcm_frames_b": 736433,
+            "duration_equal": true,
+            "rms_a": 7057.411,
+            "rms_b": 7047.966,
+            "rms_diff": 436.385,
+            "silent": false,
+            "snr_db": 24.18,
+            "correlation": 0.99809,
+            "max_abs_diff": 4183,
+            "bitrate_b_est": 92308.1
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "car_run",
+          "decoded_channels": 1,
+          "pcm_frames_a": 320065,
+          "pcm_frames_b": 320065,
+          "duration_equal": true,
+          "rms_a": 2514.791,
+          "rms_b": 2515.471,
+          "rms_diff": 134.786,
+          "silent": false,
+          "snr_db": 25.42,
+          "correlation": 0.99856,
+          "max_abs_diff": 1333,
+          "bitrate_b_est": 69457.5
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "decoded_channels": 1,
+          "pcm_frames_a": 2417053,
+          "pcm_frames_b": 2417053,
+          "duration_equal": true,
+          "rms_a": 2203.319,
+          "rms_b": 2203.856,
+          "rms_diff": 23.882,
+          "silent": false,
+          "snr_db": 39.3,
+          "correlation": 0.99994,
+          "max_abs_diff": 530,
+          "bitrate_b_est": 94797.5
+        },
+        {
+          "name": "zufolo_impazzito",
+          "decoded_channels": 1,
+          "pcm_frames_a": 736433,
+          "pcm_frames_b": 736433,
+          "duration_equal": true,
+          "rms_a": 7057.411,
+          "rms_b": 7047.966,
+          "rms_diff": 436.385,
+          "silent": false,
+          "snr_db": 24.18,
+          "correlation": 0.99809,
+          "max_abs_diff": 4183,
+          "bitrate_b_est": 92308.1
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2787,6 +3984,9 @@
       "manifest_settings_diff": null,
       "targets_a": 6,
       "targets_b": 6,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1545,
       "programs_b": 1545,
       "programs_text_equal": 1545,
@@ -2815,9 +4015,11 @@
       "targets_common": 6,
       "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [],
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 10372,
+      "elapsed_ms": 15307,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2833,7 +4035,7 @@
       "modelId_b": "hash:5652714430d5ab14ed6f96b6205a90cd9959593207e790f332df0717dd7b35eb",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 190,
+      "ysmp_ms": 133,
       "ysmp_files": 16,
       "ysmp_breakdown": {
         "models": 3,
@@ -2845,8 +4047,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2989,
-      "wall_ms": 3302,
+      "compile_ms": 3341,
+      "wall_ms": 3811,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2861,6 +4063,76 @@
       "image_multiset_hit": 3,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 1,
+      "sound_count_b": 1,
+      "sound_changed_count": 1,
+      "sound_diffs": [
+        {
+          "name": "minuet",
+          "fields": {
+            "first_page_sha256": {
+              "a": "43c217bde7a04cd4314ffd26e77efdd99ed73853058a7f0639ae14fe4d35f9c0",
+              "b": "934bcc9151003a420db383d760b2562334efd15a0c66a992c36f1482f608bfc0"
+            },
+            "stream_size": {
+              "a": 690015,
+              "b": 689415
+            },
+            "stream_sha256": {
+              "a": "3c782e1cdc8ff87ca8ade185c766a5ff096de6f2a5486d80d26249b4c5d2bd00",
+              "b": "6aeb7ae630e1f2006c59816287a8ea8422a8ca233f96c6b8c4bd42b9a620b01d"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "minuet",
+            "decoded_channels": 1,
+            "pcm_frames_a": 3200000,
+            "pcm_frames_b": 3200000,
+            "duration_equal": true,
+            "rms_a": 2195.963,
+            "rms_b": 2195.879,
+            "rms_diff": 54.833,
+            "silent": false,
+            "snr_db": 32.05,
+            "correlation": 0.99969,
+            "max_abs_diff": 750,
+            "bitrate_b_est": 82729.8
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "minuet",
+          "decoded_channels": 1,
+          "pcm_frames_a": 3200000,
+          "pcm_frames_b": 3200000,
+          "duration_equal": true,
+          "rms_a": 2195.963,
+          "rms_b": 2195.879,
+          "rms_diff": 54.833,
+          "silent": false,
+          "snr_db": 32.05,
+          "correlation": 0.99969,
+          "max_abs_diff": 750,
+          "bitrate_b_est": 82729.8
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2871,6 +4143,9 @@
       "manifest_settings_diff": null,
       "targets_a": 2,
       "targets_b": 2,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 692,
       "programs_b": 692,
       "programs_text_equal": 692,
@@ -2899,9 +4174,11 @@
       "targets_common": 2,
       "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [],
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 5395,
+      "elapsed_ms": 7639,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2917,7 +4194,7 @@
       "modelId_b": "hash:4ecbf13a98f7a9c8119ed9a419d1fc90e5a48d858fcad51d3ecd6390adb260ac",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 341,
+      "ysmp_ms": 164,
       "ysmp_files": 42,
       "ysmp_breakdown": {
         "models": 4,
@@ -2929,8 +4206,8 @@
         "controller": 2
       },
       "compile_ok": true,
-      "compile_ms": 4371,
-      "wall_ms": 4639,
+      "compile_ms": 5576,
+      "wall_ms": 6061,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2945,6 +4222,123 @@
       "image_multiset_hit": 13,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 11,
+      "sound_count_b": 11,
+      "sound_changed_count": 2,
+      "sound_diffs": [
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "fields": {
+            "first_page_sha256": {
+              "a": "16e899b836e741b43ffd8140cecc05533d1d9a5086b520cd1dadc7452edbc16d",
+              "b": "d4358b8c447d061475bd3972eb6587f2f29915fe8d3b5b8f826ef6acbd47187a"
+            },
+            "stream_size": {
+              "a": 599929,
+              "b": 596694
+            },
+            "stream_sha256": {
+              "a": "621886146b8de6f5f3627835569cd52c1ddb9ca3ccae4b78e4b14a6759c2c902",
+              "b": "620143b9053853de5e9d9489277174ec8f9b552c845ad15bf80e486ae1b91b56"
+            }
+          }
+        },
+        {
+          "name": "zufolo_impazzito",
+          "fields": {
+            "first_page_sha256": {
+              "a": "3b66a7a02f44c88f3b1746f86106848e79da6c6df6d51d8fa42c96e6ddb09d5a",
+              "b": "7055ba6323497136feaf9ca04b861ee63fb662ce82762c88170492a183a36a7d"
+            },
+            "stream_size": {
+              "a": 178231,
+              "b": 177028
+            },
+            "stream_sha256": {
+              "a": "b7c2945424c6b4b72f8ae893527ddd91981c500c839d255314f5e2da7457d694",
+              "b": "cd9218a96b028073917278e8759a9559b1bf87223bccf64f5d36663ab0f8c094"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "otoko_wa_tsurai_yo",
+            "decoded_channels": 1,
+            "pcm_frames_a": 2417053,
+            "pcm_frames_b": 2417053,
+            "duration_equal": true,
+            "rms_a": 2203.319,
+            "rms_b": 2203.856,
+            "rms_diff": 23.882,
+            "silent": false,
+            "snr_db": 39.3,
+            "correlation": 0.99994,
+            "max_abs_diff": 530,
+            "bitrate_b_est": 94797.5
+          },
+          {
+            "name": "zufolo_impazzito",
+            "decoded_channels": 1,
+            "pcm_frames_a": 736433,
+            "pcm_frames_b": 736433,
+            "duration_equal": true,
+            "rms_a": 7057.411,
+            "rms_b": 7047.966,
+            "rms_diff": 436.385,
+            "silent": false,
+            "snr_db": 24.18,
+            "correlation": 0.99809,
+            "max_abs_diff": 4183,
+            "bitrate_b_est": 92308.1
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "decoded_channels": 1,
+          "pcm_frames_a": 2417053,
+          "pcm_frames_b": 2417053,
+          "duration_equal": true,
+          "rms_a": 2203.319,
+          "rms_b": 2203.856,
+          "rms_diff": 23.882,
+          "silent": false,
+          "snr_db": 39.3,
+          "correlation": 0.99994,
+          "max_abs_diff": 530,
+          "bitrate_b_est": 94797.5
+        },
+        {
+          "name": "zufolo_impazzito",
+          "decoded_channels": 1,
+          "pcm_frames_a": 736433,
+          "pcm_frames_b": 736433,
+          "duration_equal": true,
+          "rms_a": 7057.411,
+          "rms_b": 7047.966,
+          "rms_diff": 436.385,
+          "silent": false,
+          "snr_db": 24.18,
+          "correlation": 0.99809,
+          "max_abs_diff": 4183,
+          "bitrate_b_est": 92308.1
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2955,6 +4349,9 @@
       "manifest_settings_diff": null,
       "targets_a": 3,
       "targets_b": 3,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1162,
       "programs_b": 1162,
       "programs_text_equal": 1162,
@@ -2983,9 +4380,11 @@
       "targets_common": 3,
       "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [],
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 7998,
+      "elapsed_ms": 11872,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -3001,7 +4400,7 @@
       "modelId_b": "hash:557402cfcfeeaaad8c8b02df5f67a7466d7075da85fa59c98dc8b2588719451a",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 279,
+      "ysmp_ms": 167,
       "ysmp_files": 30,
       "ysmp_breakdown": {
         "models": 3,
@@ -3013,8 +4412,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 4346,
-      "wall_ms": 4619,
+      "compile_ms": 5931,
+      "wall_ms": 6413,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -3029,6 +4428,170 @@
       "image_multiset_hit": 6,
       "image_diffs": [],
       "image_pixel_diffs": [],
+      "sounds_equal": false,
+      "sound_count_a": 8,
+      "sound_count_b": 8,
+      "sound_changed_count": 3,
+      "sound_diffs": [
+        {
+          "name": "car_run",
+          "fields": {
+            "first_page_sha256": {
+              "a": "95591630f629e9d30e5febe75495dd2a07f11ce09358f4823f3081b3f6cc9764",
+              "b": "abe3106571238054ca11f4d49bdd1afce4236e2565353f3c0162fe560f59540a"
+            },
+            "stream_size": {
+              "a": 58871,
+              "b": 57893
+            },
+            "stream_sha256": {
+              "a": "6026d1af2d10cdf9035d0346df5b71072e3c0e306a4caa4876966cb6ac76bfd3",
+              "b": "1e8bfc43d1f37eaa9c174ea218661a773fb3339d6dc631ca93abe5ef78a4dcf7"
+            }
+          }
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "fields": {
+            "first_page_sha256": {
+              "a": "16e899b836e741b43ffd8140cecc05533d1d9a5086b520cd1dadc7452edbc16d",
+              "b": "d4358b8c447d061475bd3972eb6587f2f29915fe8d3b5b8f826ef6acbd47187a"
+            },
+            "stream_size": {
+              "a": 599929,
+              "b": 596694
+            },
+            "stream_sha256": {
+              "a": "621886146b8de6f5f3627835569cd52c1ddb9ca3ccae4b78e4b14a6759c2c902",
+              "b": "620143b9053853de5e9d9489277174ec8f9b552c845ad15bf80e486ae1b91b56"
+            }
+          }
+        },
+        {
+          "name": "zufolo_impazzito",
+          "fields": {
+            "first_page_sha256": {
+              "a": "3b66a7a02f44c88f3b1746f86106848e79da6c6df6d51d8fa42c96e6ddb09d5a",
+              "b": "7055ba6323497136feaf9ca04b861ee63fb662ce82762c88170492a183a36a7d"
+            },
+            "stream_size": {
+              "a": 178231,
+              "b": 177028
+            },
+            "stream_sha256": {
+              "a": "b7c2945424c6b4b72f8ae893527ddd91981c500c839d255314f5e2da7457d694",
+              "b": "cd9218a96b028073917278e8759a9559b1bf87223bccf64f5d36663ab0f8c094"
+            }
+          }
+        }
+      ],
+      "audio_compat": {
+        "compatible": true,
+        "migration": true,
+        "reason": "opus_lossy_transcode",
+        "changed_sounds": [
+          {
+            "name": "car_run",
+            "decoded_channels": 1,
+            "pcm_frames_a": 320065,
+            "pcm_frames_b": 320065,
+            "duration_equal": true,
+            "rms_a": 2514.791,
+            "rms_b": 2515.471,
+            "rms_diff": 134.786,
+            "silent": false,
+            "snr_db": 25.42,
+            "correlation": 0.99856,
+            "max_abs_diff": 1333,
+            "bitrate_b_est": 69457.5
+          },
+          {
+            "name": "otoko_wa_tsurai_yo",
+            "decoded_channels": 1,
+            "pcm_frames_a": 2417053,
+            "pcm_frames_b": 2417053,
+            "duration_equal": true,
+            "rms_a": 2203.319,
+            "rms_b": 2203.856,
+            "rms_diff": 23.882,
+            "silent": false,
+            "snr_db": 39.3,
+            "correlation": 0.99994,
+            "max_abs_diff": 530,
+            "bitrate_b_est": 94797.5
+          },
+          {
+            "name": "zufolo_impazzito",
+            "decoded_channels": 1,
+            "pcm_frames_a": 736433,
+            "pcm_frames_b": 736433,
+            "duration_equal": true,
+            "rms_a": 7057.411,
+            "rms_b": 7047.966,
+            "rms_diff": 436.385,
+            "silent": false,
+            "snr_db": 24.18,
+            "correlation": 0.99809,
+            "max_abs_diff": 4183,
+            "bitrate_b_est": 92308.1
+          }
+        ],
+        "problems": [],
+        "rules": {
+          "same_name_set_and_metadata": true,
+          "ogg_opus_valid": true,
+          "decoded_duration_equal": true,
+          "min_snr_db": 15.0,
+          "min_correlation": 0.95
+        }
+      },
+      "audio_decode_diffs": [
+        {
+          "name": "car_run",
+          "decoded_channels": 1,
+          "pcm_frames_a": 320065,
+          "pcm_frames_b": 320065,
+          "duration_equal": true,
+          "rms_a": 2514.791,
+          "rms_b": 2515.471,
+          "rms_diff": 134.786,
+          "silent": false,
+          "snr_db": 25.42,
+          "correlation": 0.99856,
+          "max_abs_diff": 1333,
+          "bitrate_b_est": 69457.5
+        },
+        {
+          "name": "otoko_wa_tsurai_yo",
+          "decoded_channels": 1,
+          "pcm_frames_a": 2417053,
+          "pcm_frames_b": 2417053,
+          "duration_equal": true,
+          "rms_a": 2203.319,
+          "rms_b": 2203.856,
+          "rms_diff": 23.882,
+          "silent": false,
+          "snr_db": 39.3,
+          "correlation": 0.99994,
+          "max_abs_diff": 530,
+          "bitrate_b_est": 94797.5
+        },
+        {
+          "name": "zufolo_impazzito",
+          "decoded_channels": 1,
+          "pcm_frames_a": 736433,
+          "pcm_frames_b": 736433,
+          "duration_equal": true,
+          "rms_a": 7057.411,
+          "rms_b": 7047.966,
+          "rms_diff": 436.385,
+          "silent": false,
+          "snr_db": 24.18,
+          "correlation": 0.99809,
+          "max_abs_diff": 4183,
+          "bitrate_b_est": 92308.1
+        }
+      ],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -3039,6 +4602,9 @@
       "manifest_settings_diff": null,
       "targets_a": 2,
       "targets_b": 2,
+      "legacy_source_programs": 0,
+      "compat_semantic_equal": null,
+      "legacy_compat": null,
       "programs_a": 1435,
       "programs_b": 1435,
       "programs_text_equal": 1435,
@@ -3067,9 +4633,11 @@
       "targets_common": 2,
       "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [],
+      "drift_categories": [
+        "audio"
+      ],
       "error": null,
-      "elapsed_ms": 7522,
+      "elapsed_ms": 11763,
       "physics_keys_a": [],
       "physics_keys_b": []
     }
@@ -3078,7 +4646,7 @@
     "ysmp_ok": 34,
     "compile_ok": 34,
     "overall_semantic_equal": 34,
-    "strict_semantic_equal": 18,
+    "strict_semantic_equal": 17,
     "programs_a": 34431,
     "programs_b": 34431,
     "programs_text_equal": 34431,
@@ -3103,8 +4671,18 @@
     "models": 34,
     "roundtrip_completed": 34,
     "full_semantic_parity": 34,
-    "strict_full_semantic_parity": 18,
-    "normalization_recovered": 16
+    "strict_full_semantic_parity": 17,
+    "normalization_recovered": 17,
+    "drift_audio": 9,
+    "audio_models": 11,
+    "sound_tracks": 54,
+    "sound_changed": 20,
+    "audio_models_opus_migrated": 9,
+    "audio_decoded_duration_equal": 20,
+    "audio_decode_checked": 20,
+    "audio_min_snr_db": 24.18,
+    "audio_min_correlation": 0.99809,
+    "audio_models_byte_equal": 2
   },
   "by_group": {
     "cases": {
@@ -3157,7 +4735,7 @@
       "manifest_stats_equal": 22,
       "manifest_settings_equal": 22,
       "chunk_count_equal": 22,
-      "strict_semantic_equal": 6
+      "strict_semantic_equal": 5
     }
   }
 }

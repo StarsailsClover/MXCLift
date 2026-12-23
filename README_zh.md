@@ -72,6 +72,7 @@
 - 4 个真 `.mxc` 进 `ysm/model/`：`YSM Catalog Scan` 全部发现但拒收 —— `java.io.IOException: Direct model container has no embedded preview`。补上 `properties.thumbnail` 得到 `preview_case.mxc`，已通过本地 admission 与 Windows 实机 Catalog Scan（已写入 `catalog.sqlite`；4 个对照组仍被拒）。随后在 `PlayerModelScreen` 中选中该模型并进入真实玩家渲染链：点击后立即加载 17 个 `generated/v5/*` AOT 类，约 45 分钟后 `CustomPlayerRenderer.renderReplacement=80100`、`AnimatableEntity.updatePose=80100`、`EntityExpressionRuntime.animationPassProjected=231912`，Render thread jstack 堆栈为 `renderReplacement -> updatePose -> tickAnimationNow -> animationPassProjected -> AnimationProcessor.tickAnimation`。边界：窗口截图仍停在选择界面（前台被宿主终端占用）、且该克隆模型外观与 Default 相同，故验证依赖运行时计数/日志/堆栈而非可区分截图。
 - **roundtrip 全闭环（`roundtrip_case` v2）**：从真实 `default.mxc` 出发 → YSMParser 0.4.1 还原 44 文件 YSM 源工程 → `textures/default.png` + `textures/blue.png` 全不透明像素改为亮 lime 渐变（保留 alpha）、生成 256×256 `avatar/roundtrip.png`，并重写 `ysm.json` + `lang/en_us.json` + `lang/zh_cn.json` 为 `RoundtripCase` / 自定义 tips → 官方无头 `MxcCompile` 重打包为 `samples/mxc-cases/roundtrip_case.mxc`（`diagnostics=0`、`ms=2394`、387,789 B、modelId `hash:061daba6...bbc68`、`thumbnail_source=1`、29 chunks）。本地 admission 判定 `ADMITTED`；Windows `ysm-trace-1201` Catalog 变为 `sources=29` / `directories=3`（旧缓存保留），收录 `models/roundtrip_case.mxc` 及 v2 目录 blob 7,307 B（`YSGP2 ... RoundtripCase ... thumb-button`），旧 4 个无 preview 对照仍被拒且 `roundtrip_case` 无错误行。在 `New World` 的 `PlayerModelScreen` 搜索 `roundtrip` 得到 1 张亮绿色缩略图卡片；普通 tooltip 显示 `RoundtripCase` + `YSMParser 0.4.1 restored project, recolored and repacked via MxcCompile`，Shift tooltip 追加 `File: local:roundtrip_case.mxc` 与匹配 Hash；点击后 `selectModel=1`、`CurrentSelection.<init>=2`，Esc 回世界后左上角 HUD 模型与第一人称手臂均为亮 lime 绿色（`screenshots/runtime/roundtrip_case_world.png`，自然夜晚、未改世界时间）。运行时证据：选择窗口新增 17 个 `generated/v5/*` AOT 类加载，`CustomPlayerRenderer.renderReplacement=12071`、`AnimatableEntity.updatePose=12071`、`EntityExpressionRuntime.animationPassProjected=33721`，Render thread jstack 采到 `AnimationParallelTicker.renderWorld`（未恰好采到 `renderReplacement` / 活跃 YSM Worker 栈，调用量由计数证明）。v1 的界面边界（lang 翻译覆盖导致显示 `Default`）已在 v2 修复并由实机确认。
 
+<!-- GitHub@StarsailsClover -->
 ### 2.5 34 模型 `.mxc` roundtrip 保真度矩阵
 
 第二轮回归在全部 **34 个唯一 `.mxc` 样本**（default + wine_fox 22 + misc 4 + cases 7）上跑通 **原始 `.mxc`（A）→ YSMParser 0.4.1 还原 → `MxcCompile` 重打包（B）** 闭环。独立解码 A/B 后逐个渲染目标对账：容器/chunk 布局、图片 chunk/缩略图、manifest 元数据/目标/纹理层/统计与完整 `info.settings`（按钮 `config_forms` 读写/标签程序、extra animation、分类、GUI 图）、骨骼、cube 角点+UV 语义签名、有效 Semaweave 程序、动画、controller、physics、user_functions。
@@ -80,16 +81,18 @@
 |---|---:|
 | 还原 → 重打包 → 解码 | **34 / 34** |
 | `MxcCompile` 干净重编译（`diagnostics=0`） | **34 / 34**（应用本地 YSMParser radio-value + physics-restore + WEBP-avatar 修复后） |
-| 严格逐项语义一致（原始槽位/原始动画结构） | **18 / 34** |
+| 严格逐项语义一致（原始槽位/原始动画结构/原始音频流） | **17 / 34** |
 | 归一化语义一致（折叠空 instruction 占位程序） | **34 / 34** |
 | 程序槽位 A → B / 剔除空占位后的有效程序 | **34,823 → 34,431** / **34,431 → 34,431** |
 | 有效程序反编译文本 / S-expr / bytecode 一致 | 各 **34,431 / 34,431** |
 | 空 instruction 占位程序（`format=1`、bytecode `01 04`，解码为 `(unset)`） | **392 → 0**（16 个 wine_fox 模型，语义中性） |
 | 骨骼一致 / cube 语义一致（角点+UV，容差 `1e-3`，忽略顶点序） | **6,665 / 6,665** / **29,517 / 29,517** |
 | Manifest `info.settings` 一致 | **34 / 34**（含 `config_forms` 读/写/标签程序） |
-| 其余未完全一致 | **无**（34/34 通过归一化语义对账；16 个 wine_fox 模型仅存在空 instruction 占位程序差异） |
+| 音频 Ogg/Opus 流（`SoundProto`） | **11** 个模型共 **54** 条；**34 / 54** 逐字节一致，**20 / 54**（9 个模型）经 MxcCompile 有损 Opus 转码后兼容 |
+| 转码音频 PCM 校验 | 解码帧数 **20 / 20** 一致；min SNR **24.18 dB**、min corr **0.99809**；YSMParser 还原的 `sounds/*.ogg` 与 A 逐字节一致 |
+| 其余未完全一致 | **无**（34/34 通过归一化语义对账；严格差异仅来自被去除的空 instruction 占位程序和预期的 MxcCompile Opus 有损转码） |
 
-> YSMParser 会去掉 392 个空 `(unset)` 的 instruction keyframe 占位程序，`MxcCompile` 重打包时写回紧凑序列；有效程序序列、动画、几何与 manifest 仍保持一致。本地 YSMParser 0.4.1 radio-value 修复（[`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)）把 action-only radio `config_forms` 的 `value` 从错误默认值 `"0"` 改回 `""`，消除 `wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 并恢复其 `return;` 写程序。physics 还原修复（[`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)）把 `Player ModelData.physics` 导出为 `physics/main.json` + `files.player.physics`；`physics_case_snap4` 由本地 snap4 raw 编译子集（`work/harness/snap4_compiler.py`，因公开 snap2 jar 不写 `physics`）重打包，其 physics 模型、3 个 physics source 程序与全部 1,391 个 player 程序均与 A 一致。WEBP 头像修复（[`work/harness/patches/ysmp-webp-avatar.patch`](work/harness/patches/ysmp-webp-avatar.patch)）让 `avatar/` 下的 WEBP 图片保留原始字节并以 `.webp` 写出，避免还原成 PNG 后被 MxcCompile 重编码为 AVIF；3 个受影响模型（`wine_fox_13_matured`、`wine_fox_21_saint`、`wine_fox_22_elf`）的图片 chunk 现已逐字节一致。逐模型表与漂移明细见 [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md)，机器可读汇总见 [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json)。
+> YSMParser 会去掉 392 个空 `(unset)` 的 instruction keyframe 占位程序，`MxcCompile` 重打包时写回紧凑序列；有效程序序列、动画、几何与 manifest 仍保持一致。本地 YSMParser 0.4.1 radio-value 修复（[`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)）把 action-only radio `config_forms` 的 `value` 从错误默认值 `"0"` 改回 `""`，消除 `wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 并恢复其 `return;` 写程序。physics 还原修复（[`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)）把 `Player ModelData.physics` 导出为 `physics/main.json` + `files.player.physics`；`physics_case_snap4` 由本地 snap4 raw 编译子集（`work/harness/snap4_compiler.py`，因公开 snap2 jar 不写 `physics`）重打包，其 physics 模型、3 个 physics source 程序与全部 1,391 个 player 程序均与 A 一致。WEBP 头像修复（[`work/harness/patches/ysmp-webp-avatar.patch`](work/harness/patches/ysmp-webp-avatar.patch)）让 `avatar/` 下的 WEBP 图片保留原始字节并以 `.webp` 写出，避免还原成 PNG 后被 MxcCompile 重编码为 AVIF；3 个受影响模型（`wine_fox_13_matured`、`wine_fox_21_saint`、`wine_fox_22_elf`）的图片 chunk 现已逐字节一致。音频对账按 `SoundProto.first_page + 有序 chunk_ids` 重组 Ogg 流并校验页结构/EOS，字节变化时用 `ffmpeg` 解码 PCM 对比；MxcCompile 保留低码率 Opus 字节，对高码率音轨改用更小的有损转码候选（目标约 70 kbps），只有同名同序、metadata 一致、PCM 帧数一致且 SNR ≥ 15 dB、corr ≥ 0.95 才判定为兼容迁移。逐模型表与漂移明细见 [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md)，机器可读汇总见 [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json)。
 
 ## 3 仓库地图
 
@@ -166,9 +169,11 @@ python3 work/harness/snap4_compiler.py        # 可选显式构建；matrix 会�
 python3 work/harness/roundtrip_matrix.py run
 python3 work/harness/roundtrip_matrix.py summary
 
-# 2c) 外部真实作者 .mxc 验证（manifest 只记录 URL/SHA-256/许可，临时下载默认自动清理）
+# 2c) 外部验证：Tier A 作者真实 .mxc + Tier B 社区源工程经官方 MxcCompile 烘焙
+#     （manifest 只记录 URL/SHA-256/许可，临时下载与烘焙产物默认自动清理）
 python3 work/harness/external_matrix.py
 python3 work/harness/external_matrix.py --name sekka_ysm_q --out work/harness/external-check
+python3 work/harness/external_matrix.py --name hikari_zero --name megu --out work/harness/external-check-tier-b
 # 也可直接验证任意本地 .mxc：roundtrip_matrix.py run --sample /path/to/model.mxc --out ...
 
 # 3) 复杂用例解码验证（含 roundtrip_case 的 admission 与 Windows 证据检查）

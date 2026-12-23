@@ -78,17 +78,19 @@ A second regression closes the **original `.mxc` (A) → YSMParser 0.4.1 restore
 |---|---:|
 | Restored → repacked → decoded | **34 / 34** |
 | Clean `MxcCompile` (`diagnostics=0`) | **34 / 34** (after the local YSMParser radio-value + physics-restore + WEBP-avatar fixes) |
-| Strict semantic parity (raw slots / raw animation layout) | **18 / 34** |
+| Strict semantic parity (raw slots / raw animation layout / raw audio streams) | **17 / 34** |
 | Normalized semantic parity (empty instruction placeholders collapsed) | **34 / 34** |
 | Program slots A → B / effective programs after stripping placeholders | **34,823 → 34,431** / **34,431 → 34,431** |
 | Effective programs with equal decompiled text / S-expr / bytecode | **34,431 / 34,431** each |
 | Empty instruction placeholders (`format=1`, bytecode `01 04`, decoded `(unset)`) | **392 → 0** (16 wine_fox models; semantically neutral) |
 | Bones equal / cube semantic hits (corner + UV, tolerance `1e-3`, order-insensitive) | **6,665 / 6,665** / **29,517 / 29,517** |
 | Manifest `info.settings` equal | **34 / 34** (includes `config_forms` read/write/label programs) |
-| Remaining non-parity | **none** (all 34 models pass normalized semantic parity; 16 wine_fox models differ only by stripped empty instruction placeholders) |
+| Audio Ogg/Opus streams `SoundProto` | **54** tracks in **11** models; **34 / 54** byte-identical, **20 / 54** (9 models) compatible after MxcCompile lossy Opus transcode |
+| Audio PCM validation after transcode | **20 / 20** equal decoded frame count; min SNR **24.18 dB**, min corr **0.99809**; YSMParser restored `sounds/*.ogg` byte-identical to A |
+| Remaining non-parity | **none** after normalized semantic parity (strict failures are stripped empty placeholders + expected MxcCompile Opus lossy transcode) |
 
 <!-- Gi t   H u   b@St a r s  a   i   l   s   C   lo  v e  r -->
-> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. The local YSMParser 0.4.1 radio-value fix ([`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)) emits `value: ""` for action-only radio `config_forms` instead of `"0"`, eliminating `wine_fox_08_sta`'s 2 `MOLANG_SYNTAX_DEGRADED` diagnostics and restoring its `return;` write program. The physics-restore fix ([`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)) exports `Player ModelData.physics` to `physics/main.json` + `files.player.physics`; `physics_case_snap4` is repacked by the local snap4 raw compiler subset (`work/harness/snap4_compiler.py`, because the public snap2 jar does not serialise `physics`) and its physics model, 3 physics source programs and all 1,391 player programs are identical to A. The WEBP-avatar fix ([`work/harness/patches/ysmp-webp-avatar.patch`](work/harness/patches/ysmp-webp-avatar.patch)) keeps author avatars in their original WEBP bytes instead of decoding them to PNG, so MxcCompile no longer re-encodes them to AVIF; the 3 affected models (`wine_fox_13_matured`, `wine_fox_21_saint`, `wine_fox_22_elf`) now have byte-identical image chunks. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
+> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. The local YSMParser 0.4.1 radio-value fix ([`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)) emits `value: ""` for action-only radio `config_forms` instead of `"0"`, eliminating `wine_fox_08_sta`'s 2 `MOLANG_SYNTAX_DEGRADED` diagnostics and restoring its `return;` write program. The physics-restore fix ([`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)) exports `Player ModelData.physics` to `physics/main.json` + `files.player.physics`; `physics_case_snap4` is repacked by the local snap4 raw compiler subset (`work/harness/snap4_compiler.py`, because the public snap2 jar does not serialise `physics`) and its physics model, 3 physics source programs and all 1,391 player programs are identical to A. The WEBP-avatar fix ([`work/harness/patches/ysmp-webp-avatar.patch`](work/harness/patches/ysmp-webp-avatar.patch)) keeps author avatars in their original WEBP bytes instead of decoding them to PNG, so MxcCompile no longer re-encodes them to AVIF; the 3 affected models (`wine_fox_13_matured`, `wine_fox_21_saint`, `wine_fox_22_elf`) now have byte-identical image chunks. The audio audit reconstructs each Ogg/Opus stream from `SoundProto.first_page + ordered chunk_ids`, validates Ogg pages/EOS, and decodes changed streams with `ffmpeg`; MxcCompile keeps low-bitrate Opus bytes intact and replaces higher-bitrate tracks with a smaller lossy transcode candidate (target ~70 kbps), which passes only with equal names/metadata, equal decoded frame count, SNR >= 15 dB and correlation >= 0.95. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
 
 <!-- GitH  u   b@   Star  s a   ilsCl o ve   r -->
 
@@ -168,9 +170,11 @@ python3 work/harness/snap4_compiler.py        # optional explicit build; matrix 
 python3 work/harness/roundtrip_matrix.py run
 python3 work/harness/roundtrip_matrix.py summary
 
-# 2c) External real-author .mxc validation (URL/SHA-256/license manifest; temp downloads cleaned automatically)
+# 2c) External validation: Tier A author-exported .mxc + Tier B community source baked with official MxcCompile
+#     (URL/SHA-256/license manifest; temp downloads and baked binaries cleaned automatically)
 python3 work/harness/external_matrix.py
 python3 work/harness/external_matrix.py --name sekka_ysm_q --out work/harness/external-check
+python3 work/harness/external_matrix.py --name hikari_zero --name megu --out work/harness/external-check-tier-b
 # or validate an arbitrary local .mxc: roundtrip_matrix.py run --sample /path/to/model.mxc --out ...
 
 # 3) Complex cases: decode verification (includes roundtrip_case admission / Windows evidence checks)

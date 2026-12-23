@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 462,
+    "ms": 406,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_08_sta/wine_fox_08_sta",
     "project_name": "wine_fox_08_sta",
     "ysm_json_metadata_name": "§6斯塔·柏",
@@ -22,14 +22,14 @@
       "controller": 1
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_08_sta.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  18 files: models 2, animations 7, textures 1, sounds 1, controller 1, avatar 3, lang 2\n  Time      0.45s\n  Speed     2.2 files/s, 2.86 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_08_sta\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-525k1kf9\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_08_sta\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_08_sta.mxc  v4    1.29 MB    0.42s\n        parse 0.32s | export 0.09s | container 0.1.2-unstable, schema mixel/character, 25 chunks\n        18 files: models 2, animations 7, textures 1, sounds 1, controller 1, avatar 3, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  18 files: models 2, animations 7, textures 1, sounds 1, controller 1, avatar 3, lang 2\n  Time      0.39s\n  Speed     2.5 files/s, 3.28 MB/s\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_08_sta\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     work/harness/roundtrip-matrix/rt-in-gy_9crlj\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_08_sta\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_08_sta.mxc  v4    1.29 MB    0.39s\n        parse 0.37s | export 0.02s | container 0.1.2-unstable, schema mixel/character, 25 chunks\n        18 files: models 2, animations 7, textures 1, sounds 1, controller 1, avatar 3, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 3356,
-    "compiler_ms": 3052,
+    "wall_ms": 3930,
+    "compiler_ms": 3459,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:0a95407e10b4f48a842eaf06e4ab952c371fd63d9ea0be2a17c4cf5020648808",
@@ -39,7 +39,7 @@
     "sha256": "0b59afafc93445292eb17802cf60fee5a84d35c9de2455481caa43259efb7f22",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_08_sta.compile.log",
     "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
-    "stdout_tail": "[18:15:20] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:0a95407e10b4f48a842eaf06e4ab952c371fd63d9ea0be2a17c4cf5020648808\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_08_sta_stage/3e8f5a54307dae1c87d44297a5141e086650429534558ace9236c67e53697c6b.mxc\ndiagnostics=0\nms=3052\n",
+    "stdout_tail": "[22:30:46] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:0a95407e10b4f48a842eaf06e4ab952c371fd63d9ea0be2a17c4cf5020648808\nstaged=work/harness/roundtrip-matrix/recompiled/_wine_fox_08_sta_stage/3e8f5a54307dae1c87d44297a5141e086650429534558ace9236c67e53697c6b.mxc\ndiagnostics=0\nms=3459\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -50,6 +50,7 @@
     "verification_ok": true,
     "chunk_count": 25,
     "programs": 871,
+    "legacy_source_programs": 0,
     "targets": [
       "player"
     ]
@@ -62,6 +63,7 @@
     "verification_ok": true,
     "chunk_count": 25,
     "programs": 871,
+    "legacy_source_programs": 0,
     "targets": [
       "player"
     ]
@@ -98,6 +100,76 @@
       "thumbnails_equal": true,
       "thumbnail_source_a": null,
       "thumbnail_source_b": null,
+      "sound_count_a": 1,
+      "sound_count_b": 1,
+      "sounds_equal": true,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "sounds_b": [
+        {
+          "name": "A Cup Of Liber-Tea",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 4016128,
+          "first_page_size": 47,
+          "first_page_sha256": "2eab234cabeab834c2de62740563bbf473ab61423102655666668d7d38ccf69d",
+          "chunk_ids": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "chunk_count": 17,
+          "chunk_sizes": [
+            43560,
+            42219,
+            43158,
+            42576,
+            42281,
+            41219,
+            40790,
+            41404,
+            41607,
+            43371,
+            43680,
+            43333,
+            43457,
+            42270,
+            42582,
+            42222,
+            16904
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 696680,
+          "stream_sha256": "0168cbfbf18d4e913aa2dc47df6073d0fcc93a1b05f5d568149a578640297f6e",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 19,
+          "ogg_error": null
+        }
+      ],
+      "sound_names_a": [
+        "A Cup Of Liber-Tea"
+      ],
+      "sound_names_b": [
+        "A Cup Of Liber-Tea"
+      ],
       "modelId_a": "hash:9d2674fc84d815d5805658a543772a6e4ab47b7d996241a359600acf0d8efd60",
       "modelId_b": "hash:0a95407e10b4f48a842eaf06e4ab952c371fd63d9ea0be2a17c4cf5020648808",
       "containerId_a": "7a05334aa7612e557b460263171645a0d6caff3ce3d45f5760f830ddbc1d973d",
@@ -345,9 +417,18 @@
     "raw_all_equal": true
   },
   "image_pixel_diffs": [],
+  "audio_decode_diffs": [],
+  "audio_compat": {
+    "compatible": true,
+    "migration": false,
+    "reason": "byte_equal",
+    "changed_sounds": []
+  },
   "error": null,
-  "elapsed_ms": 11414,
+  "elapsed_ms": 12490,
   "drift_categories": [],
+  "legacy_compat": null,
+  "compat_semantic_equal": null,
   "overall_semantic_equal": true,
   "strict_semantic_equal": true
 }

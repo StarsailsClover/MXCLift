@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 160,
+    "ms": 104,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_07_jk/wine_fox_07_jk",
     "project_name": "wine_fox_07_jk",
     "ysm_json_metadata_name": "Wine Fox（酒狐）",
@@ -22,24 +22,24 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_07_jk.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  16 files: models 2, animations 5, textures 1, sounds 1, avatar 4, lang 2\n  Time      0.15s\n  Speed     6.6 files/s, 5.26 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_07_jk\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-wgaiz9l2\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_07_jk\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_07_jk.mxc  v4     811 KB    0.14s\n        parse 0.06s | export 0.07s | container 0.1.2-unstable, schema mixel/character, 23 chunks\n        16 files: models 2, animations 5, textures 1, sounds 1, avatar 4, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  16 files: models 2, animations 5, textures 1, sounds 1, avatar 4, lang 2\n  Time      0.09s\n  Speed     10.9 files/s, 8.62 MB/s\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_07_jk\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     work/harness/roundtrip-matrix/rt-in-2zryfjnb\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_07_jk\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_07_jk.mxc  v4     811 KB    0.07s\n        parse 0.06s | export 0.01s | container 0.1.2-unstable, schema mixel/character, 23 chunks\n        16 files: models 2, animations 5, textures 1, sounds 1, avatar 4, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 3187,
-    "compiler_ms": 2885,
+    "wall_ms": 3563,
+    "compiler_ms": 3094,
     "diagnostics": 0,
     "diag_messages": [],
-    "modelId": "hash:f86cf98cf9a86735fc3f19f07c370b17bb76e611c94bed7f8ce7b1b8ec3b13f1",
-    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_07_jk_stage/42f4ce923d2777943916242f2376d00869b838440d37dc88bef5c6b6865ee28b.mxc",
+    "modelId": "hash:981e7a7efb2919d4fc2ec5ef9393126f6b0d77e2d8d46eaa0cf764da38789272",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_07_jk_stage/88bdfc8700a192af8ef5645c23d5d576d645c02e749bd5d8c7790db30a24ffd9.mxc",
     "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_07_jk.mxc",
     "size": 831757,
-    "sha256": "2555333f5e807e142c49a1e9b4b2eaad3b545e96a611f1802ad39577d0f630ec",
+    "sha256": "ff3424033ad242eb33794ee1b1954af0f868365c6ee135e44047d16bac35f8e2",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_07_jk.compile.log",
     "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
-    "stdout_tail": "[18:15:16] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:f86cf98cf9a86735fc3f19f07c370b17bb76e611c94bed7f8ce7b1b8ec3b13f1\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_07_jk_stage/42f4ce923d2777943916242f2376d00869b838440d37dc88bef5c6b6865ee28b.mxc\ndiagnostics=0\nms=2885\n",
+    "stdout_tail": "[22:30:39] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:981e7a7efb2919d4fc2ec5ef9393126f6b0d77e2d8d46eaa0cf764da38789272\nstaged=work/harness/roundtrip-matrix/recompiled/_wine_fox_07_jk_stage/88bdfc8700a192af8ef5645c23d5d576d645c02e749bd5d8c7790db30a24ffd9.mxc\ndiagnostics=0\nms=3094\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -50,18 +50,20 @@
     "verification_ok": true,
     "chunk_count": 23,
     "programs": 797,
+    "legacy_source_programs": 0,
     "targets": [
       "player"
     ]
   },
   "b": {
     "size": 831757,
-    "sha256": "2555333f5e807e142c49a1e9b4b2eaad3b545e96a611f1802ad39577d0f630ec",
-    "modelId": "hash:f86cf98cf9a86735fc3f19f07c370b17bb76e611c94bed7f8ce7b1b8ec3b13f1",
-    "containerId": "12c0bff61f227a1bc48c7f4a671d9d35fc3e3ff4c20a5acbec146af243112845",
+    "sha256": "ff3424033ad242eb33794ee1b1954af0f868365c6ee135e44047d16bac35f8e2",
+    "modelId": "hash:981e7a7efb2919d4fc2ec5ef9393126f6b0d77e2d8d46eaa0cf764da38789272",
+    "containerId": "e2e0328fcf3abe1f8b47b5d565ded985dbd876de1bd3a0b4c6dd257cb467a211",
     "verification_ok": true,
     "chunk_count": 23,
     "programs": 783,
+    "legacy_source_programs": 0,
     "targets": [
       "player"
     ]
@@ -98,10 +100,92 @@
       "thumbnails_equal": true,
       "thumbnail_source_a": null,
       "thumbnail_source_b": null,
+      "sound_count_a": 1,
+      "sound_count_b": 1,
+      "sounds_equal": false,
+      "sound_changed_count": 1,
+      "sound_diffs": [
+        {
+          "name": "minuet",
+          "fields": {
+            "first_page_sha256": {
+              "a": "43c217bde7a04cd4314ffd26e77efdd99ed73853058a7f0639ae14fe4d35f9c0",
+              "b": "934bcc9151003a420db383d760b2562334efd15a0c66a992c36f1482f608bfc0"
+            },
+            "stream_size": {
+              "a": 690015,
+              "b": 689415
+            },
+            "stream_sha256": {
+              "a": "3c782e1cdc8ff87ca8ade185c766a5ff096de6f2a5486d80d26249b4c5d2bd00",
+              "b": "6aeb7ae630e1f2006c59816287a8ea8422a8ca233f96c6b8c4bd42b9a620b01d"
+            }
+          }
+        }
+      ],
+      "sounds_b": [
+        {
+          "name": "minuet",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 3200000,
+          "first_page_size": 47,
+          "first_page_sha256": "934bcc9151003a420db383d760b2562334efd15a0c66a992c36f1482f608bfc0",
+          "chunk_ids": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "chunk_count": 14,
+          "chunk_sizes": [
+            48011,
+            51049,
+            49453,
+            49261,
+            49626,
+            49313,
+            47354,
+            51340,
+            49665,
+            49769,
+            50073,
+            50118,
+            49916,
+            44420
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 689415,
+          "stream_sha256": "6aeb7ae630e1f2006c59816287a8ea8422a8ca233f96c6b8c4bd42b9a620b01d",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 17,
+          "ogg_error": null
+        }
+      ],
+      "sound_names_a": [
+        "minuet"
+      ],
+      "sound_names_b": [
+        "minuet"
+      ],
       "modelId_a": "hash:346b6d2d7c31c3ef9a1df9bb92545a04258ae0bb0d0d6e5399fbec0d80ccc68b",
-      "modelId_b": "hash:f86cf98cf9a86735fc3f19f07c370b17bb76e611c94bed7f8ce7b1b8ec3b13f1",
+      "modelId_b": "hash:981e7a7efb2919d4fc2ec5ef9393126f6b0d77e2d8d46eaa0cf764da38789272",
       "containerId_a": "15d89e12b37fa0d1b530c37616a3d5a81ec1998dcfc808d52043f14dd2adbdcd",
-      "containerId_b": "12c0bff61f227a1bc48c7f4a671d9d35fc3e3ff4c20a5acbec146af243112845",
+      "containerId_b": "e2e0328fcf3abe1f8b47b5d565ded985dbd876de1bd3a0b4c6dd257cb467a211",
       "modelId_changed": true,
       "containerId_changed": true,
       "summary_a": "Wine Fox（酒狐）",
@@ -472,9 +556,60 @@
     "raw_all_equal": false
   },
   "image_pixel_diffs": [],
+  "audio_decode_diffs": [
+    {
+      "name": "minuet",
+      "decoded_channels": 1,
+      "pcm_frames_a": 3200000,
+      "pcm_frames_b": 3200000,
+      "duration_equal": true,
+      "rms_a": 2195.963,
+      "rms_b": 2195.879,
+      "rms_diff": 54.833,
+      "silent": false,
+      "snr_db": 32.05,
+      "correlation": 0.99969,
+      "max_abs_diff": 750,
+      "bitrate_b_est": 82729.8
+    }
+  ],
+  "audio_compat": {
+    "compatible": true,
+    "migration": true,
+    "reason": "opus_lossy_transcode",
+    "changed_sounds": [
+      {
+        "name": "minuet",
+        "decoded_channels": 1,
+        "pcm_frames_a": 3200000,
+        "pcm_frames_b": 3200000,
+        "duration_equal": true,
+        "rms_a": 2195.963,
+        "rms_b": 2195.879,
+        "rms_diff": 54.833,
+        "silent": false,
+        "snr_db": 32.05,
+        "correlation": 0.99969,
+        "max_abs_diff": 750,
+        "bitrate_b_est": 82729.8
+      }
+    ],
+    "problems": [],
+    "rules": {
+      "same_name_set_and_metadata": true,
+      "ogg_opus_valid": true,
+      "decoded_duration_equal": true,
+      "min_snr_db": 15.0,
+      "min_correlation": 0.95
+    }
+  },
   "error": null,
-  "elapsed_ms": 4536,
-  "drift_categories": [],
+  "elapsed_ms": 6245,
+  "drift_categories": [
+    "audio"
+  ],
+  "legacy_compat": null,
+  "compat_semantic_equal": null,
   "overall_semantic_equal": true,
   "strict_semantic_equal": false
 }

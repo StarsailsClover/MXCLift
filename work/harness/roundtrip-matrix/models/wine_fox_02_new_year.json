@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 130,
+    "ms": 72,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_02_new_year/wine_fox_02_new_year",
     "project_name": "wine_fox_02_new_year",
     "ysm_json_metadata_name": "New Year Wine Fox（新春酒狐）",
@@ -22,14 +22,14 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_02_new_year.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  12 files: models 2, animations 4, textures 1, avatar 2, lang 2\n  Time      0.12s\n  Speed     8.3 files/s, 989 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_02_new_year\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-u70kxe2c\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_02_new_year\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_02_new_year.mxc  v4     119 KB    0.10s\n        parse 0.04s | export 0.05s | container 0.1.2-unstable, schema mixel/character, 7 chunks\n        12 files: models 2, animations 4, textures 1, avatar 2, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  12 files: models 2, animations 4, textures 1, avatar 2, lang 2\n  Time      0.06s\n  Speed     16.4 files/s, 1.91 MB/s\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_02_new_year\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     work/harness/roundtrip-matrix/rt-in-11ypp8is\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_02_new_year\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_02_new_year.mxc  v4     119 KB    0.05s\n        parse 0.04s | export 0.00s | container 0.1.2-unstable, schema mixel/character, 7 chunks\n        12 files: models 2, animations 4, textures 1, avatar 2, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 1932,
-    "compiler_ms": 1632,
+    "wall_ms": 2616,
+    "compiler_ms": 2159,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:52c1defde3757937f69eb8606e7fb62bcd4bd2ff30a17c0925fe7ba5792d64dc",
@@ -39,7 +39,7 @@
     "sha256": "f195981c2d6071e2a1b08573d14e05aca9195bdc194b240706ca719fea2aefc1",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_02_new_year.compile.log",
     "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
-    "stdout_tail": "[18:14:57] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:52c1defde3757937f69eb8606e7fb62bcd4bd2ff30a17c0925fe7ba5792d64dc\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_02_new_year_stage/dc083e1462340ae99a1e8aff86a6846216a5416c8b13cfa6d8ce6b389d16825d.mxc\ndiagnostics=0\nms=1632\n",
+    "stdout_tail": "[22:30:17] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:52c1defde3757937f69eb8606e7fb62bcd4bd2ff30a17c0925fe7ba5792d64dc\nstaged=work/harness/roundtrip-matrix/recompiled/_wine_fox_02_new_year_stage/dc083e1462340ae99a1e8aff86a6846216a5416c8b13cfa6d8ce6b389d16825d.mxc\ndiagnostics=0\nms=2159\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -50,6 +50,7 @@
     "verification_ok": true,
     "chunk_count": 7,
     "programs": 786,
+    "legacy_source_programs": 0,
     "targets": [
       "player"
     ]
@@ -62,6 +63,7 @@
     "verification_ok": true,
     "chunk_count": 7,
     "programs": 772,
+    "legacy_source_programs": 0,
     "targets": [
       "player"
     ]
@@ -98,6 +100,14 @@
       "thumbnails_equal": true,
       "thumbnail_source_a": null,
       "thumbnail_source_b": null,
+      "sound_count_a": 0,
+      "sound_count_b": 0,
+      "sounds_equal": true,
+      "sound_changed_count": 0,
+      "sound_diffs": [],
+      "sounds_b": [],
+      "sound_names_a": [],
+      "sound_names_b": [],
       "modelId_a": "hash:1abad85310e7cc12b19bb0652a5424877b619d6ae5bc388910e1dfe7ae90aa36",
       "modelId_b": "hash:52c1defde3757937f69eb8606e7fb62bcd4bd2ff30a17c0925fe7ba5792d64dc",
       "containerId_a": "472c90560d87460ef914ee23dd8256f5a81aa95bcc68178b511b772b2a08afeb",
@@ -470,9 +480,18 @@
     "raw_all_equal": false
   },
   "image_pixel_diffs": [],
+  "audio_decode_diffs": [],
+  "audio_compat": {
+    "compatible": true,
+    "migration": false,
+    "reason": "byte_equal",
+    "changed_sounds": []
+  },
   "error": null,
-  "elapsed_ms": 2998,
+  "elapsed_ms": 3552,
   "drift_categories": [],
+  "legacy_compat": null,
+  "compat_semantic_equal": null,
   "overall_semantic_equal": true,
   "strict_semantic_equal": false
 }

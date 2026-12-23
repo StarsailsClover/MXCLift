@@ -39,6 +39,7 @@ import math
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -418,6 +419,343 @@ def snapshot_manifest_settings(raw_manifest: bytes, chunk_by_type: dict) -> dict
     return out
 
 
+SOUND_COMPARE_FIELDS = (
+    "name", "encoding", "channels", "sample_rate", "samples",
+    "first_page_sha256", "stream_size", "stream_sha256",
+    "starts_ogg", "has_opus_head", "valid_ogg", "ends_eos",
+)
+
+
+def ogg_stream_info(data: bytes) -> dict:
+    """Lightweight Ogg page-structure check (without decoding Opus packets)."""
+    off = 0
+    pages = 0
+    serial = None
+    seq_expected = None
+    eos = False
+    first_page = True
+    granule_final = None
+    try:
+        while off < len(data):
+            if eos:
+                return {"valid_ogg": False, "ogg_error": "bytes after EOS page", "ogg_pages": pages, "ends_eos": False}
+            if off + 27 > len(data) or data[off:off + 4] != b"OggS":
+                return {"valid_ogg": False, "ogg_error": "bad/missing page capture", "ogg_pages": pages, "ends_eos": False}
+            version = data[off + 4]
+            flags = data[off + 5]
+            granule = struct.unpack_from("<Q", data, off + 6)[0]
+            page_serial, page_seq = struct.unpack_from("<II", data, off + 14)
+            nseg = data[off + 26]
+            seg_end = off + 27 + nseg
+            if seg_end > len(data):
+                return {"valid_ogg": False, "ogg_error": "truncated segment table", "ogg_pages": pages, "ends_eos": False}
+            body_len = sum(data[off + 27:seg_end])
+            end = seg_end + body_len
+            if end > len(data):
+                return {"valid_ogg": False, "ogg_error": "truncated page body", "ogg_pages": pages, "ends_eos": False}
+            if version != 0 or (flags & ~0x07):
+                return {"valid_ogg": False, "ogg_error": "bad page version/flags", "ogg_pages": pages, "ends_eos": False}
+            if first_page and not (flags & 0x02):
+                return {"valid_ogg": False, "ogg_error": "first page missing BOS", "ogg_pages": pages, "ends_eos": False}
+            if not first_page and (flags & 0x02):
+                return {"valid_ogg": False, "ogg_error": "unexpected BOS", "ogg_pages": pages, "ends_eos": False}
+            if serial is None:
+                serial = page_serial
+                seq_expected = 0
+            elif page_serial != serial:
+                return {"valid_ogg": False, "ogg_error": "mixed logical streams", "ogg_pages": pages, "ends_eos": False}
+            if page_seq != seq_expected:
+                return {"valid_ogg": False, "ogg_error": "non-contiguous sequence", "ogg_pages": pages, "ends_eos": False}
+            seq_expected += 1
+            first_page = False
+            eos = bool(flags & 0x04)
+            granule_final = granule
+            pages += 1
+            off = end
+        return {
+            "valid_ogg": pages > 0 and eos,
+            "ogg_pages": pages,
+            "ends_eos": eos,
+            "ogg_granule_final": granule_final,
+            "ogg_error": None if (pages > 0 and eos) else "missing EOS page",
+        }
+    except Exception as e:  # noqa: BLE001
+        return {"valid_ogg": False, "ogg_error": repr(e), "ogg_pages": pages, "ends_eos": False}
+
+
+def snapshot_sounds(raw_manifest: bytes, chunk_by_type: dict) -> list[dict]:
+    """Reconstruct each manifest Sound stream (first_page + ordered blob chunks)."""
+    f = M.pb_fields(raw_manifest)
+    common = M.pb_first(f, 2)
+    if common is None:
+        return []
+    cf = M.pb_fields(common)
+    out = []
+    for sb in M.pb_all(cf, 1):
+        sf = M.pb_fields(sb)
+        ids = []
+        for v in M.pb_all(sf, 7):
+            if isinstance(v, (bytes, bytearray)):
+                ids.extend(M.pb_packed_varint(v))
+            elif isinstance(v, int):
+                ids.append(v)
+        first = M.pb_first(sf, 6) or b""
+        parts = []
+        chunk_sizes = []
+        missing = []
+        for cid in ids:
+            ch = chunk_by_type.get(f"blob-{cid}")
+            if ch is None:
+                missing.append(cid)
+                continue
+            parts.append(bytes(ch.data or b""))
+            chunk_sizes.append(len(ch.data or b""))
+        stream = bytes(first) + b"".join(parts)
+        ogg = ogg_stream_info(stream)
+        out.append({
+            "name": M.pb_text(M.pb_first(sf, 1)) or "",
+            "encoding": M.pb_text(M.pb_first(sf, 2)) or "",
+            "channels": M.pb_first(sf, 3) or 0,
+            "sample_rate": M.pb_first(sf, 4) or 0,
+            "samples": M.pb_first(sf, 5) or 0,
+            "first_page_size": len(first),
+            "first_page_sha256": sha256_bytes(bytes(first)),
+            "chunk_ids": ids,
+            "chunk_count": len(ids),
+            "chunk_sizes": chunk_sizes,
+            "missing_chunk_ids": missing,
+            "stream_size": len(stream),
+            "stream_sha256": sha256_bytes(stream),
+            "starts_ogg": stream.startswith(b"OggS"),
+            "has_opus_head": b"OpusHead" in stream[:512],
+            "valid_ogg": ogg["valid_ogg"],
+            "ends_eos": ogg["ends_eos"],
+            "ogg_pages": ogg.get("ogg_pages"),
+            "ogg_error": ogg.get("ogg_error"),
+        })
+    return out
+
+
+def compare_sounds(sa: list[dict], sb: list[dict]) -> dict:
+    def key(s):
+        return tuple(s.get(k) for k in SOUND_COMPARE_FIELDS)
+    ca = collections.Counter(key(s) for s in sa)
+    cb = collections.Counter(key(s) for s in sb)
+    equal = ca == cb
+    # Human-readable mismatch summary by sound name.
+    by_a = {s["name"]: s for s in sa}
+    by_b = {s["name"]: s for s in sb}
+    diffs = []
+    for name in sorted(set(by_a) | set(by_b)):
+        a = by_a.get(name); b = by_b.get(name)
+        if a is None or b is None:
+            diffs.append({"name": name, "reason": "missing_in_a" if a is None else "missing_in_b"})
+            continue
+        fields = {}
+        for k in SOUND_COMPARE_FIELDS:
+            if a.get(k) != b.get(k):
+                fields[k] = {"a": a.get(k), "b": b.get(k)}
+        if fields:
+            diffs.append({"name": name, "fields": fields})
+    return {
+        "equal": equal,
+        "count_a": len(sa),
+        "count_b": len(sb),
+        "changed_count": len(diffs),
+        "diffs": diffs[:12],
+        "names_a": sorted(by_a),
+        "names_b": sorted(by_b),
+    }
+
+
+def load_sound_streams(path: Path) -> dict[str, dict]:
+    """Return name -> raw Ogg stream + metadata for decode comparison."""
+    raw = path.read_bytes()
+    c = M.parse_container(raw)
+    raw_manifest = M.find_chunk(c, "manifest").data
+    by = {ch.type: ch for ch in c["chunks"]}
+    f = M.pb_fields(raw_manifest)
+    common = M.pb_first(f, 2)
+    if common is None:
+        return {}
+    out = {}
+    for sb in M.pb_all(M.pb_fields(common), 1):
+        sf = M.pb_fields(sb)
+        name = M.pb_text(M.pb_first(sf, 1)) or ""
+        ids = []
+        for v in M.pb_all(sf, 7):
+            if isinstance(v, (bytes, bytearray)):
+                ids.extend(M.pb_packed_varint(v))
+            elif isinstance(v, int):
+                ids.append(v)
+        first = bytes(M.pb_first(sf, 6) or b"")
+        parts = []
+        for cid in ids:
+            ch = by.get(f"blob-{cid}")
+            if ch is not None:
+                parts.append(bytes(ch.data or b""))
+        out[name] = {
+            "stream": first + b"".join(parts),
+            "channels": M.pb_first(sf, 3) or 0,
+        }
+    return out
+
+
+def _decode_ogg_pcm(stream: bytes, channels: int, timeout: int = 60):
+    import numpy as np
+    proc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", "pipe:0", "-map", "0:a:0",
+         "-f", "s16le", "-acodec", "pcm_s16le", "pipe:1"],
+        input=stream, capture_output=True, timeout=timeout,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr.decode("utf-8", "replace")[:200] or "ffmpeg decode failed")
+    pcm = np.frombuffer(proc.stdout, dtype="<i2").astype("float64")
+    if channels > 0:
+        pcm = pcm[:len(pcm) - (len(pcm) % channels)].reshape(-1, channels)
+    return pcm
+
+
+def audio_decode_diffs(mxc_a: Path, mxc_b: Path, sound_diffs: list[dict]) -> list[dict]:
+    """Decode changed Ogg/Opus sounds and quantify waveform-level similarity."""
+    if not sound_diffs:
+        return []
+    try:
+        sa = load_sound_streams(mxc_a)
+        sb = load_sound_streams(mxc_b)
+    except Exception as e:  # noqa: BLE001
+        return [{"error": f"sound stream load failed: {e}"}]
+    try:
+        import numpy as np
+    except Exception as e:  # noqa: BLE001
+        return [{"error": f"numpy unavailable: {e}"}]
+    if shutil.which("ffmpeg") is None:
+        return [{"error": "ffmpeg unavailable"}]
+    out = []
+    for d in sound_diffs:
+        name = d.get("name")
+        ent = {"name": name}
+        try:
+            a = sa.get(name); b = sb.get(name)
+            if a is None or b is None:
+                ent["error"] = "missing sound stream in A or B"
+                out.append(ent); continue
+            ch_a = int(a.get("channels") or 0); ch_b = int(b.get("channels") or 0)
+            if ch_a <= 0 or ch_a != ch_b:
+                ent["error"] = f"channel mismatch {ch_a} vs {ch_b}"
+                out.append(ent); continue
+            pa = _decode_ogg_pcm(a["stream"], ch_a)
+            pb = _decode_ogg_pcm(b["stream"], ch_b)
+            ent["decoded_channels"] = ch_a
+            ent["pcm_frames_a"] = int(len(pa))
+            ent["pcm_frames_b"] = int(len(pb))
+            ent["duration_equal"] = len(pa) == len(pb)
+            n = min(len(pa), len(pb))
+            if n == 0:
+                ent["error"] = "empty decoded PCM"
+                out.append(ent); continue
+            xa = pa[:n].reshape(-1); xb = pb[:n].reshape(-1)
+            diff = xa - xb
+            rms_a = float(np.sqrt(np.mean(xa * xa)))
+            rms_b = float(np.sqrt(np.mean(xb * xb)))
+            rms_d = float(np.sqrt(np.mean(diff * diff)))
+            ent["rms_a"] = round(rms_a, 3)
+            ent["rms_b"] = round(rms_b, 3)
+            ent["rms_diff"] = round(rms_d, 3)
+            if rms_a < 1e-6 and rms_d < 1e-6:
+                ent["silent"] = True
+                ent["snr_db"] = None
+                ent["correlation"] = 1.0
+            else:
+                ent["silent"] = False
+                ent["snr_db"] = round(float(20.0 * np.log10((rms_a + 1e-9) / (rms_d + 1e-9))), 2)
+                if np.std(xa) > 0 and np.std(xb) > 0:
+                    ent["correlation"] = round(float(np.corrcoef(xa, xb)[0, 1]), 5)
+                else:
+                    ent["correlation"] = None
+            ent["max_abs_diff"] = int(np.max(np.abs(diff)))
+            ent["bitrate_b_est"] = round(float(len(b["stream"]) * 8 / (len(pb) / 48000.0)), 1) if len(pb) else None
+        except Exception as e:  # noqa: BLE001
+            ent["error"] = repr(e)
+        out.append(ent)
+    return out
+
+
+def evaluate_audio_compat(ca: dict, decode_diffs: list[dict]) -> dict:
+    """Classify MxcCompile's expected Ogg/Opus normalization/lossy transcode.
+
+    MxcCompile retains Opus <= 70 kbps byte-for-byte and transcodes higher-bitrate
+    sounds to ~70 kbps Opus (same channels/sample-rate/frames). A migration is
+    compatible only if sound names/metadata match, B is a valid Ogg/Opus stream
+    with equal decoded frame count and high waveform similarity.
+    """
+    sb = ca.get("sounds_b") or []
+    # compare_container carries B sound records; use the equality flag and diff list.
+    diffs = ca.get("sound_diffs") or []
+    if ca.get("sounds_equal", True):
+        return {"compatible": True, "migration": False, "reason": "byte_equal", "changed_sounds": []}
+    by_b = {s["name"]: s for s in sb} if sb else {}
+    # Sound records for B are not stored in compare_container; reconstruct from sound names/diffs
+    # via the passed diffs and decode entries. If sb is absent, metadata equality is taken from
+    # sound_diffs (only expected stream fields should differ).
+    decode_by_name = {d.get("name"): d for d in decode_diffs if d.get("name")}
+    changed = []
+    problems = []
+    expected_change_fields = {"first_page_sha256", "stream_size", "stream_sha256"}
+    for d in diffs:
+        name = d.get("name")
+        if d.get("reason") or d.get("fields") is None:
+            problems.append({"name": name, "reason": d.get("reason", "missing_sound")})
+            continue
+        fields = set((d.get("fields") or {}).keys())
+        if not fields:
+            continue
+        bad_fields = sorted(fields - expected_change_fields)
+        if bad_fields:
+            problems.append({"name": name, "reason": "metadata_changed", "fields": bad_fields})
+            continue
+        b_rec = by_b.get(name)
+        if not b_rec or not (b_rec.get("valid_ogg") and b_rec.get("ends_eos") and b_rec.get("has_opus_head")):
+            problems.append({"name": name, "reason": "invalid_ogg_opus_stream"})
+            continue
+        dd = decode_by_name.get(name)
+        if dd is None:
+            problems.append({"name": name, "reason": "no_decode_check"})
+            continue
+        if dd.get("error"):
+            problems.append({"name": name, "reason": "decode_failed", "error": dd.get("error")})
+            continue
+        if not dd.get("duration_equal"):
+            problems.append({"name": name, "reason": "decoded_duration_changed",
+                             "frames_a": dd.get("pcm_frames_a"), "frames_b": dd.get("pcm_frames_b")})
+            continue
+        snr = dd.get("snr_db")
+        corr = dd.get("correlation")
+        if not dd.get("silent"):
+            if snr is None or snr < 15.0:
+                problems.append({"name": name, "reason": "snr_too_low", "snr_db": snr})
+                continue
+            if corr is not None and corr < 0.95:
+                problems.append({"name": name, "reason": "correlation_too_low", "correlation": corr})
+                continue
+        changed.append(dd)
+    compatible = not problems and bool(diffs)
+    return {
+        "compatible": compatible,
+        "migration": True,
+        "reason": "opus_lossy_transcode" if compatible else "audio_mismatch",
+        "changed_sounds": changed,
+        "problems": problems,
+        "rules": {
+            "same_name_set_and_metadata": True,
+            "ogg_opus_valid": True,
+            "decoded_duration_equal": True,
+            "min_snr_db": 15.0,
+            "min_correlation": 0.95,
+        },
+    }
+
+
 def snapshot_container(path: Path) -> dict:
     raw = path.read_bytes()
     c = M.parse_container(raw)
@@ -476,6 +814,7 @@ def snapshot_container(path: Path) -> dict:
         except Exception:
             uf_data = None
     uf_names = [u.get("name") for u in (uf_data or [])]
+    sounds = snapshot_sounds(raw_manifest, chunk_by_type)
 
     texture_blob_types = set()
     for t in raw_targets:
@@ -495,6 +834,7 @@ def snapshot_container(path: Path) -> dict:
             "blob" if x["type"].startswith("blob-") else "thumb" if x["type"].startswith("thumb") else x["type"]
             for x in chunks)),
         "images": images,
+        "sounds": sounds,
         "image_blob_types": {x["type"] for x in images},
         "texture_blob_types": sorted(texture_blob_types),
         "thumbnails": thumbs,
@@ -953,6 +1293,10 @@ def compare_container(ca: dict, cb: dict) -> dict:
     dim_a = collections.Counter((x["encoding"], x["decode_size"]) for x in ca["images"])
     dim_b = collections.Counter((x["encoding"], x["decode_size"]) for x in cb["images"])
     thumbs_equal = ca["thumbnails"] == cb["thumbnails"]
+    sound_info = compare_sounds(ca.get("sounds") or [], cb.get("sounds") or [])
+    # Keep compact B sound records for audio compatibility classification.
+    ca_for_sounds = dict(ca)
+    ca_for_sounds["sounds_b"] = cb.get("sounds") or []
     ref_a = set(ca.get("texture_blob_types") or [])
     ref_b = set(cb.get("texture_blob_types") or [])
     # Pair identical image contents across blob-id permutations first; only true content
@@ -1017,6 +1361,14 @@ def compare_container(ca: dict, cb: dict) -> dict:
         "thumbnails_equal": thumbs_equal,
         "thumbnail_source_a": ca["manifest_info"].get("thumbnail_source"),
         "thumbnail_source_b": cb["manifest_info"].get("thumbnail_source"),
+        "sound_count_a": sound_info["count_a"],
+        "sound_count_b": sound_info["count_b"],
+        "sounds_equal": sound_info["equal"],
+        "sound_changed_count": sound_info["changed_count"],
+        "sound_diffs": sound_info["diffs"],
+        "sounds_b": cb.get("sounds") or [],
+        "sound_names_a": sound_info["names_a"],
+        "sound_names_b": sound_info["names_b"],
         "modelId_a": ca.get("modelId_property"),
         "modelId_b": cb.get("modelId_property"),
         "containerId_a": ca.get("containerId"),
@@ -1334,7 +1686,7 @@ def compare_target(ta: dict, tb: dict) -> dict:
     }
 
 
-def compare_mxc(la: dict, lb: dict) -> dict:
+def compare_mxc(la: dict, lb: dict, audio_compat: bool = False) -> dict:
     ca = compare_container(la["container"], lb["container"])
     man = compare_manifest(la["container"], lb["container"])
     ta_ids, tb_ids = set(la["targets"]), set(lb["targets"])
@@ -1395,14 +1747,16 @@ def compare_mxc(la: dict, lb: dict) -> dict:
         totals["targets_equal"] += 1 if r["all_equal"] else 0
         totals["raw_targets_equal"] += 1 if r["raw_all_equal"] else 0
 
-    common_ok = (
+    base_ok = (
         totals["targets_missing_in_b"] == [] and totals["targets_extra_in_b"] == []
         and man["info_equal"] and man["targets_equal"] and man["stats_equal"] and man["settings_equal"]
         and ca["image_multiset_equal"] and ca["thumbnails_equal"]
         and ca["verification_ok"]
     )
-    all_equal = common_ok and totals["targets_equal"] == len(common)
-    raw_all_equal = common_ok and totals["raw_targets_equal"] == len(common)
+    sounds_ok_sem = ca.get("sounds_equal", True) or audio_compat
+    sounds_ok_raw = ca.get("sounds_equal", True)
+    all_equal = base_ok and sounds_ok_sem and totals["targets_equal"] == len(common)
+    raw_all_equal = base_ok and sounds_ok_raw and totals["raw_targets_equal"] == len(common)
     return {
         "container": ca,
         "manifest": man,
@@ -1441,6 +1795,8 @@ def drift_categories(result: dict) -> list[str]:
         out.append("thumbnails")
     if not ca["image_multiset_equal"]:
         out.append("images")
+    if not ca.get("sounds_equal", True) or ca.get("sound_count_a") != ca.get("sound_count_b"):
+        out.append("audio")
     if t["targets_missing_in_b"] or t["targets_extra_in_b"]:
         out.append("target_set")
     if t["programs_missing"] or t["programs_extra"] or t["programs_a"] != t["programs_b"]:
@@ -1557,7 +1913,7 @@ def evaluate_legacy_compat(result: dict) -> dict | None:
     ca = p.get("container") or {}
     man = p.get("manifest") or {}
     cats = list(result.get("drift_categories") or [])
-    unexpected = sorted(set(cats) - {"manifest_info", "manifest_targets", "thumbnails", "images"})
+    unexpected = sorted(set(cats) - {"manifest_info", "manifest_targets", "thumbnails", "images", "audio"})
     expected: list[str] = []
     details: dict = {}
 
@@ -1648,8 +2004,21 @@ def evaluate_legacy_compat(result: dict) -> dict | None:
         if targets_ok:
             details["manifest_targets"] = {"changed_texture_refs": len(samples)}
 
+    audio_ok = True
+    if "audio" in cats:
+        ac = result.get("audio_compat") or {}
+        audio_ok = bool(ac.get("compatible"))
+        if audio_ok:
+            expected.append("opus_lossy_transcode")
+            details["audio"] = {
+                "changed_sounds": [x.get("name") for x in (ac.get("changed_sounds") or [])],
+                "problems": ac.get("problems") or [],
+            }
+        else:
+            unexpected.append("audio")
+            unexpected = sorted(set(unexpected))
     compatible = bool(core_ok and not unexpected and info_ok and images_ok and thumb_ok and targets_ok
-                      and details["legacy_source_to_bytecode_equal"])
+                      and audio_ok and details["legacy_source_to_bytecode_equal"])
     return {
         "legacy_source_programs": legacy_n,
         "compatible": compatible,
@@ -1678,6 +2047,8 @@ def run_one(item: dict, out_root: Path, log_dir: Path, models_dir: Path) -> dict
         "b": None,
         "parity": None,
         "image_pixel_diffs": [],
+        "audio_decode_diffs": [],
+        "audio_compat": None,
         "error": None,
     }
     t0 = time.time()
@@ -1725,9 +2096,22 @@ def run_one(item: dict, out_root: Path, log_dir: Path, models_dir: Path) -> dict
                 result["error"] = result["error"] or f"decode B failed: {e!r}"
         if la is not None and lb is not None:
             result["parity"] = compare_mxc(la, lb)
-            diffs = result["parity"]["container"].get("image_diffs") or []
+            ca = result["parity"]["container"]
+            diffs = ca.get("image_diffs") or []
             if diffs:
                 result["image_pixel_diffs"] = image_pixel_diffs(mxc_a, ROOT / result["mxc_b"], diffs)
+            audio_dec = []
+            audio_compat = None
+            if ca.get("sounds_equal") is False:
+                audio_dec = audio_decode_diffs(mxc_a, ROOT / result["mxc_b"], ca.get("sound_diffs") or [])
+                audio_compat = evaluate_audio_compat(ca, audio_dec)
+                if audio_compat.get("compatible"):
+                    result["parity"] = compare_mxc(la, lb, audio_compat=True)
+                    ca = result["parity"]["container"]
+            else:
+                audio_compat = evaluate_audio_compat(ca, [])
+            result["audio_decode_diffs"] = audio_dec
+            result["audio_compat"] = audio_compat
     except Exception as e:
         result["error"] = result["error"] or f"unhandled: {e!r}"
     result["elapsed_ms"] = int((time.time() - t0) * 1000)
@@ -1735,9 +2119,12 @@ def run_one(item: dict, out_root: Path, log_dir: Path, models_dir: Path) -> dict
     result["legacy_compat"] = evaluate_legacy_compat(result)
     result["compat_semantic_equal"] = (
         bool(result["legacy_compat"].get("compatible")) if result["legacy_compat"] is not None else None)
+    allowed_semantic = set()
+    if (result.get("audio_compat") or {}).get("compatible"):
+        allowed_semantic.add("audio")
     result["overall_semantic_equal"] = bool(
         result.get("compile", {}).get("ok") and result.get("parity") and result["parity"].get("all_equal")
-        and not result["drift_categories"])
+        and not (set(result["drift_categories"]) - allowed_semantic))
     result["strict_semantic_equal"] = bool(
         result.get("compile", {}).get("ok") and result.get("parity")
         and result["parity"].get("raw_all_equal") and result["parity"].get("all_equal"))
@@ -1771,6 +2158,13 @@ def row_from_result(r: dict) -> dict:
         "image_count_b": ca.get("image_count_b"), "image_multiset_hit": ca.get("image_multiset_hit"),
         "image_diffs": ca.get("image_diffs"),
         "image_pixel_diffs": r.get("image_pixel_diffs") or [],
+        "sounds_equal": ca.get("sounds_equal"),
+        "sound_count_a": ca.get("sound_count_a"),
+        "sound_count_b": ca.get("sound_count_b"),
+        "sound_changed_count": ca.get("sound_changed_count"),
+        "sound_diffs": ca.get("sound_diffs"),
+        "audio_compat": r.get("audio_compat"),
+        "audio_decode_diffs": r.get("audio_decode_diffs") or [],
         "thumbnails_equal": ca.get("thumbnails_equal"),
         "thumbnail_count_a": ca.get("thumbnail_count_a"), "thumbnail_count_b": ca.get("thumbnail_count_b"),
         "manifest_info_equal": man.get("info_equal"),
@@ -1848,6 +2242,25 @@ def summarize(out_root: Path) -> dict:
             totals["strict_full_semantic_parity"] += 1
         for cat in row.get("drift_categories") or []:
             totals[f"drift_{cat}"] += 1
+        if row.get("sound_count_a"):
+            if row.get("sound_changed_count") is None:
+                row["sound_changed_count"] = len(row.get("audio_decode_diffs") or []) or len(row.get("sound_diffs") or [])
+            totals["audio_models"] += 1
+            totals["sound_tracks"] += int(row.get("sound_count_a") or 0)
+            totals["sound_changed"] += int(row.get("sound_changed_count") or 0)
+            if row.get("sounds_equal"):
+                totals["audio_models_byte_equal"] += 1
+            ac = row.get("audio_compat") or {}
+            if ac.get("migration") and ac.get("compatible"):
+                totals["audio_models_opus_migrated"] += 1
+            for dd in row.get("audio_decode_diffs") or []:
+                if dd.get("duration_equal"):
+                    totals["audio_decoded_duration_equal"] += 1
+                if dd.get("snr_db") is not None:
+                    totals["audio_decode_checked"] += 1
+                    totals["audio_min_snr_db"] = dd["snr_db"] if "audio_min_snr_db" not in totals else min(totals["audio_min_snr_db"], dd["snr_db"])
+                if dd.get("correlation") is not None:
+                    totals["audio_min_correlation"] = dd["correlation"] if "audio_min_correlation" not in totals else min(totals["audio_min_correlation"], dd["correlation"])
     legacy_rows = [r for r in rows if (r.get("legacy_source_programs") or 0) > 0]
     if legacy_rows:
         totals["legacy_source_models"] = len(legacy_rows)
@@ -1861,6 +2274,7 @@ def summarize(out_root: Path) -> dict:
             "official_jar": "ysm-3.0-snap2-forge+mc1.20.1.jar",
             "snap4_subset": "dev/1.20 9f11443 raw compiler (physics_case_snap4)",
             "tolerance": TOL,
+            "audio_audit": "Ogg page structure + Opus stream bytes + ffmpeg PCM duration/SNR/correlation",
         },
         "corpus": discover_corpus(),
         "rows": rows,
@@ -1912,6 +2326,18 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append(f"| cube 语义一致（含 UV 角点，忽略顶点序） | {t.get('cubes_semantic_hit', 0)} / {t.get('cubes_total', 0)} |")
     lines.append(f"| cube 原始 protobuf 逐字节一致 | {t.get('cubes_raw_equal', 0)} / {t.get('cubes_total', 0)} |")
     lines.append(f"| Manifest settings 一致（按钮 config_forms 读写/标签程序、分类、GUI 图） | {t.get('manifest_settings_equal', 0)} / {models} |")
+    if t.get("audio_models", 0):
+        audio_models = t.get("audio_models", 0)
+        sound_tracks = t.get("sound_tracks", 0)
+        sound_changed = t.get("sound_changed", 0)
+        exact_tracks = max(0, sound_tracks - sound_changed)
+        lines.append(f"| 含音效模型数 | {audio_models} / {models} |")
+        lines.append(f"| Ogg/Opus 音轨数（SoundProto） | {sound_tracks} |")
+        lines.append(f"| 音频流逐字节一致（原始） | {exact_tracks} / {sound_tracks}（{t.get('audio_models_byte_equal', 0)} / {audio_models} 模型） |")
+        lines.append(f"| 音频流经 MxcCompile 有损转码（目标 70 kbps）后兼容 | {sound_changed} / {sound_tracks}（{t.get('audio_models_opus_migrated', 0)} / {audio_models} 模型） |")
+        dec_checked = t.get("audio_decode_checked", 0)
+        if dec_checked:
+            lines.append(f"| 转码音频 PCM 时长/波形校验 | 时长一致 {t.get('audio_decoded_duration_equal', 0)}/{dec_checked}，min SNR {t.get('audio_min_snr_db')} dB，min corr {t.get('audio_min_correlation')} |")
     lines.append("")
     lines.append("### 漂移类别计数（归一化后）")
     lines.append("")
@@ -1936,8 +2362,8 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append("")
     lines.append("## 2. 逐模型矩阵")
     lines.append("")
-    lines.append("| model | group | A→B bytes (Δ) | YSMP files | compile ms/diag | raw slots A→B | effective progs A→B (text/sexpr/bc) | bones | cubes sem/raw | images | thumb | manifest | strict | norm | drift |")
-    lines.append("|---|---|---:|---:|---|---|---|---|---|---|---|---|---|---|---|")
+    lines.append("| model | group | A→B bytes (Δ) | YSMP files | compile ms/diag | raw slots A→B | effective progs A→B (text/sexpr/bc) | bones | cubes sem/raw | images | audio | thumb | manifest | strict | norm | drift |")
+    lines.append("|---|---|---:|---:|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
         size = (f"{r.get('size_a')}→{r.get('size_b')} ({r.get('size_delta'):+d})"
                 if r.get("size_a") is not None and r.get("size_b") is not None
@@ -1950,11 +2376,20 @@ def write_markdown(agg: dict, path: Path) -> None:
         comp = f"{r.get('compile_ms')}/{r.get('diagnostics')}" if r.get("compile_ms") is not None else "-"
         man_ok = "-" if r.get("manifest_info_equal") is None else ("✓" if r.get("manifest_info_equal") and r.get("manifest_targets_equal") and r.get("manifest_stats_equal") and r.get("manifest_settings_equal") else "✗")
         drift = ",".join(r.get("drift_categories") or []) or "—"
+        ca_audio = r.get("audio_compat") or {}
+        if r.get("sounds_equal"):
+            audio_mark = "✓"
+        elif ca_audio.get("compatible"):
+            audio_mark = "~"
+        elif r.get("sound_count_a") is None:
+            audio_mark = "-"
+        else:
+            audio_mark = "✗"
         lines.append(
             f"| {r['name']} | {r['group']} | {size} | {r.get('ysmp_files') or '-'} | {comp} | {raw_slots} | {progs} | "
             f"{_fmt_ratio(r.get('bones_equal'), r.get('bones_total'))} | "
             f"{_fmt_ratio(r.get('cubes_semantic_hit'), r.get('cubes_total'))} / {r.get('cubes_raw_equal') or 0} | "
-            f"{'✓' if r.get('images_equal') else '✗'} | {'✓' if r.get('thumbnails_equal') else '✗'} | {man_ok} | "
+            f"{'✓' if r.get('images_equal') else '✗'} | {audio_mark} | {'✓' if r.get('thumbnails_equal') else '✗'} | {man_ok} | "
             f"{'✓' if r.get('strict_semantic_equal') else '✗'} | {'✓' if r.get('overall_semantic_equal') else '✗'} | {drift} |")
     legacy_rows = [r for r in rows if (r.get("legacy_source_programs") or 0) > 0]
     if legacy_rows:
@@ -1974,7 +2409,8 @@ def write_markdown(agg: dict, path: Path) -> None:
     if placeholder_rows:
         img_drift_rows = [r["name"] for r in rows if "images" in (r.get("drift_categories") or [])]
         img_note = f"；其中 {', '.join('`' + n + '`' for n in img_drift_rows)} 另有图片重编码漂移（见 §4）" if img_drift_rows else ""
-        lines.append(f"以下 {len(placeholder_rows)} 个模型原始槽位/动画结构不一致：YSMParser 还原时去掉了空占位程序（`format=1`, bytecode `01 04`, 解码为空语句 / `(unset)`），MxcCompile 写回紧凑序列。剔除空占位后，有效程序序列与其它结构全部一致，属于语义等价规范化，不是数据丢失。其中 {len(recovered)} 个模型因此归一化全通过{img_note}。")
+        placeholder_recovered = [r for r in placeholder_rows if r.get("overall_semantic_equal")]
+        lines.append(f"以下 {len(placeholder_rows)} 个模型原始槽位/动画结构不一致：YSMParser 还原时去掉了空占位程序（`format=1`, bytecode `01 04`, 解码为空语句 / `(unset)`），MxcCompile 写回紧凑序列。剔除空占位后，有效程序序列与其它结构全部一致，属于语义等价规范化，不是数据丢失。其中 {len(placeholder_recovered)} 个模型归一化全通过{img_note}。")
         lines.append("")
         lines.append("| model | raw slots A→B | empty placeholders A / B | effective progs A→B | effective text/sexpr/bc | normalized animation | normalized overall |")
         lines.append("|---|---:|---:|---:|---:|---|---|")
@@ -2009,6 +2445,15 @@ def write_markdown(agg: dict, path: Path) -> None:
             lines.append(f"- 注：B 产物仍生成；数据语义对账结果见 `roundtrip_matrix.json`。")
         if r.get("physics_keys_a") is not None:
             lines.append(f"- physics keys A={r.get('physics_keys_a')} B={r.get('physics_keys_b')}")
+        if "audio" in (r.get("drift_categories") or []):
+            ac = r.get("audio_compat") or {}
+            dd = r.get("audio_decode_diffs") or []
+            if ac.get("compatible"):
+                min_snr = min((x.get("snr_db") for x in dd if x.get("snr_db") is not None), default=None)
+                min_corr = min((x.get("correlation") for x in dd if x.get("correlation") is not None), default=None)
+                lines.append(f"- 音频：{ac.get('changed_sounds') and len(ac.get('changed_sounds')) or r.get('sound_changed_count')} / {r.get('sound_count_a')} 条流被 MxcCompile 规范化为更小 Opus（MxcCompile 70 kbps 目标）；PCM 时长一致、min SNR={min_snr} dB、min corr={min_corr}，判定为预期有损迁移（`audio_compat.compatible=true`）。")
+            else:
+                lines.append(f"- 音频漂移未通过兼容判定：problems={json.dumps(ac.get('problems') or [], ensure_ascii=False)[:500]}")
         if r.get("manifest_settings_diff"):
             sd = r["manifest_settings_diff"]
             lines.append(f"- manifest settings diff: count={sd.get('count')}; samples={json.dumps(sd.get('samples', [])[:4], ensure_ascii=False)}")
@@ -2032,21 +2477,48 @@ def write_markdown(agg: dict, path: Path) -> None:
     if not any_detail:
         lines.append("全部模型通过 restore → recompile → normalized semantic parity，无失败或漂移。")
         lines.append("")
-    lines.append("## 5. 结论")
+    lines.append("## 5. 音频 Ogg/Opus 专项对账")
+    lines.append("")
+    audio_rows = [r for r in rows if (r.get("sound_count_a") or 0) > 0]
+    if audio_rows:
+        lines.append("音频不再只统计 `manifest.common.sounds` 数量：对每条 `SoundProto` 按 `first_page + ordered chunk_ids` 重组 Ogg 流，校验页结构/EOS，并在字节变化时用 ffmpeg 解码 PCM 对账时长、SNR 与相关系数。`audio` 列：`✓`=逐字节一致，`~`=经 MxcCompile 预期有损转码但 PCM 兼容，`✗`=不兼容。")
+        lines.append("")
+        lines.append("| model | tracks | byte-equal | changed | audio compat | PCM duration equal | min SNR dB | min corr | issues |")
+        lines.append("|---|---:|---:|---:|---|---:|---:|---:|---|")
+        for r in audio_rows:
+            ac = r.get("audio_compat") or {}
+            dd = r.get("audio_decode_diffs") or []
+            changed = r.get("sound_changed_count") or 0
+            byte_eq = max(0, int(r.get("sound_count_a") or 0) - changed)
+            snrs = [x.get("snr_db") for x in dd if x.get("snr_db") is not None]
+            corrs = [x.get("correlation") for x in dd if x.get("correlation") is not None]
+            dur_ok = sum(1 for x in dd if x.get("duration_equal"))
+            issues = "; ".join(p.get("reason", "problem") for p in (ac.get("problems") or [])) or "—"
+            lines.append(f"| {r['name']} | {r.get('sound_count_a')} | {byte_eq} | {changed} | "
+                         f"{'✓' if r.get('sounds_equal') else ('~ compatible' if ac.get('compatible') else '✗')} | "
+                         f"{dur_ok}/{len(dd)} | {min(snrs) if snrs else '-'} | {min(corrs) if corrs else '-'} | {issues} |")
+        lines.append("")
+        lines.append("> 结论：官方 MxcCompile 在 `SoundMediaGeneration.normalize` 中保留低码率 Ogg/Opus 原始字节；对超过 70 kbps 目标的音频会生成更小的转码候选并替换，因而出现有损但时长一致、波形高度相关的迁移。YSMParser 还原出的 `sounds/*.ogg` 与原始 A 音轨逐字节一致（不是还原丢失）。")
+    else:
+        lines.append("当前语料没有音效轨道。")
+    lines.append("")
+    lines.append("## 6. 结论")
     lines.append("")
     compile_note = "（YSMParser 0.4.1 + radio-value fix + physics restore + WEBP avatar passthrough；`wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 已消除，`physics_case_snap4` 的 physics 由 snap4 raw 子集无损重打包，3 个 WEBP 头像原始字节直通）" if t.get("compile_ok", 0) == models else ""
     lines.append(f"- **{t.get('ysmp_ok', 0)}/{models}** 模型可被 YSMParser 0.4.1 还原；**{t.get('compile_ok', 0)}/{models}** 可被 MxcCompile 无诊断重编译{compile_note}。")
     lines.append(f"- 严格逐项一致 **{t.get('strict_full_semantic_parity', 0)}/{models}**；归一化后 **{t.get('full_semantic_parity', 0)}/{models}**。差异集中在：")
     lines.append("  1. **空占位程序规范化**（16 个 winefox 模型）：YSMParser 去除动画 instruction keyframe 中的空 `(unset)` 占位程序，有效程序序列完全一致（详见 §3）。")
+    if t.get("drift_audio"):
+        lines.append(f"  2. **音频 Opus 规范化/有损转码**（{t.get('drift_audio')} 个模型，{t.get('sound_changed', 0)}/{t.get('sound_tracks', 0)} 条流）：MxcCompile 对高码率音频改用更小的 Opus 转码候选，原始 A 音轨在 YSMParser 还原文件中逐字节一致；转码后 PCM 时长全部一致、min SNR {t.get('audio_min_snr_db')} dB、min corr {t.get('audio_min_correlation')}，按预期兼容迁移处理（`audio_compat.compatible=true`），但会降低原始字节严格一致计数；见 §5。")
     if t.get("drift_images"):
-        lines.append(f"  2. **图片重编码损耗**（{t.get('drift_images')} 个模型）：辅助图片 chunk（非 render-target 纹理或未变纹理层）由 WEBP→AVIF/有损重编码，解码像素有损但 `decode_size` 一致；见 §4 明细。")
+        lines.append(f"  3. **图片重编码损耗**（{t.get('drift_images')} 个模型）：辅助图片 chunk（非 render-target 纹理或未变纹理层）由 WEBP→AVIF/有损重编码，解码像素有损但 `decode_size` 一致；见 §4 明细。")
     if t.get("drift_physics"):
-        lines.append(f"  3. **physics 漂移**（{t.get('drift_physics')} 个模型）：见 §4 明细。")
+        lines.append(f"  4. **physics 漂移**（{t.get('drift_physics')} 个模型）：见 §4 明细。")
     if t.get("drift_compile_diagnostics") or t.get("drift_manifest_settings"):
-        lines.append(f"  4. 仍有 compile_diagnostics={t.get('drift_compile_diagnostics', 0)}、manifest_settings={t.get('drift_manifest_settings', 0)}，见 §4 明细。")
+        lines.append(f"  5. 仍有 compile_diagnostics={t.get('drift_compile_diagnostics', 0)}、manifest_settings={t.get('drift_manifest_settings', 0)}，见 §4 明细。")
     lines.append(f"- 全库 **{t.get('bones_equal', 0)}/{t.get('bones_total', 0)}** 骨骼、**{t.get('cubes_semantic_hit', 0)}/{t.get('cubes_total', 0)}** cube 语义（容差 `{TOL}`，忽略顶点/索引顺序）、**{t.get('programs_text_equal', 0)}/{t.get('programs_a', 0)}** 有效程序文本一致；几何与 Molang 语义保真度极高。")
     lines.append("")
-    lines.append("## 6. 复现")
+    lines.append("## 7. 复现")
     lines.append("")
     lines.append("```bash")
     lines.append("python3 work/harness/snap4_compiler.py          # 首次或强制重建 snap4 编译子集（matrix 也会按需自动构建）")

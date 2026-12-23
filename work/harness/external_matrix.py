@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download and privately validate external real-author .mxc samples.
+"""Download and privately validate external author .mxc / community source samples.
 
 The manifest records URLs, SHA-256 hashes and licenses; `.mxc` binaries are
 downloaded into a temporary directory, verified, passed to roundtrip_matrix.py
@@ -9,6 +9,12 @@ Usage:
   python3 work/harness/external_matrix.py
   python3 work/harness/external_matrix.py --name sekka_ysm_q
   python3 work/harness/external_matrix.py --out work/harness/external-matrix
+
+Tier A (`author_export`) downloads a real author-exported .mxc directly.
+Tier B (`community_source_baked`) downloads a public modeled source archive
+(ysm.json), verifies its SHA-256, bakes it with official MxcCompile into a
+temporary .mxc, then runs the same roundtrip matrix; it is never labeled as an
+author-exported .mxc.
 
 Exit code is 0 only when every selected sample restores, recompiles cleanly,
 and matches either strict/normalized semantic parity or legacy compatibility.
@@ -22,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -48,6 +55,74 @@ def download(url: str, dest: Path) -> None:
         raise RuntimeError(f"download failed ({proc.returncode}) for {url}: {proc.stderr[-400:]}")
 
 
+def safe_extract_zip(zip_path: Path, dest: Path) -> Path:
+    dest.mkdir(parents=True, exist_ok=True)
+    dest_resolved = dest.resolve()
+    with zipfile.ZipFile(zip_path) as zf:
+        for info in zf.infolist():
+            if info.is_dir():
+                continue
+            name = info.filename.replace("\\", "/")
+            if name.startswith("__MACOSX/") or "/__MACOSX/" in name:
+                continue
+            target = (dest / name).resolve()
+            if not target.is_relative_to(dest_resolved):
+                raise RuntimeError(f"unsafe zip entry: {info.filename}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with zf.open(info) as src, target.open("wb") as dst:
+                shutil.copyfileobj(src, dst)
+    return dest
+
+
+def find_source_project(root: Path) -> Path:
+    candidates = sorted(root.rglob("ysm.json"), key=lambda p: (len(p.parts), str(p)))
+    if not candidates:
+        raise RuntimeError("no ysm.json source project found in archive")
+    if len(candidates) > 1:
+        # Prefer the shallowest project (archive root style); reject ambiguous same-depth trees.
+        same_depth = [p for p in candidates if len(p.parts) == len(candidates[0].parts)]
+        if len(same_depth) > 1:
+            rels = ", ".join(str(p.relative_to(root)) for p in same_depth[:5])
+            raise RuntimeError(f"multiple ysm.json source projects found: {rels}")
+    return candidates[0].parent
+
+
+def bake_source_project(name: str, zip_path: Path, dl_dir: Path, sample: dict, log_dir: Path) -> Path:
+    """Extract a community source archive and bake it with official MxcCompile."""
+    import roundtrip_matrix as RM
+    extract_dir = dl_dir / f"_{name}_source"
+    if extract_dir.exists():
+        shutil.rmtree(extract_dir)
+    safe_extract_zip(zip_path, extract_dir)
+    project_dir = find_source_project(extract_dir)
+    bake_root = dl_dir / f"_{name}_bake"
+    bake_logs = log_dir / f"_{name}_bake_logs"
+    bake_logs.mkdir(parents=True, exist_ok=True)
+    print(f"bake {name} [community_source_baked]: source={project_dir.relative_to(extract_dir)}", flush=True)
+    res = RM.run_compile(name, project_dir, bake_root, bake_logs)
+    if not res.get("ok"):
+        raise RuntimeError(f"MxcCompile failed for source project {name}: {res.get('diag_messages') or res.get('stderr_tail')}")
+    mxc_rel = res.get("mxc")
+    if not mxc_rel:
+        raise RuntimeError(f"MxcCompile produced no .mxc for source project {name}")
+    baked = Path(mxc_rel)
+    if not baked.is_absolute():
+        baked = RM.ROOT / baked
+    if not baked.is_file():
+        raise RuntimeError(f"baked .mxc missing: {baked}")
+    dest = dl_dir / f"{name}.mxc"
+    shutil.copyfile(baked, dest)
+    baked_info = sample.get("baked") or {}
+    actual_sha = sha256_file(dest)
+    actual_size = dest.stat().st_size
+    if baked_info.get("size") is not None and actual_size != int(baked_info["size"]):
+        raise RuntimeError(f"{name}: baked size mismatch: expected {baked_info['size']}, got {actual_size}")
+    if baked_info.get("sha256") and actual_sha != str(baked_info["sha256"]).lower():
+        raise RuntimeError(f"{name}: baked sha256 mismatch: expected {baked_info['sha256']}, got {actual_sha}")
+    print(f"bake {name}: {actual_size} bytes, sha256 {actual_sha} OK", flush=True)
+    return dest
+
+
 def load_samples(path: Path, only: list[str]) -> list[dict]:
     raw = json.loads(path.read_text(encoding="utf-8"))
     samples = raw.get("samples") if isinstance(raw, dict) else raw
@@ -59,8 +134,12 @@ def load_samples(path: Path, only: list[str]) -> list[dict]:
         name = str(s.get("name", "")).strip()
         url = str(s.get("url", "")).strip()
         sha = str(s.get("sha256", "")).strip().lower()
+        kind = str(s.get("kind", "author_export")).strip() or "author_export"
+        if kind not in ("author_export", "community_source_baked"):
+            raise SystemExit(f"manifest sample #{i} has unsupported kind: {kind}")
         if not name or not url or len(sha) != 64 or any(c not in "0123456789abcdef" for c in sha):
             raise SystemExit(f"manifest sample #{i} is invalid (name/url/sha256 required)")
+        s["kind"] = kind
         if name in seen:
             raise SystemExit(f"duplicate sample name in manifest: {name}")
         seen.add(name)
@@ -98,19 +177,37 @@ def main() -> int:
         out_root = Path(out_raw) if out_path else Path(out_raw)
         dl_dir = Path(dl_raw)
         out_root.mkdir(parents=True, exist_ok=True)
+        log_dir = dl_dir / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
         paths = []
+        source_archives = []
         print(f"manifest: {manifest} ({len(samples)} sample(s))", flush=True)
         for s in samples:
-            dest = dl_dir / f"{s['name']}.mxc"
-            print(f"fetch {s['name']}: {s['url']}", flush=True)
-            download(s["url"], dest)
-            actual_sha = sha256_file(dest)
-            if s.get("size") is not None and dest.stat().st_size != int(s["size"]):
-                raise SystemExit(f"{s['name']}: size mismatch: expected {s['size']}, got {dest.stat().st_size}")
-            if actual_sha != s["sha256"].lower():
-                raise SystemExit(f"{s['name']}: sha256 mismatch: expected {s['sha256']}, got {actual_sha}")
-            print(f"verify {s['name']}: {dest.stat().st_size} bytes, sha256 {actual_sha} OK", flush=True)
-            paths.append(dest)
+            name = s["name"]
+            kind = s.get("kind", "author_export")
+            if kind == "author_export":
+                dest = dl_dir / f"{name}.mxc"
+                print(f"fetch {name} [author_export]: {s['url']}", flush=True)
+                download(s["url"], dest)
+                actual_sha = sha256_file(dest)
+                if s.get("size") is not None and dest.stat().st_size != int(s["size"]):
+                    raise SystemExit(f"{name}: size mismatch: expected {s['size']}, got {dest.stat().st_size}")
+                if actual_sha != s["sha256"].lower():
+                    raise SystemExit(f"{name}: sha256 mismatch: expected {s['sha256']}, got {actual_sha}")
+                print(f"verify {name}: {dest.stat().st_size} bytes, sha256 {actual_sha} OK", flush=True)
+                paths.append(dest)
+            elif kind == "community_source_baked":
+                archive = dl_dir / f"{name}.source.zip"
+                print(f"fetch {name} [community_source_baked]: {s['url']}", flush=True)
+                download(s["url"], archive)
+                actual_sha = sha256_file(archive)
+                if s.get("size") is not None and archive.stat().st_size != int(s["size"]):
+                    raise SystemExit(f"{name}: source size mismatch: expected {s['size']}, got {archive.stat().st_size}")
+                if actual_sha != s["sha256"].lower():
+                    raise SystemExit(f"{name}: source sha256 mismatch: expected {s['sha256']}, got {actual_sha}")
+                print(f"verify {name} source: {archive.stat().st_size} bytes, sha256 {actual_sha} OK", flush=True)
+                source_archives.append((name, archive))
+                paths.append(bake_source_project(name, archive, dl_dir, s, log_dir))
 
         run_cmd = [sys.executable, str(MATRIX), "run"]
         for p in paths:
@@ -150,7 +247,7 @@ def main() -> int:
                           f"unexpected={unexpected}")
             else:
                 detail = f"drift={row.get('drift_categories')}"
-            print(f"  {'PASS' if ok else 'FAIL'} {name}: {detail}", flush=True)
+            print(f"  {'PASS' if ok else 'FAIL'} {name} [{s.get('kind', 'author_export')}]: {detail}", flush=True)
             if not ok:
                 failed.append(name)
 
@@ -159,7 +256,9 @@ def main() -> int:
             kept.mkdir(parents=True, exist_ok=True)
             for p in paths:
                 shutil.copy2(p, kept / p.name)
-            print(f"kept downloads: {kept}", flush=True)
+            for _name, archive in source_archives:
+                shutil.copy2(archive, kept / archive.name)
+            print(f"kept downloads (baked .mxc + source archives): {kept}", flush=True)
         if out_path:
             print(f"kept matrix output: {out_root}", flush=True)
         else:

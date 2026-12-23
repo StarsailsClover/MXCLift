@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 283,
+    "ms": 134,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa/wine_fox_15_kluonoa",
     "project_name": "wine_fox_15_kluonoa",
     "ysm_json_metadata_name": "K螺诺亚",
@@ -22,24 +22,24 @@
       "controller": 3
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_15_kluonoa.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n  Time      0.27s\n  Speed     3.7 files/s, 4.33 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-9mte6z91\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_15_kluonoa.mxc  v4    1.18 MB    0.26s\n        parse 0.10s | export 0.15s | container 0.1.2-unstable, schema mixel/character, 42 chunks\n        38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n  Time      0.12s\n  Speed     8.2 files/s, 9.66 MB/s\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     work/harness/roundtrip-matrix/rt-in-8_xycvh9\n  Output    work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_15_kluonoa.mxc  v4    1.18 MB    0.12s\n        parse 0.10s | export 0.01s | container 0.1.2-unstable, schema mixel/character, 42 chunks\n        38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 3680,
-    "compiler_ms": 3369,
+    "wall_ms": 4385,
+    "compiler_ms": 3921,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11",
     "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_15_kluonoa_stage/b6a34f8f365c8cf91105e41eb55237b10da99a2e617feebed0f3f7cbd716e1e1.mxc",
     "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_15_kluonoa.mxc",
     "size": 1239283,
-    "sha256": "038ad3878d007187ebfe762ac48744c18b91170977846cebccff3c9c7a8e9a10",
+    "sha256": "eac27de8db50829ec3aeba637541875940bb50a4ca9777a096343883a7d040e1",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_15_kluonoa.compile.log",
     "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
-    "stdout_tail": "[18:16:03] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_15_kluonoa_stage/b6a34f8f365c8cf91105e41eb55237b10da99a2e617feebed0f3f7cbd716e1e1.mxc\ndiagnostics=0\nms=3369\n",
+    "stdout_tail": "[22:31:32] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11\nstaged=work/harness/roundtrip-matrix/recompiled/_wine_fox_15_kluonoa_stage/b6a34f8f365c8cf91105e41eb55237b10da99a2e617feebed0f3f7cbd716e1e1.mxc\ndiagnostics=0\nms=3921\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -50,18 +50,20 @@
     "verification_ok": true,
     "chunk_count": 42,
     "programs": 1764,
+    "legacy_source_programs": 0,
     "targets": [
       "player"
     ]
   },
   "b": {
     "size": 1239283,
-    "sha256": "038ad3878d007187ebfe762ac48744c18b91170977846cebccff3c9c7a8e9a10",
+    "sha256": "eac27de8db50829ec3aeba637541875940bb50a4ca9777a096343883a7d040e1",
     "modelId": "hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11",
-    "containerId": "8e6a8d479f68c7972a6d0042984f99ff6a1d8806c4a557729437914e4c4f5a8a",
+    "containerId": "f446c2be8620f6c1de097d5c6d199effe20317e9e3be3a6747d31a2d7d05f851",
     "verification_ok": true,
     "chunk_count": 42,
     "programs": 1764,
+    "legacy_source_programs": 0,
     "targets": [
       "player"
     ]
@@ -98,10 +100,187 @@
       "thumbnails_equal": true,
       "thumbnail_source_a": null,
       "thumbnail_source_b": null,
+      "sound_count_a": 4,
+      "sound_count_b": 4,
+      "sounds_equal": false,
+      "sound_changed_count": 1,
+      "sound_diffs": [
+        {
+          "name": "horn_long",
+          "fields": {
+            "first_page_sha256": {
+              "a": "de5d37097108d77a9d17a72a33ce595ba4de070e9e1f401db9ff9af198e43214",
+              "b": "7eb3892510b5f7d0ee17eb892eecc10bf967ae6866a128bb61116a312f1bc7b5"
+            },
+            "stream_size": {
+              "a": 99589,
+              "b": 98941
+            },
+            "stream_sha256": {
+              "a": "bf397886094b6c7b5c398bf055085f30ae878798a422c355b2b2fae110753656",
+              "b": "b7b2ea0f57e91c7d38fbd0fbdac7247e2ab66c30ec3dd890f3d80c9234ecc153"
+            }
+          }
+        }
+      ],
+      "sounds_b": [
+        {
+          "name": "A Cup Of Liber-Tea",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 4016128,
+          "first_page_size": 47,
+          "first_page_sha256": "2d692f9973ec95d39b66fd8121aec0fee9223ba392a136677d216d552950705e",
+          "chunk_ids": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "chunk_count": 17,
+          "chunk_sizes": [
+            43678,
+            42324,
+            42970,
+            42902,
+            42021,
+            41154,
+            40839,
+            41384,
+            41687,
+            43167,
+            43538,
+            43255,
+            43190,
+            42287,
+            42463,
+            42270,
+            16866
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 696042,
+          "stream_sha256": "50b2aa81a6235de80936a41156839b436567b405eb202168f48d34f4f98dc7bf",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 19,
+          "ogg_error": null
+        },
+        {
+          "name": "horn",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 55616,
+          "first_page_size": 47,
+          "first_page_sha256": "429258f5e53a2aabad6d9e150fdd27e81ac26e98dc7a9d4879fd2e1a6723d649",
+          "chunk_ids": [
+            34
+          ],
+          "chunk_count": 1,
+          "chunk_sizes": [
+            12674
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 12721,
+          "stream_sha256": "4c362c1263a2fdf9357fab2902d237947ff5c904b52d51904b5276dd2b967e72",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 3,
+          "ogg_error": null
+        },
+        {
+          "name": "horn_long",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 368539,
+          "first_page_size": 47,
+          "first_page_sha256": "7eb3892510b5f7d0ee17eb892eecc10bf967ae6866a128bb61116a312f1bc7b5",
+          "chunk_ids": [
+            35,
+            36,
+            37
+          ],
+          "chunk_count": 3,
+          "chunk_sizes": [
+            37958,
+            47890,
+            13046
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 98941,
+          "stream_sha256": "b7b2ea0f57e91c7d38fbd0fbdac7247e2ab66c30ec3dd890f3d80c9234ecc153",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 5,
+          "ogg_error": null
+        },
+        {
+          "name": "萝莉摇",
+          "encoding": "OGG_OPUS",
+          "channels": 1,
+          "sample_rate": 48000,
+          "samples": 626688,
+          "first_page_size": 47,
+          "first_page_sha256": "4ccbaae78ae28447a34da446b686ca9a764c82341b4e0589465019edf6dca7cf",
+          "chunk_ids": [
+            38,
+            39,
+            40
+          ],
+          "chunk_count": 3,
+          "chunk_sizes": [
+            42385,
+            41038,
+            23880
+          ],
+          "missing_chunk_ids": [],
+          "stream_size": 107350,
+          "stream_sha256": "a9136b61c1f30a503ae15a1bea0353da64f7e1957955f040847629ce2dc1d682",
+          "starts_ogg": true,
+          "has_opus_head": true,
+          "valid_ogg": true,
+          "ends_eos": true,
+          "ogg_pages": 5,
+          "ogg_error": null
+        }
+      ],
+      "sound_names_a": [
+        "A Cup Of Liber-Tea",
+        "horn",
+        "horn_long",
+        "萝莉摇"
+      ],
+      "sound_names_b": [
+        "A Cup Of Liber-Tea",
+        "horn",
+        "horn_long",
+        "萝莉摇"
+      ],
       "modelId_a": "hash:3d5d5cf04b080f2b6cf49f5dfad6f71c9e28a9179a4d08bbfab75ab6b3cd9386",
       "modelId_b": "hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11",
       "containerId_a": "b2d37ca74399fd6b7ccf53f29a401f19e8e3b86ff76058a1ece2f5cd8c782f4a",
-      "containerId_b": "8e6a8d479f68c7972a6d0042984f99ff6a1d8806c4a557729437914e4c4f5a8a",
+      "containerId_b": "f446c2be8620f6c1de097d5c6d199effe20317e9e3be3a6747d31a2d7d05f851",
       "modelId_changed": true,
       "containerId_changed": true,
       "summary_a": "K螺诺亚",
@@ -358,12 +537,63 @@
       "raw_targets_equal": 1
     },
     "all_equal": true,
-    "raw_all_equal": true
+    "raw_all_equal": false
   },
   "image_pixel_diffs": [],
+  "audio_decode_diffs": [
+    {
+      "name": "horn_long",
+      "decoded_channels": 1,
+      "pcm_frames_a": 368539,
+      "pcm_frames_b": 368539,
+      "duration_equal": true,
+      "rms_a": 6218.076,
+      "rms_b": 6217.561,
+      "rms_diff": 47.714,
+      "silent": false,
+      "snr_db": 42.3,
+      "correlation": 0.99997,
+      "max_abs_diff": 646,
+      "bitrate_b_est": 103091.8
+    }
+  ],
+  "audio_compat": {
+    "compatible": true,
+    "migration": true,
+    "reason": "opus_lossy_transcode",
+    "changed_sounds": [
+      {
+        "name": "horn_long",
+        "decoded_channels": 1,
+        "pcm_frames_a": 368539,
+        "pcm_frames_b": 368539,
+        "duration_equal": true,
+        "rms_a": 6218.076,
+        "rms_b": 6217.561,
+        "rms_diff": 47.714,
+        "silent": false,
+        "snr_db": 42.3,
+        "correlation": 0.99997,
+        "max_abs_diff": 646,
+        "bitrate_b_est": 103091.8
+      }
+    ],
+    "problems": [],
+    "rules": {
+      "same_name_set_and_metadata": true,
+      "ogg_opus_valid": true,
+      "decoded_duration_equal": true,
+      "min_snr_db": 15.0,
+      "min_correlation": 0.95
+    }
+  },
   "error": null,
-  "elapsed_ms": 5997,
-  "drift_categories": [],
+  "elapsed_ms": 7678,
+  "drift_categories": [
+    "audio"
+  ],
+  "legacy_compat": null,
+  "compat_semantic_equal": null,
   "overall_semantic_equal": true,
-  "strict_semantic_equal": true
+  "strict_semantic_equal": false
 }
