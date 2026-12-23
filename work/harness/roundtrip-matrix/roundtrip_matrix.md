@@ -1,7 +1,7 @@
 # YSM 3.0 `.mxc` roundtrip fidelity matrix
 
-> 生成时间：2026-12-23T18:18:02+08:00（Asia/Shanghai）
-> 工具链：YSMParser 0.4.1 + radio-value fix + physics restore（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`；`physics_case_snap4` 使用本地 snap4 raw 编译子集 `dev/1.20 9f11443`
+> 生成时间：2026-12-23T19:03:31+08:00（Asia/Shanghai）
+> 工具链：YSMParser 0.4.1 + radio-value fix + physics restore + WEBP avatar passthrough（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`；`physics_case_snap4` 使用本地 snap4 raw 编译子集 `dev/1.20 9f11443`
 > 口径：A = 原始 `.mxc`；B = YSMParser 还原工程经 `MxcCompile` 重打包的 `.mxc`；数值容差 `0.001`；manifest settings（config_forms read/write/label 程序）逐项对账
 
 ## 1. 总览
@@ -12,9 +12,9 @@
 | YSMParser 还原成功 | 34 / 34 |
 | MxcCompile 干净重编译（diagnostics=0） | 34 / 34 |
 | 完成 restore→recompile→decode | 34 / 34 |
-| 严格逐项语义一致（原始槽位、原始动画结构） | 17 / 34 |
-| 归一化语义一致（空占位归一 + 结构化对账） | 31 / 34 |
-| 仅因归一化而转为一致 | 14 / 34 |
+| 严格逐项语义一致（原始槽位、原始动画结构） | 18 / 34 |
+| 归一化语义一致（空占位归一 + 结构化对账） | 34 / 34 |
+| 仅因归一化而转为一致 | 16 / 34 |
 | 原始程序槽位 A → B | 34823 → 34431 |
 | 原始槽位缺失 / 额外（B 相对 A） | 392 / 0 |
 | 空占位程序（format=1, `01 04` Unset） A / B | 392 / 0 |
@@ -29,9 +29,7 @@
 
 ### 漂移类别计数（归一化后）
 
-| 类别 | 模型数 |
-|---|---:|
-| `images` | 3 |
+全部模型无漂移。
 
 ### 分组
 
@@ -40,9 +38,8 @@
 | baseline | 1 | 1 | 1 | 1 | 1 |
 | cases | 7 | 7 | 7 | 7 | 7 |
 | misc | 4 | 4 | 4 | 4 | 4 |
-| wine_fox | 22 | 22 | 22 | 5 | 19 |
-
-<!-- Gi  t  H ub  @ Sta rs  a i  l s C  l  o ve  r -->
+| wine_fox | 22 | 22 | 22 | 6 | 22 |
+<!-- Git Hu b@ Star sa i l sC lo v e r -->
 
 ## 2. 逐模型矩阵
 
@@ -72,7 +69,7 @@
 | wine_fox_10_zhiban | wine_fox | 192541→200655 (+8114) | 10 | 1914/0 | 968→786 | 786→786 (786/786/786) | 246/246 ✓ | 1008/1008 ✓ / 21 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_11_salesperson | wine_fox | 104409→106444 (+2035) | 14 | 1736/0 | 795→781 | 781→781 (781/781/781) | 113/113 ✓ | 302/302 ✓ / 64 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_12_little | wine_fox | 141056→144012 (+2956) | 17 | 1892/0 | 822→808 | 808→808 (808/808/808) | 183/183 ✓ | 494/494 ✓ / 64 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
-| wine_fox_13_matured | wine_fox | 475902→482591 (+6689) | 13 | 2470/0 | 1560→1560 | 1560→1560 (1560/1560/1560) | 272/272 ✓ | 668/668 ✓ / 65 | ✗ | ✓ | ✓ | ✗ | ✗ | images |
+| wine_fox_13_matured | wine_fox | 475902→482072 (+6170) | 13 | 2379/0 | 1560→1560 | 1560→1560 (1560/1560/1560) | 272/272 ✓ | 668/668 ✓ / 65 | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | wine_fox_14_momo | wine_fox | 3412582→3415472 (+2890) | 21 | 5381/0 | 1092→1078 | 1078→1078 (1078/1078/1078) | 313/313 ✓ | 557/557 ✓ / 13 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_15_kluonoa | wine_fox | 1233477→1239283 (+5806) | 38 | 3369/0 | 1764→1764 | 1764→1764 (1764/1764/1764) | 283/283 ✓ | 1196/1196 ✓ / 80 | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | wine_fox_16_tactics | wine_fox | 1427914→1428523 (+609) | 34 | 4315/0 | 990→976 | 976→976 (976/976/976) | 155/155 ✓ | 1094/1094 ✓ / 273 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
@@ -80,16 +77,15 @@
 | wine_fox_18_wedding | wine_fox | 1779366→1804749 (+25383) | 45 | 5876/0 | 1179→1165 | 1165→1165 (1165/1165/1165) | 530/530 ✓ | 4707/4707 ✓ / 134 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_19_nine_tailed | wine_fox | 1452076→1451279 (-797) | 43 | 4542/0 | 1559→1545 | 1545→1545 (1545/1545/1545) | 405/405 ✓ | 1259/1259 ✓ / 138 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_20_survivor | wine_fox | 895867→903018 (+7151) | 16 | 2989/0 | 706→692 | 692→692 (692/692/692) | 208/208 ✓ | 1375/1375 ✓ / 115 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
-| wine_fox_21_saint | wine_fox | 1634168→1636679 (+2511) | 42 | 5016/0 | 1176→1162 | 1162→1162 (1162/1162/1162) | 212/212 ✓ | 818/818 ✓ / 43 | ✗ | ✓ | ✓ | ✗ | ✗ | images |
-| wine_fox_22_elf | wine_fox | 1507739→1508834 (+1095) | 30 | 5278/0 | 1449→1435 | 1435→1435 (1435/1435/1435) | 247/247 ✓ | 565/565 ✓ / 91 | ✗ | ✓ | ✓ | ✗ | ✗ | images |
+| wine_fox_21_saint | wine_fox | 1634168→1633386 (-782) | 42 | 4371/0 | 1176→1162 | 1162→1162 (1162/1162/1162) | 212/212 ✓ | 818/818 ✓ / 43 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
+| wine_fox_22_elf | wine_fox | 1507739→1505541 (-2198) | 30 | 4346/0 | 1449→1435 | 1435→1435 (1435/1435/1435) | 247/247 ✓ | 565/565 ✓ / 91 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
+<!-- Git Hu b@ Star sa i l sC lo v e r -->
 
 > 编译路径说明：`physics_case_snap4` 的 B 由本地 snap4 raw 编译子集重打包，因为公开 snap2 jar 不包含 `Player ModelData.physics` 字段；该模型 physics 结构、3 个 source 程序与 bytecode 均逐项一致，其余模型仍使用官方 snap2 jar。
 
 ## 3. 归一化明细：空占位程序被 YSMParser 去除
 
-<!-- G  itH u  b  @  St  a r sa  i  ls C  l o v  er -->
-
-以下 16 个模型原始槽位/动画结构不一致：YSMParser 还原时去掉了空占位程序（`format=1`, bytecode `01 04`, 解码为空语句 / `(unset)`），MxcCompile 写回紧凑序列。剔除空占位后，有效程序序列与其它结构全部一致，属于语义等价规范化，不是数据丢失。其中 14 个模型因此归一化全通过；`wine_fox_21_saint` / `wine_fox_22_elf` 另有图片重编码漂移（见 §4）。
+以下 16 个模型原始槽位/动画结构不一致：YSMParser 还原时去掉了空占位程序（`format=1`, bytecode `01 04`, 解码为空语句 / `(unset)`），MxcCompile 写回紧凑序列。剔除空占位后，有效程序序列与其它结构全部一致，属于语义等价规范化，不是数据丢失。其中 16 个模型因此归一化全通过。
 
 | model | raw slots A→B | empty placeholders A / B | effective progs A→B | effective text/sexpr/bc | normalized animation | normalized overall |
 |---|---:|---:|---:|---:|---|---|
@@ -107,49 +103,18 @@
 | wine_fox_18_wedding | 1179→1165 | 14 / 0 | 1165→1165 | 1165/1165/1165 | ✓ | ✓ |
 | wine_fox_19_nine_tailed | 1559→1545 | 14 / 0 | 1545→1545 | 1545/1545/1545 | ✓ | ✓ |
 | wine_fox_20_survivor | 706→692 | 14 / 0 | 692→692 | 692/692/692 | ✓ | ✓ |
-| wine_fox_21_saint | 1176→1162 | 14 / 0 | 1162→1162 | 1162/1162/1162 | ✓ | ✗ |
-| wine_fox_22_elf | 1449→1435 | 14 / 0 | 1435→1435 | 1435/1435/1435 | ✓ | ✗ |
+| wine_fox_21_saint | 1176→1162 | 14 / 0 | 1162→1162 | 1162/1162/1162 | ✓ | ✓ |
+| wine_fox_22_elf | 1449→1435 | 14 / 0 | 1435→1435 | 1435/1435/1435 | ✓ | ✓ |
 
 ## 4. 失败与漂移明细
 
-### wine_fox_13_matured
-
-- group: `wine_fox`; error: `None`; drift: `images`
-- YSMParser: ok, files=13, breakdown={"models": 2, "animations": 6, "textures": 1, "avatar": 1, "lang": 2, "functions": 0, "controller": 0}
-- MxcCompile: ok, compiler_ms=2470, diagnostics=0
-- physics keys A=[] B=[]
-- 图像 chunk 差异（原始编码/hash，不涉及引用语义的 blob id 重排）：
-  - `blob-3`: A WEBP size=3672 decode=8388736 hash=`426c057493d94eb0` → B AVIF size=4191 decode=8388736 hash=`b00d1199365ec2b4`; render-target 纹理引用 A=False B=False
-  - 像素对比 `blob-3` 128×128: diff_pixels=16290/16384, max_abs_diff=15, mean_abs_diff=1.4573, RMSE=2.2137, PSNR=41.23 dB
-
-### wine_fox_21_saint
-
-- group: `wine_fox`; error: `None`; drift: `images`
-- YSMParser: ok, files=42, breakdown={"models": 4, "animations": 8, "textures": 11, "avatar": 2, "lang": 2, "functions": 1, "controller": 2}
-- MxcCompile: ok, compiler_ms=5016, diagnostics=0
-- physics keys A=[] B=[]
-- 图像 chunk 差异（原始编码/hash，不涉及引用语义的 blob id 重排）：
-  - `blob-11`: A WEBP size=10040 decode=15728880 hash=`091d1e7e33a1413e` → B AVIF size=13333 decode=15728880 hash=`125b823147da2a4b`; render-target 纹理引用 A=False B=False
-  - 像素对比 `blob-11` 240×240: diff_pixels=57285/57600, max_abs_diff=32, mean_abs_diff=1.3755, RMSE=2.5365, PSNR=40.05 dB
-
-### wine_fox_22_elf
-
-<!-- G  i  t  H  ub  @  Stars  a  i l  sC  l ov  e r -->
-
-- group: `wine_fox`; error: `None`; drift: `images`
-- YSMParser: ok, files=30, breakdown={"models": 3, "animations": 9, "textures": 4, "avatar": 2, "lang": 2, "functions": 0, "controller": 1}
-- MxcCompile: ok, compiler_ms=5278, diagnostics=0
-- physics keys A=[] B=[]
-- 图像 chunk 差异（原始编码/hash，不涉及引用语义的 blob id 重排）：
-  - `blob-6`: A WEBP size=10040 decode=15728880 hash=`091d1e7e33a1413e` → B AVIF size=13333 decode=15728880 hash=`125b823147da2a4b`; render-target 纹理引用 A=False B=False
-  - 像素对比 `blob-6` 240×240: diff_pixels=57285/57600, max_abs_diff=32, mean_abs_diff=1.3755, RMSE=2.5365, PSNR=40.05 dB
+全部模型通过 restore → recompile → normalized semantic parity，无失败或漂移。
 
 ## 5. 结论
 
-- **34/34** 模型可被 YSMParser 0.4.1 还原；**34/34** 可被 MxcCompile 无诊断重编译（YSMParser 0.4.1 + radio-value fix + physics restore；`wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 已消除，`physics_case_snap4` 的 physics 由 snap4 raw 子集无损重打包）。
-- 严格逐项一致 **17/34**；归一化后 **31/34**。差异集中在：
+- **34/34** 模型可被 YSMParser 0.4.1 还原；**34/34** 可被 MxcCompile 无诊断重编译（YSMParser 0.4.1 + radio-value fix + physics restore + WEBP avatar passthrough；`wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 已消除，`physics_case_snap4` 的 physics 由 snap4 raw 子集无损重打包，3 个 WEBP 头像原始字节直通）。
+- 严格逐项一致 **18/34**；归一化后 **34/34**。差异集中在：
   1. **空占位程序规范化**（16 个 winefox 模型）：YSMParser 去除动画 instruction keyframe 中的空 `(unset)` 占位程序，有效程序序列完全一致（详见 §3）。
-  2. **图片重编码损耗**（3 个模型）：辅助图片 chunk（非 render-target 纹理或未变纹理层）由 WEBP 重编码为 AVIF，解码像素有损但 PSNR ≈ 40–41 dB，`decode_size` 一致；见 §4 明细。
 - 全库 **6665/6665** 骨骼、**29517/29517** cube 语义（容差 `0.001`，忽略顶点/索引顺序）、**34431/34431** 有效程序文本一致；几何与 Molang 语义保真度极高。
 
 ## 6. 复现
@@ -159,7 +124,8 @@ python3 work/harness/snap4_compiler.py          # 首次或强制重建 snap4 �
 python3 work/harness/roundtrip_matrix.py run
 python3 work/harness/roundtrip_matrix.py summary
 ```
+<!-- Git Hu b@ Star sa i l sC lo v e r -->
 
-先决条件：YSMParser v0.4.1 依次应用补丁 `work/harness/patches/ysmp-radio-value.patch`、`work/harness/patches/ysmp-physics-restore.patch` 并重建（见 `work/harness/README.md`）；`physics_case_snap4` 的 snap4 编译器由 `work/harness/snap4_compiler.py` 从 `recon/ysm-src` 的 `9f11443` 构建，需要 `work/libs/*.jar` 与 `samples/ysm-3.0-snap2-forge+mc1.20.1.jar`（均不入库）。
+先决条件：YSMParser v0.4.1 依次应用补丁 `work/harness/patches/ysmp-radio-value.patch`、`work/harness/patches/ysmp-physics-restore.patch`、`work/harness/patches/ysmp-webp-avatar.patch` 并重建（见 `work/harness/README.md`）；`physics_case_snap4` 的 snap4 编译器由 `work/harness/snap4_compiler.py` 从 `recon/ysm-src` 的 `9f11443` 构建，需要 `work/libs/*.jar` 与 `samples/ysm-3.0-snap2-forge+mc1.20.1.jar`（均不入库）。
 
 脚本路径：`work/harness/roundtrip_matrix.py`；汇总：`work/harness/roundtrip-matrix/roundtrip_matrix.md` / `.json`；逐模型原始记录：`work/harness/roundtrip-matrix/models/*.json`。

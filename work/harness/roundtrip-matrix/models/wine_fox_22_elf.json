@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 311,
+    "ms": 279,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_22_elf/wine_fox_22_elf",
     "project_name": "wine_fox_22_elf",
     "ysm_json_metadata_name": "精灵酒狐",
@@ -22,24 +22,24 @@
       "controller": 1
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_22_elf.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  30 files: models 3, animations 9, textures 4, sounds 8, controller 1, avatar 2, lang 2\n  Time      0.30s\n  Speed     3.3 files/s, 4.78 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_22_elf\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-b25a9_u6\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_22_elf\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_22_elf.mxc  v4    1.44 MB    0.27s\n        parse 0.13s | export 0.13s | container 0.1.2-unstable, schema mixel/character, 43 chunks\n        30 files: models 3, animations 9, textures 4, sounds 8, controller 1, avatar 2, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  30 files: models 3, animations 9, textures 4, sounds 8, controller 1, avatar 2, lang 2\n  Time      0.27s\n  Speed     3.7 files/s, 5.31 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_22_elf\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-sohhc5q6\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_22_elf\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_22_elf.mxc  v4    1.44 MB    0.25s\n        parse 0.11s | export 0.13s | container 0.1.2-unstable, schema mixel/character, 43 chunks\n        30 files: models 3, animations 9, textures 4, sounds 8, controller 1, avatar 2, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 5571,
-    "compiler_ms": 5278,
+    "wall_ms": 4619,
+    "compiler_ms": 4346,
     "diagnostics": 0,
     "diag_messages": [],
-    "modelId": "hash:0a4be0c2125f18a6facf3aceb4ba91e1080870eaf9deeb8cd599620932c6af79",
-    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_22_elf_stage/45ee72a4af7e362ac2fee50743f3df9526ea79707a09d4e690ca614617c0074c.mxc",
+    "modelId": "hash:557402cfcfeeaaad8c8b02df5f67a7466d7075da85fa59c98dc8b2588719451a",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_22_elf_stage/8f4d9daae707e66d28c55cb6de72801a99e4f9e377c6f59345e6578d18bd9289.mxc",
     "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_22_elf.mxc",
-    "size": 1508834,
-    "sha256": "5d6d9a58afdc5d8ce58b4140e64355366939ed917ea04aa954a3b0a316456cd9",
+    "size": 1505541,
+    "sha256": "60e4143794d74c923812686c0b011c49fc1b9762deb07bcbc04bc64b06ba1a52",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_22_elf.compile.log",
     "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
-    "stdout_tail": "[18:16:57] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:0a4be0c2125f18a6facf3aceb4ba91e1080870eaf9deeb8cd599620932c6af79\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_22_elf_stage/45ee72a4af7e362ac2fee50743f3df9526ea79707a09d4e690ca614617c0074c.mxc\ndiagnostics=0\nms=5278\n",
+    "stdout_tail": "[19:02:19] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:557402cfcfeeaaad8c8b02df5f67a7466d7075da85fa59c98dc8b2588719451a\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_22_elf_stage/8f4d9daae707e66d28c55cb6de72801a99e4f9e377c6f59345e6578d18bd9289.mxc\ndiagnostics=0\nms=4346\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -56,10 +56,10 @@
     ]
   },
   "b": {
-    "size": 1508834,
-    "sha256": "5d6d9a58afdc5d8ce58b4140e64355366939ed917ea04aa954a3b0a316456cd9",
-    "modelId": "hash:0a4be0c2125f18a6facf3aceb4ba91e1080870eaf9deeb8cd599620932c6af79",
-    "containerId": "98de36d450b281b23999adfc216d70c86b1c2391ba13fa8015238e454b002d8b",
+    "size": 1505541,
+    "sha256": "60e4143794d74c923812686c0b011c49fc1b9762deb07bcbc04bc64b06ba1a52",
+    "modelId": "hash:557402cfcfeeaaad8c8b02df5f67a7466d7075da85fa59c98dc8b2588719451a",
+    "containerId": "abe772dcce9690f95a0d24fb58b73169dd3fcfba71ddfb4f27b2821ca648a3f1",
     "verification_ok": true,
     "chunk_count": 43,
     "programs": 1435,
@@ -72,8 +72,8 @@
     "container": {
       "verification_ok": true,
       "size_a": 1507739,
-      "size_b": 1508834,
-      "size_delta": 1095,
+      "size_b": 1505541,
+      "size_delta": -2198,
       "chunk_count_a": 43,
       "chunk_count_b": 43,
       "chunk_count_equal": true,
@@ -90,42 +90,20 @@
       "chunk_kinds_equal": true,
       "image_count_a": 6,
       "image_count_b": 6,
-      "image_multiset_equal": false,
-      "image_dimension_multiset_equal": false,
-      "image_multiset_hit": 5,
-      "image_hash_order_equal": false,
-      "image_diffs": [
-        {
-          "chunk_type": "blob-6",
-          "a_chunk_type": "blob-6",
-          "b_chunk_type": "blob-6",
-          "a": {
-            "type": "blob-6",
-            "encoding": "WEBP",
-            "size": 10040,
-            "decode_size": 15728880,
-            "hash": "091d1e7e33a1413ec1ccdd8730cf6133408545e57d0d4af1d633c6de366671f6"
-          },
-          "b": {
-            "type": "blob-6",
-            "encoding": "AVIF",
-            "size": 13333,
-            "decode_size": 15728880,
-            "hash": "125b823147da2a4ba5393bffd7baab74039d1653acff2af1b26761b8fb86202a"
-          },
-          "referenced_by_render_target_a": false,
-          "referenced_by_render_target_b": false
-        }
-      ],
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 6,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
       "thumbnails_equal": true,
       "thumbnail_source_a": null,
       "thumbnail_source_b": null,
       "modelId_a": "hash:be1fddaf8c71e287bf86bd306f113f89cb026e68560c429886389c567f5fd41f",
-      "modelId_b": "hash:0a4be0c2125f18a6facf3aceb4ba91e1080870eaf9deeb8cd599620932c6af79",
+      "modelId_b": "hash:557402cfcfeeaaad8c8b02df5f67a7466d7075da85fa59c98dc8b2588719451a",
       "containerId_a": "7a488f10377b43411e890a79bc34c798a9a508ebe373f4117c642062a1e58dc2",
-      "containerId_b": "98de36d450b281b23999adfc216d70c86b1c2391ba13fa8015238e454b002d8b",
+      "containerId_b": "abe772dcce9690f95a0d24fb58b73169dd3fcfba71ddfb4f27b2821ca648a3f1",
       "modelId_changed": true,
       "containerId_changed": true,
       "summary_a": "精灵酒狐",
@@ -631,29 +609,13 @@
       "targets_equal": 2,
       "raw_targets_equal": 1
     },
-    "all_equal": false,
+    "all_equal": true,
     "raw_all_equal": false
   },
-  "image_pixel_diffs": [
-    {
-      "chunk_type": "blob-6",
-      "a_encoding": "WEBP",
-      "b_encoding": "AVIF",
-      "width": 240,
-      "height": 240,
-      "pixels": 57600,
-      "diff_pixels": 57285,
-      "max_abs_diff": 32,
-      "mean_abs_diff": 1.3755,
-      "rmse": 2.5365,
-      "psnr_db": 40.05
-    }
-  ],
+  "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 8582,
-  "drift_categories": [
-    "images"
-  ],
-  "overall_semantic_equal": false,
+  "elapsed_ms": 7522,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
   "strict_semantic_equal": false
 }

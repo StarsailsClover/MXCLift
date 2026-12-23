@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T18:18:02+08:00",
+  "generated_at": "2026-12-23T19:03:31+08:00",
   "tool_versions": {
-    "ysmp": "0.4.1+radio-value-fix+physics-restore",
+    "ysmp": "0.4.1+radio-value-fix+physics-restore+webp-avatar-passthrough",
     "official_jar": "ysm-3.0-snap2-forge+mc1.20.1.jar",
     "snap4_subset": "dev/1.20 9f11443 raw compiler (physics_case_snap4)",
     "tolerance": 0.001
@@ -2239,13 +2239,13 @@
       "mxc_a": "samples/mxc-all/wine_fox_13_matured.mxc",
       "mxc_b": "work/harness/roundtrip-matrix/recompiled/wine_fox_13_matured.mxc",
       "size_a": 475902,
-      "size_b": 482591,
-      "size_delta": 6689,
+      "size_b": 482072,
+      "size_delta": 6170,
       "modelId_a": "hash:76afb570bdd88363d4376d424b5b5c6281322771741fdaea56571e1dbc4762e1",
-      "modelId_b": "hash:b3274122a35011517c884df60a2f7bcf505fd15d81f4a17f201c33929a4c16c2",
+      "modelId_b": "hash:1aa0658b46beff877471f3d59f27b67b367e347af141ffebe117b64c63897111",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 342,
+      "ysmp_ms": 334,
       "ysmp_files": 13,
       "ysmp_breakdown": {
         "models": 2,
@@ -2257,8 +2257,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2470,
-      "wall_ms": 2777,
+      "compile_ms": 2379,
+      "wall_ms": 2694,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2267,48 +2267,12 @@
       "chunk_count_a": 6,
       "chunk_count_b": 6,
       "chunk_count_equal": true,
-      "images_equal": false,
+      "images_equal": true,
       "image_count_a": 2,
       "image_count_b": 2,
-      "image_multiset_hit": 1,
-      "image_diffs": [
-        {
-          "chunk_type": "blob-3",
-          "a_chunk_type": "blob-3",
-          "b_chunk_type": "blob-3",
-          "a": {
-            "type": "blob-3",
-            "encoding": "WEBP",
-            "size": 3672,
-            "decode_size": 8388736,
-            "hash": "426c057493d94eb0239b4be25f1c9494efcd360cdda2aade414c888aeee2b642"
-          },
-          "b": {
-            "type": "blob-3",
-            "encoding": "AVIF",
-            "size": 4191,
-            "decode_size": 8388736,
-            "hash": "b00d1199365ec2b4047bffd4c3c6dd2532e11de667a5d660811a2aaa742108b3"
-          },
-          "referenced_by_render_target_a": false,
-          "referenced_by_render_target_b": false
-        }
-      ],
-      "image_pixel_diffs": [
-        {
-          "chunk_type": "blob-3",
-          "a_encoding": "WEBP",
-          "b_encoding": "AVIF",
-          "width": 128,
-          "height": 128,
-          "pixels": 16384,
-          "diff_pixels": 16290,
-          "max_abs_diff": 15,
-          "mean_abs_diff": 1.4573,
-          "rmse": 2.2137,
-          "psnr_db": 41.23
-        }
-      ],
+      "image_multiset_hit": 2,
+      "image_diffs": [],
+      "image_pixel_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -2345,13 +2309,11 @@
       "cubes_raw_equal": 65,
       "targets_equal": 1,
       "targets_common": 1,
-      "overall_semantic_equal": false,
-      "strict_semantic_equal": false,
-      "drift_categories": [
-        "images"
-      ],
+      "overall_semantic_equal": true,
+      "strict_semantic_equal": true,
+      "drift_categories": [],
       "error": null,
-      "elapsed_ms": 8138,
+      "elapsed_ms": 7427,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -2949,13 +2911,13 @@
       "mxc_a": "samples/mxc-all/wine_fox_21_saint.mxc",
       "mxc_b": "work/harness/roundtrip-matrix/recompiled/wine_fox_21_saint.mxc",
       "size_a": 1634168,
-      "size_b": 1636679,
-      "size_delta": 2511,
+      "size_b": 1633386,
+      "size_delta": -782,
       "modelId_a": "hash:84ff05cd8f308f4a30e124cbbc670b5b7683f33c50d0f336910f438c7ed8aaed",
-      "modelId_b": "hash:b89701405ddb9b2a642582cb1927ba0ba8779d05d8901a1fa16cb1d3526548cc",
+      "modelId_b": "hash:4ecbf13a98f7a9c8119ed9a419d1fc90e5a48d858fcad51d3ecd6390adb260ac",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 340,
+      "ysmp_ms": 341,
       "ysmp_files": 42,
       "ysmp_breakdown": {
         "models": 4,
@@ -2967,8 +2929,8 @@
         "controller": 2
       },
       "compile_ok": true,
-      "compile_ms": 5016,
-      "wall_ms": 5309,
+      "compile_ms": 4371,
+      "wall_ms": 4639,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -2977,48 +2939,12 @@
       "chunk_count_a": 55,
       "chunk_count_b": 55,
       "chunk_count_equal": true,
-      "images_equal": false,
+      "images_equal": true,
       "image_count_a": 13,
       "image_count_b": 13,
-      "image_multiset_hit": 12,
-      "image_diffs": [
-        {
-          "chunk_type": "blob-11",
-          "a_chunk_type": "blob-11",
-          "b_chunk_type": "blob-11",
-          "a": {
-            "type": "blob-11",
-            "encoding": "WEBP",
-            "size": 10040,
-            "decode_size": 15728880,
-            "hash": "091d1e7e33a1413ec1ccdd8730cf6133408545e57d0d4af1d633c6de366671f6"
-          },
-          "b": {
-            "type": "blob-11",
-            "encoding": "AVIF",
-            "size": 13333,
-            "decode_size": 15728880,
-            "hash": "125b823147da2a4ba5393bffd7baab74039d1653acff2af1b26761b8fb86202a"
-          },
-          "referenced_by_render_target_a": false,
-          "referenced_by_render_target_b": false
-        }
-      ],
-      "image_pixel_diffs": [
-        {
-          "chunk_type": "blob-11",
-          "a_encoding": "WEBP",
-          "b_encoding": "AVIF",
-          "width": 240,
-          "height": 240,
-          "pixels": 57600,
-          "diff_pixels": 57285,
-          "max_abs_diff": 32,
-          "mean_abs_diff": 1.3755,
-          "rmse": 2.5365,
-          "psnr_db": 40.05
-        }
-      ],
+      "image_multiset_hit": 13,
+      "image_diffs": [],
+      "image_pixel_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -3055,13 +2981,11 @@
       "cubes_raw_equal": 43,
       "targets_equal": 3,
       "targets_common": 3,
-      "overall_semantic_equal": false,
+      "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [
-        "images"
-      ],
+      "drift_categories": [],
       "error": null,
-      "elapsed_ms": 8836,
+      "elapsed_ms": 7998,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
@@ -3071,13 +2995,13 @@
       "mxc_a": "samples/mxc-all/wine_fox_22_elf.mxc",
       "mxc_b": "work/harness/roundtrip-matrix/recompiled/wine_fox_22_elf.mxc",
       "size_a": 1507739,
-      "size_b": 1508834,
-      "size_delta": 1095,
+      "size_b": 1505541,
+      "size_delta": -2198,
       "modelId_a": "hash:be1fddaf8c71e287bf86bd306f113f89cb026e68560c429886389c567f5fd41f",
-      "modelId_b": "hash:0a4be0c2125f18a6facf3aceb4ba91e1080870eaf9deeb8cd599620932c6af79",
+      "modelId_b": "hash:557402cfcfeeaaad8c8b02df5f67a7466d7075da85fa59c98dc8b2588719451a",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 311,
+      "ysmp_ms": 279,
       "ysmp_files": 30,
       "ysmp_breakdown": {
         "models": 3,
@@ -3089,8 +3013,8 @@
         "controller": 1
       },
       "compile_ok": true,
-      "compile_ms": 5278,
-      "wall_ms": 5571,
+      "compile_ms": 4346,
+      "wall_ms": 4619,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -3099,48 +3023,12 @@
       "chunk_count_a": 43,
       "chunk_count_b": 43,
       "chunk_count_equal": true,
-      "images_equal": false,
+      "images_equal": true,
       "image_count_a": 6,
       "image_count_b": 6,
-      "image_multiset_hit": 5,
-      "image_diffs": [
-        {
-          "chunk_type": "blob-6",
-          "a_chunk_type": "blob-6",
-          "b_chunk_type": "blob-6",
-          "a": {
-            "type": "blob-6",
-            "encoding": "WEBP",
-            "size": 10040,
-            "decode_size": 15728880,
-            "hash": "091d1e7e33a1413ec1ccdd8730cf6133408545e57d0d4af1d633c6de366671f6"
-          },
-          "b": {
-            "type": "blob-6",
-            "encoding": "AVIF",
-            "size": 13333,
-            "decode_size": 15728880,
-            "hash": "125b823147da2a4ba5393bffd7baab74039d1653acff2af1b26761b8fb86202a"
-          },
-          "referenced_by_render_target_a": false,
-          "referenced_by_render_target_b": false
-        }
-      ],
-      "image_pixel_diffs": [
-        {
-          "chunk_type": "blob-6",
-          "a_encoding": "WEBP",
-          "b_encoding": "AVIF",
-          "width": 240,
-          "height": 240,
-          "pixels": 57600,
-          "diff_pixels": 57285,
-          "max_abs_diff": 32,
-          "mean_abs_diff": 1.3755,
-          "rmse": 2.5365,
-          "psnr_db": 40.05
-        }
-      ],
+      "image_multiset_hit": 6,
+      "image_diffs": [],
+      "image_pixel_diffs": [],
       "thumbnails_equal": true,
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
@@ -3177,13 +3065,11 @@
       "cubes_raw_equal": 91,
       "targets_equal": 2,
       "targets_common": 2,
-      "overall_semantic_equal": false,
+      "overall_semantic_equal": true,
       "strict_semantic_equal": false,
-      "drift_categories": [
-        "images"
-      ],
+      "drift_categories": [],
       "error": null,
-      "elapsed_ms": 8582,
+      "elapsed_ms": 7522,
       "physics_keys_a": [],
       "physics_keys_b": []
     }
@@ -3191,8 +3077,8 @@
   "totals": {
     "ysmp_ok": 34,
     "compile_ok": 34,
-    "overall_semantic_equal": 31,
-    "strict_semantic_equal": 17,
+    "overall_semantic_equal": 34,
+    "strict_semantic_equal": 18,
     "programs_a": 34431,
     "programs_b": 34431,
     "programs_text_equal": 34431,
@@ -3216,10 +3102,9 @@
     "manifest_settings_equal": 34,
     "models": 34,
     "roundtrip_completed": 34,
-    "full_semantic_parity": 31,
-    "strict_full_semantic_parity": 17,
-    "normalization_recovered": 14,
-    "drift_images": 3
+    "full_semantic_parity": 34,
+    "strict_full_semantic_parity": 18,
+    "normalization_recovered": 16
   },
   "by_group": {
     "cases": {
@@ -3264,15 +3149,15 @@
     "wine_fox": {
       "ysmp_ok": 22,
       "compile_ok": 22,
-      "overall_semantic_equal": 19,
-      "images_equal": 19,
+      "overall_semantic_equal": 22,
+      "images_equal": 22,
       "thumbnails_equal": 22,
       "manifest_info_equal": 22,
       "manifest_targets_equal": 22,
       "manifest_stats_equal": 22,
       "manifest_settings_equal": 22,
       "chunk_count_equal": 22,
-      "strict_semantic_equal": 5
+      "strict_semantic_equal": 6
     }
   }
 }

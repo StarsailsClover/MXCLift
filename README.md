@@ -77,18 +77,18 @@ A second regression closes the **original `.mxc` (A) → YSMParser 0.4.1 restore
 | Metric | Result |
 |---|---:|
 | Restored → repacked → decoded | **34 / 34** |
-| Clean `MxcCompile` (`diagnostics=0`) | **34 / 34** (after the local YSMParser radio-value + physics-restore fixes) |
-| Strict semantic parity (raw slots / raw animation layout) | **17 / 34** |
-| Normalized semantic parity (empty instruction placeholders collapsed) | **31 / 34** |
+| Clean `MxcCompile` (`diagnostics=0`) | **34 / 34** (after the local YSMParser radio-value + physics-restore + WEBP-avatar fixes) |
+| Strict semantic parity (raw slots / raw animation layout) | **18 / 34** |
+| Normalized semantic parity (empty instruction placeholders collapsed) | **34 / 34** |
 | Program slots A → B / effective programs after stripping placeholders | **34,823 → 34,431** / **34,431 → 34,431** |
 | Effective programs with equal decompiled text / S-expr / bytecode | **34,431 / 34,431** each |
 | Empty instruction placeholders (`format=1`, bytecode `01 04`, decoded `(unset)`) | **392 → 0** (16 wine_fox models; semantically neutral) |
 | Bones equal / cube semantic hits (corner + UV, tolerance `1e-3`, order-insensitive) | **6,665 / 6,665** / **29,517 / 29,517** |
 | Manifest `info.settings` equal | **34 / 34** (includes `config_forms` read/write/label programs) |
-| Remaining non-parity | 3 auxiliary image chunks re-encoded WEBP→AVIF (PSNR 40.05–41.23 dB, same `decode_size`) |
+| Remaining non-parity | **none** (all 34 models pass normalized semantic parity; 16 wine_fox models differ only by stripped empty instruction placeholders) |
 
 <!-- Gi t   H u   b@St a r s  a   i   l   s   C   lo  v e  r -->
-> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. The local YSMParser 0.4.1 radio-value fix ([`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)) emits `value: ""` for action-only radio `config_forms` instead of `"0"`, eliminating `wine_fox_08_sta`'s 2 `MOLANG_SYNTAX_DEGRADED` diagnostics and restoring its `return;` write program. The physics-restore fix ([`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)) exports `Player ModelData.physics` to `physics/main.json` + `files.player.physics`; `physics_case_snap4` is repacked by the local snap4 raw compiler subset (`work/harness/snap4_compiler.py`, because the public snap2 jar does not serialise `physics`) and its physics model, 3 physics source programs and all 1,391 player programs are identical to A. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
+> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. The local YSMParser 0.4.1 radio-value fix ([`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)) emits `value: ""` for action-only radio `config_forms` instead of `"0"`, eliminating `wine_fox_08_sta`'s 2 `MOLANG_SYNTAX_DEGRADED` diagnostics and restoring its `return;` write program. The physics-restore fix ([`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)) exports `Player ModelData.physics` to `physics/main.json` + `files.player.physics`; `physics_case_snap4` is repacked by the local snap4 raw compiler subset (`work/harness/snap4_compiler.py`, because the public snap2 jar does not serialise `physics`) and its physics model, 3 physics source programs and all 1,391 player programs are identical to A. The WEBP-avatar fix ([`work/harness/patches/ysmp-webp-avatar.patch`](work/harness/patches/ysmp-webp-avatar.patch)) keeps author avatars in their original WEBP bytes instead of decoding them to PNG, so MxcCompile no longer re-encodes them to AVIF; the 3 affected models (`wine_fox_13_matured`, `wine_fox_21_saint`, `wine_fox_22_elf`) now have byte-identical image chunks. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
 
 <!-- GitH  u   b@   Star  s a   ilsCl o ve   r -->
 
@@ -116,7 +116,7 @@ MXCLift/
 │   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary); `roundtrip_matrix.py` for 34-model A→B fidelity; `snap4_compiler.py` builds snap4 raw subset for physics
 │   ├── cases/                    Complex cases (functions / controller / physics / opcode / preview / roundtrip), CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
 │   ├── roundtrip-matrix/        34-model A→B fidelity records (`models/*.json`)
-│   ├── patches/                  YSMParser v0.4.1 radio-value + physics-restore fixes (`ysmp-radio-value.patch`, `ysmp-physics-restore.patch`)
+│   ├── patches/                  YSMParser v0.4.1 radio-value + physics-restore + WEBP-avatar fixes (`ysmp-radio-value.patch`, `ysmp-physics-restore.patch`, `ysmp-webp-avatar.patch`)
 │   └── out/                      Round 1 decode report, compile statistics
 ├── windows/                      Raw Windows-side data and scripts
 │   ├── data/                     4 method-stats snapshots + 2 run logs
@@ -135,6 +135,7 @@ MXCLift/
 | `work/harness/roundtrip-matrix/models/<name>.json` | Per-model A/B decode + parity record (34 files) |
 | `work/harness/patches/ysmp-radio-value.patch` | YSMParser v4 writer fix: empty `value` for action-only radio forms (fixes `wine_fox_08_sta`) |
 | `work/harness/patches/ysmp-physics-restore.patch` | YSMParser v4 physics restore: `ModelData.physics` → `physics/main.json` + `files.player.physics` (fixes `physics_case_snap4`) |
+| `work/harness/patches/ysmp-webp-avatar.patch` | YSMParser v4 image restore: keep `avatar/` WEBP bytes as `.webp` instead of decoding to PNG (fixes 3 wine_fox avatar drifts) |
 | `work/harness/snap4_compiler.py` | Reproducible build of the snap4 raw compiler subset (`dev/1.20 9f11443`) used to repack `physics_case_snap4` |
 | `work/out/decode_report.json`, `work/out/compile_all_winefox.md` | Round-1 4-sample decode report; wine_fox 22 compile statistics |
 | `route-53-semaweave/verify-report.json`, `results.json` | 48 engine round-trip verdicts; real-case compile results |

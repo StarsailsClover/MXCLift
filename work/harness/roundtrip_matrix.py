@@ -1593,7 +1593,7 @@ def summarize(out_root: Path) -> dict:
     agg = {
         "generated_at": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "tool_versions": {
-            "ysmp": "0.4.1+radio-value-fix+physics-restore",
+            "ysmp": "0.4.1+radio-value-fix+physics-restore+webp-avatar-passthrough",
             "official_jar": "ysm-3.0-snap2-forge+mc1.20.1.jar",
             "snap4_subset": "dev/1.20 9f11443 raw compiler (physics_case_snap4)",
             "tolerance": TOL,
@@ -1622,7 +1622,7 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append("# YSM 3.0 `.mxc` roundtrip fidelity matrix")
     lines.append("")
     lines.append(f"> 生成时间：{agg['generated_at']}（Asia/Shanghai）")
-    lines.append("> 工具链：YSMParser 0.4.1 + radio-value fix + physics restore（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`；`physics_case_snap4` 使用本地 snap4 raw 编译子集 `dev/1.20 9f11443`")
+    lines.append("> 工具链：YSMParser 0.4.1 + radio-value fix + physics restore + WEBP avatar passthrough（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`；`physics_case_snap4` 使用本地 snap4 raw 编译子集 `dev/1.20 9f11443`")
     lines.append(f"> 口径：A = 原始 `.mxc`；B = YSMParser 还原工程经 `MxcCompile` 重打包的 `.mxc`；数值容差 `{TOL}`；manifest settings（config_forms read/write/label 程序）逐项对账")
     lines.append("")
     lines.append("## 1. 总览")
@@ -1703,7 +1703,9 @@ def write_markdown(agg: dict, path: Path) -> None:
     recovered = [r for r in rows if r.get("overall_semantic_equal") and not r.get("strict_semantic_equal")]
     placeholder_rows = [r for r in rows if (r.get("empty_placeholders_a") or 0) > 0]
     if placeholder_rows:
-        lines.append(f"以下 {len(placeholder_rows)} 个模型原始槽位/动画结构不一致：YSMParser 还原时去掉了空占位程序（`format=1`, bytecode `01 04`, 解码为空语句 / `(unset)`），MxcCompile 写回紧凑序列。剔除空占位后，有效程序序列与其它结构全部一致，属于语义等价规范化，不是数据丢失。其中 {len(recovered)} 个模型因此归一化全通过；`wine_fox_21_saint` / `wine_fox_22_elf` 另有图片重编码漂移（见 §4）。")
+        img_drift_rows = [r["name"] for r in rows if "images" in (r.get("drift_categories") or [])]
+        img_note = f"；其中 {', '.join('`' + n + '`' for n in img_drift_rows)} 另有图片重编码漂移（见 §4）" if img_drift_rows else ""
+        lines.append(f"以下 {len(placeholder_rows)} 个模型原始槽位/动画结构不一致：YSMParser 还原时去掉了空占位程序（`format=1`, bytecode `01 04`, 解码为空语句 / `(unset)`），MxcCompile 写回紧凑序列。剔除空占位后，有效程序序列与其它结构全部一致，属于语义等价规范化，不是数据丢失。其中 {len(recovered)} 个模型因此归一化全通过{img_note}。")
         lines.append("")
         lines.append("| model | raw slots A→B | empty placeholders A / B | effective progs A→B | effective text/sexpr/bc | normalized animation | normalized overall |")
         lines.append("|---|---:|---:|---:|---:|---|---|")
@@ -1763,12 +1765,12 @@ def write_markdown(agg: dict, path: Path) -> None:
         lines.append("")
     lines.append("## 5. 结论")
     lines.append("")
-    compile_note = "（YSMParser 0.4.1 + radio-value fix + physics restore；`wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 已消除，`physics_case_snap4` 的 physics 由 snap4 raw 子集无损重打包）" if t.get("compile_ok", 0) == models else ""
+    compile_note = "（YSMParser 0.4.1 + radio-value fix + physics restore + WEBP avatar passthrough；`wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 已消除，`physics_case_snap4` 的 physics 由 snap4 raw 子集无损重打包，3 个 WEBP 头像原始字节直通）" if t.get("compile_ok", 0) == models else ""
     lines.append(f"- **{t.get('ysmp_ok', 0)}/{models}** 模型可被 YSMParser 0.4.1 还原；**{t.get('compile_ok', 0)}/{models}** 可被 MxcCompile 无诊断重编译{compile_note}。")
     lines.append(f"- 严格逐项一致 **{t.get('strict_full_semantic_parity', 0)}/{models}**；归一化后 **{t.get('full_semantic_parity', 0)}/{models}**。差异集中在：")
     lines.append("  1. **空占位程序规范化**（16 个 winefox 模型）：YSMParser 去除动画 instruction keyframe 中的空 `(unset)` 占位程序，有效程序序列完全一致（详见 §3）。")
     if t.get("drift_images"):
-        lines.append(f"  2. **图片重编码损耗**（{t.get('drift_images')} 个模型）：辅助图片 chunk（非 render-target 纹理或未变纹理层）由 WEBP 重编码为 AVIF，解码像素有损但 PSNR ≈ 40–41 dB，`decode_size` 一致；见 §4 明细。")
+        lines.append(f"  2. **图片重编码损耗**（{t.get('drift_images')} 个模型）：辅助图片 chunk（非 render-target 纹理或未变纹理层）由 WEBP→AVIF/有损重编码，解码像素有损但 `decode_size` 一致；见 §4 明细。")
     if t.get("drift_physics"):
         lines.append(f"  3. **physics 漂移**（{t.get('drift_physics')} 个模型）：见 §4 明细。")
     if t.get("drift_compile_diagnostics") or t.get("drift_manifest_settings"):
@@ -1783,7 +1785,7 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append("python3 work/harness/roundtrip_matrix.py summary")
     lines.append("```")
     lines.append("")
-    lines.append("先决条件：YSMParser v0.4.1 依次应用补丁 `work/harness/patches/ysmp-radio-value.patch`、`work/harness/patches/ysmp-physics-restore.patch` 并重建（见 `work/harness/README.md`）；`physics_case_snap4` 的 snap4 编译器由 `work/harness/snap4_compiler.py` 从 `recon/ysm-src` 的 `9f11443` 构建，需要 `work/libs/*.jar` 与 `samples/ysm-3.0-snap2-forge+mc1.20.1.jar`（均不入库）。")
+    lines.append("先决条件：YSMParser v0.4.1 依次应用补丁 `work/harness/patches/ysmp-radio-value.patch`、`work/harness/patches/ysmp-physics-restore.patch`、`work/harness/patches/ysmp-webp-avatar.patch` 并重建（见 `work/harness/README.md`）；`physics_case_snap4` 的 snap4 编译器由 `work/harness/snap4_compiler.py` 从 `recon/ysm-src` 的 `9f11443` 构建，需要 `work/libs/*.jar` 与 `samples/ysm-3.0-snap2-forge+mc1.20.1.jar`（均不入库）。")
     lines.append("")
     lines.append("脚本路径：`work/harness/roundtrip_matrix.py`；汇总：`work/harness/roundtrip-matrix/roundtrip_matrix.md` / `.json`；逐模型原始记录：`work/harness/roundtrip-matrix/models/*.json`。")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

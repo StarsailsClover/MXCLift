@@ -92,7 +92,7 @@ python3 work/harness/roundtrip_matrix.py summary                # 只重算汇�
 
 <!-- G  i  t  H  ub  @  Stars  a  i l  sC  l ov  e r -->
 
-最终汇总（2026-12-23，YSMParser + radio-value fix + physics restore）：还原 34/34，干净重编译 34/34，严格一致 17/34，归一化一致 31/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,431 / 34,431` 一致（无缺失；`physics_case_snap4` 的 3 个 physics sources 已恢复）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；仅剩 3 个辅助图片 chunk WEBP→AVIF 重编码（PSNR ≈ 40–41 dB，`decode_size` 相同）。`physics_case_snap4` 为严格一致：45 个还原文件（含 `physics/main.json`）、snap4 重编译 `diagnostics=0`、physics 全字段与 3 个 source 程序字节码一致、player 有效程序 1,391/1,391（raw 1,391/1,391）。
+最终汇总（2026-12-23，YSMParser + radio-value fix + physics restore + WEBP avatar passthrough）：还原 34/34，干净重编译 34/34，严格一致 18/34，归一化一致 34/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,431 / 34,431` 一致（无缺失；`physics_case_snap4` 的 3 个 physics sources 已恢复）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个 WEBP 头像 chunk 原始字节直通，无图片漂移。`physics_case_snap4` 为严格一致：45 个还原文件（含 `physics/main.json`）、snap4 重编译 `diagnostics=0`、physics 全字段与 3 个 source 程序字节码一致、player 有效程序 1,391/1,391（raw 1,391/1,391）。
 
 ### YSMParser radio-value patch
 
@@ -102,6 +102,7 @@ python3 work/harness/roundtrip_matrix.py summary                # 只重算汇�
 # 在 OpenYSM/YSMParser v0.4.1 源码根目录依次应用并重建
 git apply work/harness/patches/ysmp-radio-value.patch
 git apply work/harness/patches/ysmp-physics-restore.patch
+git apply work/harness/patches/ysmp-webp-avatar.patch
 cmake -S <YSMParser-src> -B <build-dir> -DCMAKE_BUILD_TYPE=Release
 cmake --build <build-dir> -j
 ```
@@ -119,3 +120,9 @@ python3 work/harness/roundtrip_matrix.py summary
 ```
 
 校验结果：`physics_case_snap4` 还原 45 文件（含 `physics 1`）、`compile.toolchain = ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)`、`diagnostics=0`、`strict_semantic_equal=true`、`drift=[]`；A/B 的 physics 解析结构逐项相等，3 个 source 的 bytecode 逐字节相等，player 有效程序 1,391/1,391 且 raw 槽位 1,391/1,391 一致。
+
+### YSMParser webp-avatar patch
+
+`wine_fox_13_matured`、`wine_fox_21_saint`、`wine_fox_22_elf` 的头像在原始 `.mxc` 中是作者上传的有损 WEBP 字节。此前 `YSMParserV4::writeImage` 会把 WEBP 解码为 PNG 写出，`MxcCompile` 又把 PNG 头像重编码为 AVIF，导致图片 chunk 内容变化（PSNR ≈ 40–41 dB）。补丁 [`work/harness/patches/ysmp-webp-avatar.patch`](patches/ysmp-webp-avatar.patch) 让 `avatar/` 路径下的 WEBP 直接按原始字节写为 `.webp`，MxcCompile 随之直通原始字节；其他纹理与头像路径逻辑不变。
+
+校验结果：上述 3 个模型还原工程含 `avatar/*.webp`，重编译后图片 chunk 的 encoding/hash 与 A 完全一致，`image_diffs=[]`；34 模型矩阵归一化语义一致升到 34/34、严格一致 18/34（剩余 16 个 wine_fox 模型只有空 instruction 占位规范化差异）。

@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 340,
+    "ms": 341,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_21_saint/wine_fox_21_saint",
     "project_name": "wine_fox_21_saint",
     "ysm_json_metadata_name": "圣女酒狐",
@@ -23,23 +23,23 @@
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_21_saint.ysmp.log",
     "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  42 files: models 4, animations 8, textures 11, sounds 11, controller 2, avatar 2, functions 1, lang 2\n  Time      0.33s\n  Speed     3.0 files/s, 4.71 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_21_saint\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-_v23uf1d\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_21_saint\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_21_saint.mxc  v4    1.56 MB    0.33s\n        parse 0.14s | export 0.17s | container 0.1.2-unstable, schema mixel/character, 55 chunks\n        42 files: models 4, animations 8, textures 11, sounds 11, controller 2, avatar 2, functions 1, lang 2\n"
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-9u766szh\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_21_saint\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_21_saint.mxc  v4    1.56 MB    0.31s\n        parse 0.11s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 55 chunks\n        42 files: models 4, animations 8, textures 11, sounds 11, controller 2, avatar 2, functions 1, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 5309,
-    "compiler_ms": 5016,
+    "wall_ms": 4639,
+    "compiler_ms": 4371,
     "diagnostics": 0,
     "diag_messages": [],
-    "modelId": "hash:b89701405ddb9b2a642582cb1927ba0ba8779d05d8901a1fa16cb1d3526548cc",
-    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_21_saint_stage/fe574791020eddb02ffc3d2b1ac84b8b80e67f92cc8dcb2661dca8d7b7959eae.mxc",
+    "modelId": "hash:4ecbf13a98f7a9c8119ed9a419d1fc90e5a48d858fcad51d3ecd6390adb260ac",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_wine_fox_21_saint_stage/59b7277cdeb9bc2f2918183a8c73b6d2f2d68cfbf506d26e8bd38d927ea6328f.mxc",
     "mxc": "work/harness/roundtrip-matrix/recompiled/wine_fox_21_saint.mxc",
-    "size": 1636679,
-    "sha256": "b33b8f09e11943bb42cbbb6de5c8447acf096580ef0bda38838506bd437589e9",
+    "size": 1633386,
+    "sha256": "f1fec6e073ac19cc91b61a75f29b69518845335168835ea5595bfb42b2b30a3e",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_21_saint.compile.log",
     "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
-    "stdout_tail": "[18:16:49] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:b89701405ddb9b2a642582cb1927ba0ba8779d05d8901a1fa16cb1d3526548cc\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_21_saint_stage/fe574791020eddb02ffc3d2b1ac84b8b80e67f92cc8dcb2661dca8d7b7959eae.mxc\ndiagnostics=0\nms=5016\n",
+    "stdout_tail": "[19:02:11] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX512\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:4ecbf13a98f7a9c8119ed9a419d1fc90e5a48d858fcad51d3ecd6390adb260ac\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_21_saint_stage/59b7277cdeb9bc2f2918183a8c73b6d2f2d68cfbf506d26e8bd38d927ea6328f.mxc\ndiagnostics=0\nms=4371\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -57,10 +57,10 @@
     ]
   },
   "b": {
-    "size": 1636679,
-    "sha256": "b33b8f09e11943bb42cbbb6de5c8447acf096580ef0bda38838506bd437589e9",
-    "modelId": "hash:b89701405ddb9b2a642582cb1927ba0ba8779d05d8901a1fa16cb1d3526548cc",
-    "containerId": "c6ead6ce472e03533e307e3e161ec1b50202b0f29f85581703faa2e1898aefaa",
+    "size": 1633386,
+    "sha256": "f1fec6e073ac19cc91b61a75f29b69518845335168835ea5595bfb42b2b30a3e",
+    "modelId": "hash:4ecbf13a98f7a9c8119ed9a419d1fc90e5a48d858fcad51d3ecd6390adb260ac",
+    "containerId": "b60c9eb6877a2b912142cf633aa314e8317fe2b57d02a1ba9c0f2da4f796745d",
     "verification_ok": true,
     "chunk_count": 55,
     "programs": 1162,
@@ -74,8 +74,8 @@
     "container": {
       "verification_ok": true,
       "size_a": 1634168,
-      "size_b": 1636679,
-      "size_delta": 2511,
+      "size_b": 1633386,
+      "size_delta": -782,
       "chunk_count_a": 55,
       "chunk_count_b": 55,
       "chunk_count_equal": true,
@@ -92,42 +92,20 @@
       "chunk_kinds_equal": true,
       "image_count_a": 13,
       "image_count_b": 13,
-      "image_multiset_equal": false,
-      "image_dimension_multiset_equal": false,
-      "image_multiset_hit": 12,
-      "image_hash_order_equal": false,
-      "image_diffs": [
-        {
-          "chunk_type": "blob-11",
-          "a_chunk_type": "blob-11",
-          "b_chunk_type": "blob-11",
-          "a": {
-            "type": "blob-11",
-            "encoding": "WEBP",
-            "size": 10040,
-            "decode_size": 15728880,
-            "hash": "091d1e7e33a1413ec1ccdd8730cf6133408545e57d0d4af1d633c6de366671f6"
-          },
-          "b": {
-            "type": "blob-11",
-            "encoding": "AVIF",
-            "size": 13333,
-            "decode_size": 15728880,
-            "hash": "125b823147da2a4ba5393bffd7baab74039d1653acff2af1b26761b8fb86202a"
-          },
-          "referenced_by_render_target_a": false,
-          "referenced_by_render_target_b": false
-        }
-      ],
+      "image_multiset_equal": true,
+      "image_dimension_multiset_equal": true,
+      "image_multiset_hit": 13,
+      "image_hash_order_equal": true,
+      "image_diffs": [],
       "thumbnail_count_a": 0,
       "thumbnail_count_b": 0,
       "thumbnails_equal": true,
       "thumbnail_source_a": null,
       "thumbnail_source_b": null,
       "modelId_a": "hash:84ff05cd8f308f4a30e124cbbc670b5b7683f33c50d0f336910f438c7ed8aaed",
-      "modelId_b": "hash:b89701405ddb9b2a642582cb1927ba0ba8779d05d8901a1fa16cb1d3526548cc",
+      "modelId_b": "hash:4ecbf13a98f7a9c8119ed9a419d1fc90e5a48d858fcad51d3ecd6390adb260ac",
       "containerId_a": "9100bd28fd4898cbcc2be250566931fe63eacd11bb3e51b6e0a87db11876e3cd",
-      "containerId_b": "c6ead6ce472e03533e307e3e161ec1b50202b0f29f85581703faa2e1898aefaa",
+      "containerId_b": "b60c9eb6877a2b912142cf633aa314e8317fe2b57d02a1ba9c0f2da4f796745d",
       "modelId_changed": true,
       "containerId_changed": true,
       "summary_a": "圣女酒狐",
@@ -770,29 +748,13 @@
       "targets_equal": 3,
       "raw_targets_equal": 2
     },
-    "all_equal": false,
+    "all_equal": true,
     "raw_all_equal": false
   },
-  "image_pixel_diffs": [
-    {
-      "chunk_type": "blob-11",
-      "a_encoding": "WEBP",
-      "b_encoding": "AVIF",
-      "width": 240,
-      "height": 240,
-      "pixels": 57600,
-      "diff_pixels": 57285,
-      "max_abs_diff": 32,
-      "mean_abs_diff": 1.3755,
-      "rmse": 2.5365,
-      "psnr_db": 40.05
-    }
-  ],
+  "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 8836,
-  "drift_categories": [
-    "images"
-  ],
-  "overall_semantic_equal": false,
+  "elapsed_ms": 7998,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
   "strict_semantic_equal": false
 }

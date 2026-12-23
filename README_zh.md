@@ -79,17 +79,17 @@
 | 指标 | 结果 |
 |---|---:|
 | 还原 → 重打包 → 解码 | **34 / 34** |
-| `MxcCompile` 干净重编译（`diagnostics=0`） | **34 / 34**（应用本地 YSMParser radio-value + physics-restore 修复后） |
-| 严格逐项语义一致（原始槽位/原始动画结构） | **17 / 34** |
-| 归一化语义一致（折叠空 instruction 占位程序） | **31 / 34** |
+| `MxcCompile` 干净重编译（`diagnostics=0`） | **34 / 34**（应用本地 YSMParser radio-value + physics-restore + WEBP-avatar 修复后） |
+| 严格逐项语义一致（原始槽位/原始动画结构） | **18 / 34** |
+| 归一化语义一致（折叠空 instruction 占位程序） | **34 / 34** |
 | 程序槽位 A → B / 剔除空占位后的有效程序 | **34,823 → 34,431** / **34,431 → 34,431** |
 | 有效程序反编译文本 / S-expr / bytecode 一致 | 各 **34,431 / 34,431** |
 | 空 instruction 占位程序（`format=1`、bytecode `01 04`，解码为 `(unset)`） | **392 → 0**（16 个 wine_fox 模型，语义中性） |
 | 骨骼一致 / cube 语义一致（角点+UV，容差 `1e-3`，忽略顶点序） | **6,665 / 6,665** / **29,517 / 29,517** |
 | Manifest `info.settings` 一致 | **34 / 34**（含 `config_forms` 读/写/标签程序） |
-| 其余未完全一致 | 3 个辅助图片 chunk WEBP→AVIF 有损重编码（PSNR 40.05–41.23 dB，`decode_size` 不变） |
+| 其余未完全一致 | **无**（34/34 通过归一化语义对账；16 个 wine_fox 模型仅存在空 instruction 占位程序差异） |
 
-> YSMParser 会去掉 392 个空 `(unset)` 的 instruction keyframe 占位程序，`MxcCompile` 重打包时写回紧凑序列；有效程序序列、动画、几何与 manifest 仍保持一致。本地 YSMParser 0.4.1 radio-value 修复（[`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)）把 action-only radio `config_forms` 的 `value` 从错误默认值 `"0"` 改回 `""`，消除 `wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 并恢复其 `return;` 写程序。physics 还原修复（[`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)）把 `Player ModelData.physics` 导出为 `physics/main.json` + `files.player.physics`；`physics_case_snap4` 由本地 snap4 raw 编译子集（`work/harness/snap4_compiler.py`，因公开 snap2 jar 不写 `physics`）重打包，其 physics 模型、3 个 physics source 程序与全部 1,391 个 player 程序均与 A 一致。逐模型表与漂移明细见 [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md)，机器可读汇总见 [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json)。
+> YSMParser 会去掉 392 个空 `(unset)` 的 instruction keyframe 占位程序，`MxcCompile` 重打包时写回紧凑序列；有效程序序列、动画、几何与 manifest 仍保持一致。本地 YSMParser 0.4.1 radio-value 修复（[`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)）把 action-only radio `config_forms` 的 `value` 从错误默认值 `"0"` 改回 `""`，消除 `wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 并恢复其 `return;` 写程序。physics 还原修复（[`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)）把 `Player ModelData.physics` 导出为 `physics/main.json` + `files.player.physics`；`physics_case_snap4` 由本地 snap4 raw 编译子集（`work/harness/snap4_compiler.py`，因公开 snap2 jar 不写 `physics`）重打包，其 physics 模型、3 个 physics source 程序与全部 1,391 个 player 程序均与 A 一致。WEBP 头像修复（[`work/harness/patches/ysmp-webp-avatar.patch`](work/harness/patches/ysmp-webp-avatar.patch)）让 `avatar/` 下的 WEBP 图片保留原始字节并以 `.webp` 写出，避免还原成 PNG 后被 MxcCompile 重编码为 AVIF；3 个受影响模型（`wine_fox_13_matured`、`wine_fox_21_saint`、`wine_fox_22_elf`）的图片 chunk 现已逐字节一致。逐模型表与漂移明细见 [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md)，机器可读汇总见 [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json)。
 
 ## 3 仓库地图
 
@@ -115,7 +115,7 @@ MXCLift/
 │   ├── harness/                  一条命令：编译 → 解码 → YSMParser 还原 → 对账（含 summary）；`roundtrip_matrix.py` 做 34 模型 A→B 保真度；`snap4_compiler.py` 构建 physics 用 snap4 raw 子集
 │   ├── cases/                    复杂用例（functions / controller / physics / opcode / preview / roundtrip）、CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
 │   ├── roundtrip-matrix/         34 模型 A→B 保真度记录（`models/*.json`）
-│   ├── patches/                  YSMParser v0.4.1 radio-value + physics-restore 修复（`ysmp-radio-value.patch`、`ysmp-physics-restore.patch`）
+│   ├── patches/                  YSMParser v0.4.1 radio-value + physics-restore + WEBP-avatar 修复（`ysmp-radio-value.patch`、`ysmp-physics-restore.patch`、`ysmp-webp-avatar.patch`）
 │   └── out/                      首轮解码报告、编译统计
 ├── windows/                      Windows 侧原始数据与脚本
 │   ├── data/                     4 份 method-stats 快照 + 2 份运行日志
@@ -137,6 +137,7 @@ MXCLift/
 | `work/harness/roundtrip-matrix/models/<name>.json` | 单模型 A/B 解码与对账记录（34 个） |
 | `work/harness/patches/ysmp-radio-value.patch` | YSMParser v4 writer 修复：action-only radio 的 `value` 置空（修复 `wine_fox_08_sta`） |
 | `work/harness/patches/ysmp-physics-restore.patch` | YSMParser v4 physics 还原：`ModelData.physics` → `physics/main.json` + `files.player.physics`（修复 `physics_case_snap4`） |
+| `work/harness/patches/ysmp-webp-avatar.patch` | YSMParser v4 图片还原：`avatar/` 的 WEBP 保留原始字节并写为 `.webp`，不转 PNG（修复 3 个 wine_fox 头像漂移） |
 | `work/harness/snap4_compiler.py` | 可复现构建 snap4 raw 编译子集（`dev/1.20 9f11443`），用于重打包 `physics_case_snap4` |
 | `work/out/decode_report.json`、`work/out/compile_all_winefox.md` | 首轮 4 样本解码报告、wine_fox 22 个编译统计 |
 | `route-53-semaweave/verify-report.json`、`results.json` | 48 例引擎往返逐例判定、真实用例编译结果 |
