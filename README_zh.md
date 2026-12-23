@@ -166,9 +166,10 @@ python3 work/harness/snap4_compiler.py        # 可选显式构建；matrix 会�
 python3 work/harness/roundtrip_matrix.py run
 python3 work/harness/roundtrip_matrix.py summary
 
-# 2c) 私有外部 .mxc 验证（--sample 可重复；模型名取文件名，不把二进制复制进 samples/）
-python3 work/harness/roundtrip_matrix.py run --sample /path/to/model.mxc --out work/harness/external-check
-python3 work/harness/roundtrip_matrix.py summary --out work/harness/external-check
+# 2c) 外部真实作者 .mxc 验证（manifest 只记录 URL/SHA-256/许可，临时下载默认自动清理）
+python3 work/harness/external_matrix.py
+python3 work/harness/external_matrix.py --name sekka_ysm_q --out work/harness/external-check
+# 也可直接验证任意本地 .mxc：roundtrip_matrix.py run --sample /path/to/model.mxc --out ...
 
 # 3) 复杂用例解码验证（含 roundtrip_case 的 admission 与 Windows 证据检查）
 python3 work/cases/verify_cases.py

@@ -168,9 +168,10 @@ python3 work/harness/snap4_compiler.py        # optional explicit build; matrix 
 python3 work/harness/roundtrip_matrix.py run
 python3 work/harness/roundtrip_matrix.py summary
 
-# 2c) Private external .mxc validation (repeatable --sample; name = file stem; no binary copied into samples/)
-python3 work/harness/roundtrip_matrix.py run --sample /path/to/model.mxc --out work/harness/external-check
-python3 work/harness/roundtrip_matrix.py summary --out work/harness/external-check
+# 2c) External real-author .mxc validation (URL/SHA-256/license manifest; temp downloads cleaned automatically)
+python3 work/harness/external_matrix.py
+python3 work/harness/external_matrix.py --name sekka_ysm_q --out work/harness/external-check
+# or validate an arbitrary local .mxc: roundtrip_matrix.py run --sample /path/to/model.mxc --out ...
 
 # 3) Complex cases: decode verification (includes roundtrip_case admission / Windows evidence checks)
 python3 work/cases/verify_cases.py

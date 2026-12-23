@@ -99,6 +99,17 @@ python3 work/harness/roundtrip_matrix.py summary --out work/harness/external-che
 
 最终汇总（2026-12-23，YSMParser + radio-value fix + physics restore + WEBP avatar passthrough）：还原 34/34，干净重编译 34/34，严格一致 18/34，归一化一致 34/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,431 / 34,431` 一致（无缺失；`physics_case_snap4` 的 3 个 physics sources 已恢复）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个 WEBP 头像 chunk 原始字节直通，无图片漂移。`physics_case_snap4` 为严格一致：45 个还原文件（含 `physics/main.json`）、snap4 重编译 `diagnostics=0`、physics 全字段与 3 个 source 程序字节码一致、player 有效程序 1,391/1,391（raw 1,391/1,391）。
 
+### external_matrix（外部真实 `.mxc` 验证）
+
+`work/harness/external_corpus.json` 只登记外部真实作者导出 `.mxc` 的 `name / url / sha256 / size / license / author / source / notes`，不提交模型二进制。`external_matrix.py` 将文件下载到临时目录、校验大小与 SHA-256、通过 `roundtrip_matrix.py run --sample ...` 执行还原/重编译/兼容语义判定，结束后默认连同临时下载与矩阵输出一起清理；传 `--out` 可保留矩阵报告，`--keep-downloads` 才会把 `.mxc` 复制到 `<out>/downloads/`。
+
+```bash
+python3 work/harness/external_matrix.py
+python3 work/harness/external_matrix.py --name sekka_ysm_q --out work/harness/external-check
+```
+
+当前清单包含 `Nopsil/ysm-models` 的 3 个真实发布版 `.mxc`（`sekka-v1.4`、`v1.3`、`v1.2b`，均 CC-BY-NC-SA-4.0）：3/3 通过 YSMParser 还原、snap2 `MxcCompile` `diagnostics=0`、`legacy_compat=true`、`unexpected_drifts=[]`。三个版本分别是 legacy `format=0` source 程序 199 / 179 / 143 条，规范化后逐程序 521/521 与重编译 B 的 text/S-expr/bytecode 全一致；骨骼 310/310、cube 语义 8,613/8,613。清单是外部验证入口，不改变 34 模型官方基线。
+
 ### YSMParser radio-value patch
 
 `wine_fox_08_sta` 之前的 2 条 `MOLANG_SYNTAX_DEGRADED` 来自 YSMParser v4 writer：对 action-only radio `config_forms`（write program 为裸 `return;`）把 `value` 写成 `"0"` 而非 `""`，YSM 编译器会把它当成非法赋值目标并丢掉写程序。补丁 [`work/harness/patches/ysmp-radio-value.patch`](patches/ysmp-radio-value.patch) 在 `YSMParser/parsers/v4/YSMParserV4.cpp` 把默认值改回空字符串，重编译后 diagnostics 归零且 `write_program` 与 A 一致。

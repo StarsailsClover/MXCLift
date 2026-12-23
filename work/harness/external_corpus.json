@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "description": "Real author-exported .mxc samples for private validation. Binaries are never committed; only URL, SHA-256, license and observed compatibility notes are recorded.",
+  "samples": [
+    {
+      "name": "sekka_ysm_q",
+      "url": "https://github.com/Nopsil/ysm-models/releases/download/sekka-v1.4/sekka_ysm_q.mxc",
+      "sha256": "961cb562a178b9b442613eb575e28a09254bbfafdf583100ac35a3397c47f926",
+      "size": 1522592,
+      "license": "CC-BY-NC-SA-4.0",
+      "author": "Nopsil",
+      "source": "https://github.com/Nopsil/ysm-models/releases/tag/sekka-v1.4",
+      "notes": "Legacy 0.1.0-unstable, format=0 Molang source, 104 bones, 3341 cubes, 2 render targets. Expected migration: thumbnail_source 2->1, generated thumbnail PNG 256x256 -> AVIF 156x156, lossy WebP re-encode with pixel-identical decode."
+    },
+    {
+      "name": "sekka_ysm_q_v1_3",
+      "url": "https://github.com/Nopsil/ysm-models/releases/download/sekka-v1.3/sekka_ysm_q.mxc",
+      "sha256": "61cacf47830d2484a7ef5a5c6685e2f4097d73a522a1e2a2121f8a1f9f348d89",
+      "size": 1278728,
+      "license": "CC-BY-NC-SA-4.0",
+      "author": "Nopsil",
+      "source": "https://github.com/Nopsil/ysm-models/releases/tag/sekka-v1.3",
+      "notes": "Older release (v1.3) of the same free author-exported model family; cross-version coverage."
+    },
+    {
+      "name": "sekka_ysm_q_v1_2b",
+      "url": "https://github.com/Nopsil/ysm-models/releases/download/sekka-v1.2b/sekka_ysm_q.mxc",
+      "sha256": "6f429fc96c6bc6e36dd7d5a0580182539f178b971030fc1339100637cbf070d2",
+      "size": 1276384,
+      "license": "CC-BY-NC-SA-4.0",
+      "author": "Nopsil",
+      "source": "https://github.com/Nopsil/ysm-models/releases/tag/sekka-v1.2b",
+      "notes": "Older release (v1.2b) of the same free author-exported model family; cross-version coverage."
+    }
+  ]
+}
