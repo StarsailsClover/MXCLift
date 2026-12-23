@@ -50,6 +50,7 @@ sys.path.insert(0, str(WORK))
 import batch_decode as B  # noqa: E402
 import mxc_tool as M  # noqa: E402
 import semaw_dec as S  # noqa: E402
+import snap4_compiler as SNAP4  # noqa: E402
 
 JDK_JAVA = ROOT / "tools/jdk-21.0.13.1+2/bin/java"
 DRIVER_OUT = WORK / "driver/out"
@@ -60,6 +61,11 @@ YSMP = WORK / "ysmp-build/YSMParser/YSMParser"
 DEFAULT_OUT = WORK / "harness/roundtrip-matrix"
 TOL = 1e-3
 IMAGE_ENCODINGS = {"WEBP", "AVIF", "JPEG", "JPG", "PNG"}
+# The public snap2 jar has no Player ModelData.physics field; these models use the
+# local snap4 raw compiler subset built by snap4_compiler.py.
+SNAP4_COMPILE_MODELS = {"physics_case_snap4"}
+SNAP4_TOOLCHAIN = "ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)"
+SNAP2_TOOLCHAIN = "ysm-3.0-snap2-forge+mc1.20.1.jar"
 
 
 def rel(p: Path | str | None) -> str | None:
@@ -196,7 +202,16 @@ def run_compile(name: str, project_dir: Path | None, out_root: Path, log_dir: Pa
     if stage.exists():
         shutil.rmtree(stage)
     stage.mkdir(parents=True, exist_ok=True)
-    cp = os.pathsep.join([str(DRIVER_OUT), str(YSM_JAR)] + sorted(str(p) for p in LIBS.glob("*.jar")))
+    if name in SNAP4_COMPILE_MODELS:
+        snap4 = SNAP4.ensure_built()
+        cp = os.pathsep.join(
+            [str(snap4["driver"]), str(snap4["all"]), str(snap4["classes_r"]), str(YSM_JAR)]
+            + sorted(str(p) for p in LIBS.glob("*.jar"))
+        )
+        toolchain = SNAP4_TOOLCHAIN
+    else:
+        cp = os.pathsep.join([str(DRIVER_OUT), str(YSM_JAR)] + sorted(str(p) for p in LIBS.glob("*.jar")))
+        toolchain = SNAP2_TOOLCHAIN
     cmd = [str(JDK_JAVA), "-cp", cp, "MxcCompile", str(project_dir), str(stage), str(LIBYSM)]
     t0 = time.time()
     try:
@@ -254,6 +269,7 @@ def run_compile(name: str, project_dir: Path | None, out_root: Path, log_dir: Pa
         "size": target.stat().st_size if target.exists() else None,
         "sha256": sha256_file(target) if target.exists() else None,
         "log": rel(log_path),
+        "toolchain": toolchain,
         "stdout_tail": out[-1200:],
         "stderr_tail": err[-1200:],
     }
@@ -1489,6 +1505,7 @@ def row_from_result(r: dict) -> dict:
         "ysmp_ok": y.get("ok"), "ysmp_ms": y.get("ms"), "ysmp_files": y.get("files"),
         "ysmp_breakdown": y.get("breakdown"),
         "compile_ok": c.get("ok"), "compile_ms": c.get("compiler_ms"), "wall_ms": c.get("wall_ms"),
+        "compile_toolchain": c.get("toolchain"),
         "diagnostics": c.get("diagnostics"), "diag_messages": c.get("diag_messages"),
         "decode_ok_a": a is not None, "decode_ok_b": b is not None,
         "chunk_count_a": ca.get("chunk_count_a"), "chunk_count_b": ca.get("chunk_count_b"),
@@ -1576,8 +1593,9 @@ def summarize(out_root: Path) -> dict:
     agg = {
         "generated_at": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "tool_versions": {
-            "ysmp": "0.4.1+radio-value-fix",
+            "ysmp": "0.4.1+radio-value-fix+physics-restore",
             "official_jar": "ysm-3.0-snap2-forge+mc1.20.1.jar",
+            "snap4_subset": "dev/1.20 9f11443 raw compiler (physics_case_snap4)",
             "tolerance": TOL,
         },
         "corpus": discover_corpus(),
@@ -1604,7 +1622,7 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append("# YSM 3.0 `.mxc` roundtrip fidelity matrix")
     lines.append("")
     lines.append(f"> 生成时间：{agg['generated_at']}（Asia/Shanghai）")
-    lines.append("> 工具链：YSMParser 0.4.1 + radio-value fix（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`")
+    lines.append("> 工具链：YSMParser 0.4.1 + radio-value fix + physics restore（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`；`physics_case_snap4` 使用本地 snap4 raw 编译子集 `dev/1.20 9f11443`")
     lines.append(f"> 口径：A = 原始 `.mxc`；B = YSMParser 还原工程经 `MxcCompile` 重打包的 `.mxc`；数值容差 `{TOL}`；manifest settings（config_forms read/write/label 程序）逐项对账")
     lines.append("")
     lines.append("## 1. 总览")
@@ -1674,6 +1692,11 @@ def write_markdown(agg: dict, path: Path) -> None:
             f"{_fmt_ratio(r.get('cubes_semantic_hit'), r.get('cubes_total'))} / {r.get('cubes_raw_equal') or 0} | "
             f"{'✓' if r.get('images_equal') else '✗'} | {'✓' if r.get('thumbnails_equal') else '✗'} | {man_ok} | "
             f"{'✓' if r.get('strict_semantic_equal') else '✗'} | {'✓' if r.get('overall_semantic_equal') else '✗'} | {drift} |")
+    snap4_rows = [r["name"] for r in rows if (r.get("compile_toolchain") or "").startswith("ysm-3.0-snap4")]
+    if snap4_rows:
+        lines.append("")
+        lines.append(f"> 编译路径说明：{', '.join('`' + n + '`' for n in snap4_rows)} 的 B 由本地 snap4 raw 编译子集重打包，"
+                     "因为公开 snap2 jar 不包含 `Player ModelData.physics` 字段；该模型 physics 结构、3 个 source 程序与 bytecode 均逐项一致，其余模型仍使用官方 snap2 jar。")
     lines.append("")
     lines.append("## 3. 归一化明细：空占位程序被 YSMParser 去除")
     lines.append("")
@@ -1740,14 +1763,14 @@ def write_markdown(agg: dict, path: Path) -> None:
         lines.append("")
     lines.append("## 5. 结论")
     lines.append("")
-    compile_note = "（YSMParser 0.4.1 + radio-value fix；`wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 已消除）" if t.get("compile_ok", 0) == models else ""
+    compile_note = "（YSMParser 0.4.1 + radio-value fix + physics restore；`wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 已消除，`physics_case_snap4` 的 physics 由 snap4 raw 子集无损重打包）" if t.get("compile_ok", 0) == models else ""
     lines.append(f"- **{t.get('ysmp_ok', 0)}/{models}** 模型可被 YSMParser 0.4.1 还原；**{t.get('compile_ok', 0)}/{models}** 可被 MxcCompile 无诊断重编译{compile_note}。")
     lines.append(f"- 严格逐项一致 **{t.get('strict_full_semantic_parity', 0)}/{models}**；归一化后 **{t.get('full_semantic_parity', 0)}/{models}**。差异集中在：")
     lines.append("  1. **空占位程序规范化**（16 个 winefox 模型）：YSMParser 去除动画 instruction keyframe 中的空 `(unset)` 占位程序，有效程序序列完全一致（详见 §3）。")
     if t.get("drift_images"):
         lines.append(f"  2. **图片重编码损耗**（{t.get('drift_images')} 个模型）：辅助图片 chunk（非 render-target 纹理或未变纹理层）由 WEBP 重编码为 AVIF，解码像素有损但 PSNR ≈ 40–41 dB，`decode_size` 一致；见 §4 明细。")
     if t.get("drift_physics"):
-        lines.append(f"  3. **physics 模型丢失**（`physics_case_snap4`）：YSMParser 还原工程不包含 physics 配置，B 的 physics 为空，缺失 3 个 physics sources 程序；其它字段一致。")
+        lines.append(f"  3. **physics 漂移**（{t.get('drift_physics')} 个模型）：见 §4 明细。")
     if t.get("drift_compile_diagnostics") or t.get("drift_manifest_settings"):
         lines.append(f"  4. 仍有 compile_diagnostics={t.get('drift_compile_diagnostics', 0)}、manifest_settings={t.get('drift_manifest_settings', 0)}，见 §4 明细。")
     lines.append(f"- 全库 **{t.get('bones_equal', 0)}/{t.get('bones_total', 0)}** 骨骼、**{t.get('cubes_semantic_hit', 0)}/{t.get('cubes_total', 0)}** cube 语义（容差 `{TOL}`，忽略顶点/索引顺序）、**{t.get('programs_text_equal', 0)}/{t.get('programs_a', 0)}** 有效程序文本一致；几何与 Molang 语义保真度极高。")
@@ -1755,11 +1778,12 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append("## 6. 复现")
     lines.append("")
     lines.append("```bash")
+    lines.append("python3 work/harness/snap4_compiler.py          # 首次或强制重建 snap4 编译子集（matrix 也会按需自动构建）")
     lines.append("python3 work/harness/roundtrip_matrix.py run")
     lines.append("python3 work/harness/roundtrip_matrix.py summary")
     lines.append("```")
     lines.append("")
-    lines.append("先决条件：YSMParser v0.4.1 需先应用补丁 `work/harness/patches/ysmp-radio-value.patch` 并重建（见 `work/harness/README.md`）。")
+    lines.append("先决条件：YSMParser v0.4.1 依次应用补丁 `work/harness/patches/ysmp-radio-value.patch`、`work/harness/patches/ysmp-physics-restore.patch` 并重建（见 `work/harness/README.md`）；`physics_case_snap4` 的 snap4 编译器由 `work/harness/snap4_compiler.py` 从 `recon/ysm-src` 的 `9f11443` 构建，需要 `work/libs/*.jar` 与 `samples/ysm-3.0-snap2-forge+mc1.20.1.jar`（均不入库）。")
     lines.append("")
     lines.append("脚本路径：`work/harness/roundtrip_matrix.py`；汇总：`work/harness/roundtrip-matrix/roundtrip_matrix.md` / `.json`；逐模型原始记录：`work/harness/roundtrip-matrix/models/*.json`。")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

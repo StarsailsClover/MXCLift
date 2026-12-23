@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 310,
+    "ms": 283,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa/wine_fox_15_kluonoa",
     "project_name": "wine_fox_15_kluonoa",
     "ysm_json_metadata_name": "K螺诺亚",
@@ -22,14 +22,14 @@
       "controller": 3
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_15_kluonoa.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n  Time      0.30s\n  Speed     3.3 files/s, 3.91 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-ncjdksk4\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_15_kluonoa.mxc  v4    1.18 MB    0.28s\n        parse 0.10s | export 0.16s | container 0.1.2-unstable, schema mixel/character, 42 chunks\n        38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n  Time      0.27s\n  Speed     3.7 files/s, 4.33 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-9mte6z91\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_15_kluonoa\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_15_kluonoa.mxc  v4    1.18 MB    0.26s\n        parse 0.10s | export 0.15s | container 0.1.2-unstable, schema mixel/character, 42 chunks\n        38 files: models 2, animations 8, textures 2, sounds 4, controller 3, avatar 12, functions 4, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 3725,
-    "compiler_ms": 3419,
+    "wall_ms": 3680,
+    "compiler_ms": 3369,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11",
@@ -38,7 +38,8 @@
     "size": 1239283,
     "sha256": "038ad3878d007187ebfe762ac48744c18b91170977846cebccff3c9c7a8e9a10",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_15_kluonoa.compile.log",
-    "stdout_tail": "[17:49:30] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_15_kluonoa_stage/b6a34f8f365c8cf91105e41eb55237b10da99a2e617feebed0f3f7cbd716e1e1.mxc\ndiagnostics=0\nms=3419\n",
+    "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
+    "stdout_tail": "[18:16:03] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:8285e4339b2876d2b33abacd6b6bb4d566cb149e4fe6590ed703e35307bd5c11\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_15_kluonoa_stage/b6a34f8f365c8cf91105e41eb55237b10da99a2e617feebed0f3f7cbd716e1e1.mxc\ndiagnostics=0\nms=3369\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -361,7 +362,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 6021,
+  "elapsed_ms": 5997,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": true

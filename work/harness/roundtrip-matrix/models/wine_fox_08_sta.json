@@ -23,13 +23,13 @@
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_08_sta.ysmp.log",
     "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  18 files: models 2, animations 7, textures 1, sounds 1, controller 1, avatar 3, lang 2\n  Time      0.45s\n  Speed     2.2 files/s, 2.86 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_08_sta\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-zdveie07\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_08_sta\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_08_sta.mxc  v4    1.29 MB    0.44s\n        parse 0.33s | export 0.09s | container 0.1.2-unstable, schema mixel/character, 25 chunks\n        18 files: models 2, animations 7, textures 1, sounds 1, controller 1, avatar 3, lang 2\n"
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-525k1kf9\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_08_sta\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_08_sta.mxc  v4    1.29 MB    0.42s\n        parse 0.32s | export 0.09s | container 0.1.2-unstable, schema mixel/character, 25 chunks\n        18 files: models 2, animations 7, textures 1, sounds 1, controller 1, avatar 3, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 3259,
-    "compiler_ms": 2939,
+    "wall_ms": 3356,
+    "compiler_ms": 3052,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:0a95407e10b4f48a842eaf06e4ab952c371fd63d9ea0be2a17c4cf5020648808",
@@ -38,7 +38,8 @@
     "size": 1371031,
     "sha256": "0b59afafc93445292eb17802cf60fee5a84d35c9de2455481caa43259efb7f22",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_08_sta.compile.log",
-    "stdout_tail": "[17:48:48] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:0a95407e10b4f48a842eaf06e4ab952c371fd63d9ea0be2a17c4cf5020648808\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_08_sta_stage/3e8f5a54307dae1c87d44297a5141e086650429534558ace9236c67e53697c6b.mxc\ndiagnostics=0\nms=2939\n",
+    "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
+    "stdout_tail": "[18:15:20] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:0a95407e10b4f48a842eaf06e4ab952c371fd63d9ea0be2a17c4cf5020648808\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_08_sta_stage/3e8f5a54307dae1c87d44297a5141e086650429534558ace9236c67e53697c6b.mxc\ndiagnostics=0\nms=3052\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -345,7 +346,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 11105,
+  "elapsed_ms": 11414,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": true

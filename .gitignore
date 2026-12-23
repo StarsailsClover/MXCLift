@@ -3,6 +3,8 @@ samples/**/*.mxc
 samples/**/*.jar
 tools/
 recon/
+work/ysmp-build/
+work/snap4-build/
 *.class
 __pycache__/
 *.pyc

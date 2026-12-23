@@ -66,12 +66,13 @@ python3 work/harness/harness.py summary --out work/harness/out
 
 ```bash
 cd <repo-root>
+python3 work/harness/snap4_compiler.py                         # 可选；matrix 首次遇到 physics_case_snap4 时自动构建
 python3 work/harness/roundtrip_matrix.py run                    # 全量 34 模型
 python3 work/harness/roundtrip_matrix.py run --only default,physics_case_snap4
 python3 work/harness/roundtrip_matrix.py summary                # 只重算汇总/报告
 ```
 
-输入：`samples/mxc/default.mxc`、`samples/mxc-all/wine_fox_*.mxc`（22）、`samples/mxc-misc/misc_*.mxc`（4）、`samples/mxc-cases/*.mxc`（7：`controller_case`, `functions_case`, `opcode_case`, `physics_case`, `physics_case_snap4`, `preview_case`, `roundtrip_case`）。依赖同上，另需 Python Pillow + numpy + ImageMagick `convert` 以完成 AVIF/WEBP 图片像素对账。
+输入：`samples/mxc/default.mxc`、`samples/mxc-all/wine_fox_*.mxc`（22）、`samples/mxc-misc/misc_*.mxc`（4）、`samples/mxc-cases/*.mxc`（7：`controller_case`, `functions_case`, `opcode_case`, `physics_case`, `physics_case_snap4`, `preview_case`, `roundtrip_case`）。依赖同上，另需 Python Pillow + numpy + ImageMagick `convert` 以完成 AVIF/WEBP 图片像素对账；`physics_case_snap4` 由 `snap4_compiler.py` 从 `recon/ysm-src`（`dev/1.20` `9f11443`）构建 snap4 raw 编译子集（首次下载 `protoc` 3.21.12）。
 
 输出：
 
@@ -87,16 +88,34 @@ python3 work/harness/roundtrip_matrix.py summary                # 只重算汇�
 - **空 instruction 占位归一**：YSMParser 会去掉 `format=1` 且 bytecode 为 `01 04`（解码 `''` / `(unset)`）的 keyframe 占位程序；报告同时保留 raw 槽位对比与剔除空占位后的 dense 有效程序序列对比，`strict_semantic_equal` 与 `overall_semantic_equal` 分开统计。
 - **图片**：先按 `(encoding, hash)` 多重集配对，忽略 blob id 重排；真正内容替换才记入 `image_diffs`，并用 Pillow / ImageMagick `convert` 解码比对像素（`image_pixel_diffs`，含 diff_pixels / max_abs_diff / mean_abs_diff / RMSE / PSNR）。
 - **诊断**：`MxcCompile` 非零 diagnostics 记录为 `compile_diagnostics` 漂移；若 B 仍生成则继续解码对账。
+- **编译路径**：默认用公开 snap2 jar 的官方无头 `MxcCompile`；`physics_case_snap4` 因 snap2 jar 不含 `Player ModelData.physics` 字段，单独使用 snap4 raw 编译子集（`compile_toolchain = ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)`），记录在每个模型 JSON 与矩阵报告中。
 
-最终汇总（2026-12-23，YSMParser + radio-value fix）：还原 34/34，干净重编译 34/34，严格一致 16/34，归一化一致 30/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,428 / 34,431` 一致（仅 `physics_case_snap4` 缺 3 个 physics sources 程序）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个辅助图片 chunk WEBP→AVIF 重编码（PSNR ≈ 40–41 dB，`decode_size` 相同）。
+<!-- G  i  t  H  ub  @  Stars  a  i l  sC  l ov  e r -->
+
+最终汇总（2026-12-23，YSMParser + radio-value fix + physics restore）：还原 34/34，干净重编译 34/34，严格一致 17/34，归一化一致 31/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,431 / 34,431` 一致（无缺失；`physics_case_snap4` 的 3 个 physics sources 已恢复）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；仅剩 3 个辅助图片 chunk WEBP→AVIF 重编码（PSNR ≈ 40–41 dB，`decode_size` 相同）。`physics_case_snap4` 为严格一致：45 个还原文件（含 `physics/main.json`）、snap4 重编译 `diagnostics=0`、physics 全字段与 3 个 source 程序字节码一致、player 有效程序 1,391/1,391（raw 1,391/1,391）。
 
 ### YSMParser radio-value patch
 
 `wine_fox_08_sta` 之前的 2 条 `MOLANG_SYNTAX_DEGRADED` 来自 YSMParser v4 writer：对 action-only radio `config_forms`（write program 为裸 `return;`）把 `value` 写成 `"0"` 而非 `""`，YSM 编译器会把它当成非法赋值目标并丢掉写程序。补丁 [`work/harness/patches/ysmp-radio-value.patch`](patches/ysmp-radio-value.patch) 在 `YSMParser/parsers/v4/YSMParserV4.cpp` 把默认值改回空字符串，重编译后 diagnostics 归零且 `write_program` 与 A 一致。
 
 ```bash
-# 在 OpenYSM/YSMParser v0.4.1 源码根目录应用并重建
+# 在 OpenYSM/YSMParser v0.4.1 源码根目录依次应用并重建
 git apply work/harness/patches/ysmp-radio-value.patch
+git apply work/harness/patches/ysmp-physics-restore.patch
 cmake -S <YSMParser-src> -B <build-dir> -DCMAKE_BUILD_TYPE=Release
 cmake --build <build-dir> -j
 ```
+
+### YSMParser physics-restore patch
+
+`physics_case_snap4` 的 A 含 `Player ModelData` 字段 4（`physics.main`：3 rigid bodies / 2 joints / 1 distance joint / 3 Molang sources）。此前 `YSMParser` 没有 physics 路径，还原工程缺少 `physics/main.json` 与 `files.player.physics`，B 因此丢掉整个 physics 和 3 个 source 程序。增量补丁 [`work/harness/patches/ysmp-physics-restore.patch`](patches/ysmp-physics-restore.patch) 在 `YSMParserV4::convertTarget` 中把 physics map 还原为 `physics/<key>.json` 并写入 `files.player.physics`；新增 `PhysicsRestorer` 覆盖 `gravity`、`rigid_bodies`、`joints`、`distance_joints`、`sources` 的常量/表达式还原（含关节角度弧度→度、轴阻尼多目标 source 合并、碰撞组/掩码等），MoLang 表达式由现有 `ProgramWriter` 反编译。
+
+公开 snap2 jar 不包含 `ModelData.physics` 字段，故矩阵对 `physics_case_snap4` 的 B 使用 `work/harness/snap4_compiler.py` 构建的 snap4 raw 子集（`recon/ysm-src` `dev/1.20` `9f11443`：protoc 3.21.12 + quickbuf 1.4.1-ysm → 生成/重定位 protobuf 类 → 编译 format/parser/schema/vfs + expression/frontend/inventory 共 114 个源文件 → 编译 `MxcCompile`）；其余 33 个模型继续使用官方 snap2 jar。脚本把产物放在已忽略的 `work/snap4-build/`，需要本地 `work/libs/*.jar`、`samples/ysm-3.0-snap2-forge+mc1.20.1.jar` 与 `recon/ysm-src`，首次运行会下载 protoc。
+
+```bash
+python3 work/harness/snap4_compiler.py --force   # 从 clean build 重建（约 16s）
+python3 work/harness/roundtrip_matrix.py run --only physics_case_snap4
+python3 work/harness/roundtrip_matrix.py summary
+```
+
+校验结果：`physics_case_snap4` 还原 45 文件（含 `physics 1`）、`compile.toolchain = ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)`、`diagnostics=0`、`strict_semantic_equal=true`、`drift=[]`；A/B 的 physics 解析结构逐项相等，3 个 source 的 bytecode 逐字节相等，player 有效程序 1,391/1,391 且 raw 槽位 1,391/1,391 一致。

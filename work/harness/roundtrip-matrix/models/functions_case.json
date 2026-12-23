@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 373,
+    "ms": 371,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/functions_case/functions_case",
     "project_name": "functions_case",
     "ysm_json_metadata_name": "Default",
@@ -22,14 +22,14 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/functions_case.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  47 files: models 9, animations 15, textures 11, avatar 6, functions 3, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 997 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/functions_case\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-zuonwy25\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/functions_case\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    functions_case.mxc  v4     360 KB    0.35s\n        parse 0.15s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        47 files: models 9, animations 15, textures 11, avatar 6, functions 3, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  47 files: models 9, animations 15, textures 11, avatar 6, functions 3, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 996 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/functions_case\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-j4pv7nuw\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/functions_case\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    functions_case.mxc  v4     360 KB    0.34s\n        parse 0.15s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        47 files: models 9, animations 15, textures 11, avatar 6, functions 3, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 2445,
-    "compiler_ms": 2135,
+    "wall_ms": 2538,
+    "compiler_ms": 2234,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:183c6d879419fee1d99832b6bf548d6da8d28980d97c0f790cc9b765621e3b7d",
@@ -38,7 +38,8 @@
     "size": 370843,
     "sha256": "2da15266e202ec19c7dc01c4e16aaab2ff1800f6fbcff3d85b83f7c8bf2994a4",
     "log": "work/harness/roundtrip-matrix/logs/functions_case.compile.log",
-    "stdout_tail": "[17:50:50] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:183c6d879419fee1d99832b6bf548d6da8d28980d97c0f790cc9b765621e3b7d\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_functions_case_stage/176d22a7d8ddde5ba30b26cbdd75eb4bcd2b0a2a1d497619c14402da5401f1b0.mxc\ndiagnostics=0\nms=2135\n",
+    "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
+    "stdout_tail": "[18:17:23] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:183c6d879419fee1d99832b6bf548d6da8d28980d97c0f790cc9b765621e3b7d\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_functions_case_stage/176d22a7d8ddde5ba30b26cbdd75eb4bcd2b0a2a1d497619c14402da5401f1b0.mxc\ndiagnostics=0\nms=2234\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -1316,7 +1317,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 6080,
+  "elapsed_ms": 6223,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": true

@@ -36,7 +36,7 @@ The starting point is cubk's article [*Lifting the Yes Steve Model 3.0 MXC Forma
 | Four routes | ① Pre-export interception works only on the author's side; ③ render-side reverse engineering is the main line (**visually equivalent approximate reconstruction**, not a field-exact original); ② dynamic tracing verifies semantics / evaluation; ④ statistical priors only score ambiguity. See §2.2. |
 | Windows live run | Blockbench 5.2.4 imported the YSMParser-restored projects **4/4**; MC 1.20.1 + Forge 47.3.0 + BCDebugJavaAgent v26.1 showed the in-game evaluation hot path runs entirely through **AOT-generated classes** (`generated/v5/*.executeFloat`) and the `semaweave/interpreter` subpackage adds **0** calls in-game; 4 real `.mxc` files placed in `ysm/model/` were rejected by `DirectContainerAdmission` with *no embedded preview*; root cause is the missing `properties.thumbnail` → `manifest.info.thumbnail_source` / `thumb-button` chunk, and `preview_case.mxc` (source + thumbnail, official snap2 chain) passes the local admission probe and was accepted by a Windows live YSM Catalog Scan (`catalog.sqlite` lists `models/preview_case.mxc` + its `direct-inline-2/...` entry); it was then selected in `New World` (`PlayerModelScreen.selectModel=1`, `ClientSelectionOwner.selectModel=1`, `CurrentSelection.<init>=2`), triggered 17 `generated/v5/*` AOT class loads, and its installed player render ran through `CustomPlayerRenderer.renderReplacement -> AnimatableEntity.updatePose -> EntityExpressionRuntime.animationPassProjected` (counts `80100` / `80100` / `231912`; Render-thread jstack stack captured; final screenshot stayed on `PlayerModelScreen` and appearance matches Default, so runtime counters/stack are the evidence; `work/cases/CASES-preview.md`). |
 | Windows roundtrip closure | `roundtrip_case` closes the full loop: YSMParser 0.4.1 restored the real `default.mxc` into a 44-file YSM source project (9 models / 15 animations / 11 textures / 6 avatars / 2 lang), scripts recolored `default.png` + `blue.png` to a vivid lime ramp (alpha preserved) and added a 256×256 custom thumbnail, and the official headless `MxcCompile` repacked it (`diagnostics=0`, `ms=3371`, modelId `hash:35157880...f01baf`, 387,665 B, `thumbnail_source=1`, 29 chunks). Local admission and Windows Catalog both accept it (`sources=29`, `directories=2`; directory blob 7,183 B contains `YSGP2 ... RoundtripCase ... thumb-button`; the four old controls stay rejected). In `New World`, searching `roundtrip` returns one lime-thumbnail card whose Shift tooltip shows `File: local:roundtrip_case.mxc` + the matching hash; after selection and Esc, both the HUD player model and first-person arm render bright lime green in `screenshots/runtime/roundtrip_case_world.png` (clearly distinct from Default/preview_case), with `renderReplacement=18513`, `updatePose=18513`, `animationPassProjected=53051`, 17 `generated/v5/*` AOT class loads and both Render-thread / YSM-Worker stacks captured; the run exits cleanly. Boundary: the card label still reads `Default` because restored `lang/en_us.json` + `lang/zh_cn.json` translate `metadata.name`/`metadata.tips`; container manifest says `RoundtripCase` and identity is anchored by the tooltip File/Hash (`work/cases/CASES-roundtrip.md`). |
-| physics | The public `3.0-snapshot1` build does not serialise physics (no related proto class in the jar). `dev/1.20` (`9f11443`, `3.0-snap4`) does: a hand-assembled snap4 compiler subset (Gradle blocked by the `maven.neoforged.net` 503 on `neoform-runtime:2.0.31`) re-ran `physics_case` and landed `ModelData` field 4 `physics.main` — 3 rigid bodies, 2 joints, 1 distance joint, 3 Molang sources (`samples/mxc-cases/physics_case_snap4.mxc`, 368,555 B; `work/cases/CASES-physics-snap4.md`). |
+| physics | The public `3.0-snapshot1` build does not serialise physics (no related proto class in the jar). `dev/1.20` (`9f11443`, `3.0-snap4`) does: a hand-assembled snap4 compiler subset (Gradle blocked by the `maven.neoforged.net` 503 on `neoform-runtime:2.0.31`; reproducible via `work/harness/snap4_compiler.py`) re-ran `physics_case` and landed `ModelData` field 4 `physics.main` — 3 rigid bodies, 2 joints, 1 distance joint, 3 Molang sources (`samples/mxc-cases/physics_case_snap4.mxc`, 368,555 B; `work/cases/CASES-physics-snap4.md`). |
 
 ### 2.2 The four routes
 
@@ -77,18 +77,18 @@ A second regression closes the **original `.mxc` (A) → YSMParser 0.4.1 restore
 | Metric | Result |
 |---|---:|
 | Restored → repacked → decoded | **34 / 34** |
-| Clean `MxcCompile` (`diagnostics=0`) | **34 / 34** (after the local YSMParser radio-value fix) |
-| Strict semantic parity (raw slots / raw animation layout) | **16 / 34** |
-| Normalized semantic parity (empty instruction placeholders collapsed) | **30 / 34** |
-| Program slots A → B / effective programs after stripping placeholders | **34,823 → 34,428** / **34,431 → 34,428** |
-| Effective programs with equal decompiled text / S-expr / bytecode | **34,428 / 34,431** each |
+| Clean `MxcCompile` (`diagnostics=0`) | **34 / 34** (after the local YSMParser radio-value + physics-restore fixes) |
+| Strict semantic parity (raw slots / raw animation layout) | **17 / 34** |
+| Normalized semantic parity (empty instruction placeholders collapsed) | **31 / 34** |
+| Program slots A → B / effective programs after stripping placeholders | **34,823 → 34,431** / **34,431 → 34,431** |
+| Effective programs with equal decompiled text / S-expr / bytecode | **34,431 / 34,431** each |
 | Empty instruction placeholders (`format=1`, bytecode `01 04`, decoded `(unset)`) | **392 → 0** (16 wine_fox models; semantically neutral) |
 | Bones equal / cube semantic hits (corner + UV, tolerance `1e-3`, order-insensitive) | **6,665 / 6,665** / **29,517 / 29,517** |
 | Manifest `info.settings` equal | **34 / 34** (includes `config_forms` read/write/label programs) |
-| Remaining non-parity | 3 auxiliary image chunks re-encoded WEBP→AVIF (PSNR 40.05–41.23 dB, same `decode_size`); `physics_case_snap4` loses physics (3 source programs missing) |
+| Remaining non-parity | 3 auxiliary image chunks re-encoded WEBP→AVIF (PSNR 40.05–41.23 dB, same `decode_size`) |
 
 <!-- Gi t   H u   b@St a r s  a   i   l   s   C   lo  v e  r -->
-> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. The local YSMParser 0.4.1 radio-value fix ([`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)) emits `value: ""` for action-only radio `config_forms` instead of `"0"`, eliminating `wine_fox_08_sta`'s 2 `MOLANG_SYNTAX_DEGRADED` diagnostics and restoring its `return;` write program. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
+> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. The local YSMParser 0.4.1 radio-value fix ([`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)) emits `value: ""` for action-only radio `config_forms` instead of `"0"`, eliminating `wine_fox_08_sta`'s 2 `MOLANG_SYNTAX_DEGRADED` diagnostics and restoring its `return;` write program. The physics-restore fix ([`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)) exports `Player ModelData.physics` to `physics/main.json` + `files.player.physics`; `physics_case_snap4` is repacked by the local snap4 raw compiler subset (`work/harness/snap4_compiler.py`, because the public snap2 jar does not serialise `physics`) and its physics model, 3 physics source programs and all 1,391 player programs are identical to A. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
 
 <!-- GitH  u   b@   Star  s a   ilsCl o ve   r -->
 
@@ -113,10 +113,10 @@ MXCLift/
 │   ├── compare_*.py              Source ↔ decompiled / source ↔ restored geometry reconciliation
 │   ├── compile_all.py            wine_fox full headless compile script
 │   ├── driver/                   Official headless compile driver MxcCompile.java (+ StringUtil stub)
-│   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary); `roundtrip_matrix.py` for 34-model A→B fidelity
+│   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary); `roundtrip_matrix.py` for 34-model A→B fidelity; `snap4_compiler.py` builds snap4 raw subset for physics
 │   ├── cases/                    Complex cases (functions / controller / physics / opcode / preview / roundtrip), CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
 │   ├── roundtrip-matrix/        34-model A→B fidelity records (`models/*.json`)
-│   ├── patches/                  YSMParser v0.4.1 radio-value fix (`ysmp-radio-value.patch`)
+│   ├── patches/                  YSMParser v0.4.1 radio-value + physics-restore fixes (`ysmp-radio-value.patch`, `ysmp-physics-restore.patch`)
 │   └── out/                      Round 1 decode report, compile statistics
 ├── windows/                      Raw Windows-side data and scripts
 │   ├── data/                     4 method-stats snapshots + 2 run logs
@@ -134,6 +134,8 @@ MXCLift/
 | `work/harness/roundtrip-matrix/roundtrip_matrix.md` / `roundtrip_matrix.json` | 34-model A→B roundtrip fidelity matrix: strict/normalized parity, placeholders, drift details, image pixel stats |
 | `work/harness/roundtrip-matrix/models/<name>.json` | Per-model A/B decode + parity record (34 files) |
 | `work/harness/patches/ysmp-radio-value.patch` | YSMParser v4 writer fix: empty `value` for action-only radio forms (fixes `wine_fox_08_sta`) |
+| `work/harness/patches/ysmp-physics-restore.patch` | YSMParser v4 physics restore: `ModelData.physics` → `physics/main.json` + `files.player.physics` (fixes `physics_case_snap4`) |
+| `work/harness/snap4_compiler.py` | Reproducible build of the snap4 raw compiler subset (`dev/1.20 9f11443`) used to repack `physics_case_snap4` |
 | `work/out/decode_report.json`, `work/out/compile_all_winefox.md` | Round-1 4-sample decode report; wine_fox 22 compile statistics |
 | `route-53-semaweave/verify-report.json`, `results.json` | 48 engine round-trip verdicts; real-case compile results |
 | `route-3-artifacts/cube_compare.json`, `route-4-artifacts/stats.json` | Per-cube geometry comparison; corpus statistics |
@@ -149,6 +151,7 @@ Environment: Linux + JDK 21 + Python 3.12 + cmake / g++ (needed to build YSMPars
 - Official jar `ysm-3.0-snap2-forge+mc1.20.1.jar` (SHA-256 in [`samples/MANIFEST.md`](samples/MANIFEST.md))
 - Official built-in source models (from `src/main/resources/assets/ysm/builtin/` in the YesSteveModel source)
 - `work/libs/*.jar`, the extracted `libysm.so`, and a locally built YSMParser v0.4.1 (see the "reproduction commands" subsections in each report)
+- `recon/ysm-src` at `dev/1.20` `9f11443` for the snap4 raw compiler subset; `work/harness/snap4_compiler.py` builds it on demand (downloads `protoc` 3.21.12 on first run)
 
 ```text
 # 1) Official source models → headless compile to .mxc
@@ -160,6 +163,7 @@ python3 work/harness/harness.py corpus --corpus work/harness/corpus_winefox.json
 python3 work/harness/harness.py summary --out work/harness/out
 
 # 2b) 34-model .mxc roundtrip fidelity matrix (A = original; B = YSMParser restore → MxcCompile repack)
+python3 work/harness/snap4_compiler.py        # optional explicit build; matrix builds it on demand for physics_case_snap4
 python3 work/harness/roundtrip_matrix.py run
 python3 work/harness/roundtrip_matrix.py summary
 

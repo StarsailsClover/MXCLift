@@ -7,11 +7,11 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 371,
+    "ms": 403,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/physics_case_snap4/physics_case_snap4",
     "project_name": "physics_case_snap4",
     "ysm_json_metadata_name": "Default",
-    "files": 44,
+    "files": 45,
     "breakdown": {
       "models": 9,
       "animations": 15,
@@ -22,23 +22,24 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/physics_case_snap4.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 997 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/physics_case_snap4\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-p67c3uyp\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/physics_case_snap4\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    physics_case_snap4.mxc  v4     360 KB    0.34s\n        parse 0.15s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 9, animations 15, textures 11, avatar 6, lang 2, physics 1\n  Time      0.39s\n  Speed     2.6 files/s, 920 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/physics_case_snap4\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-co591j29\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/physics_case_snap4\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    physics_case_snap4.mxc  v4     360 KB    0.38s\n        parse 0.20s | export 0.17s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        45 files: models 9, animations 15, textures 11, avatar 6, lang 2, physics 1\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 2459,
-    "compiler_ms": 2147,
+    "wall_ms": 4601,
+    "compiler_ms": 4224,
     "diagnostics": 0,
     "diag_messages": [],
-    "modelId": "hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad",
-    "staged": "work/harness/roundtrip-matrix/recompiled/_physics_case_snap4_stage/5193a315d012df5233c8389366f845407fbc959ed3290ff1c8daafa99c6701f6.mxc",
+    "modelId": "hash:f7e60079e43be73d02bbd5d89ebb18779a04b232e214079de5e016eb888eadc5",
+    "staged": "work/harness/roundtrip-matrix/recompiled/_physics_case_snap4_stage/375c82a794b9e3142fa873408e6b16975e0f179c3d351c19797aebb37145d9ca.mxc",
     "mxc": "work/harness/roundtrip-matrix/recompiled/physics_case_snap4.mxc",
-    "size": 370575,
-    "sha256": "826d9a47558c5bad029c8dd13bd8fd84e7bbbf1fae43477bce10efaf2599105f",
+    "size": 371049,
+    "sha256": "f610f97246418e90f4242875da8f58ebcb60e79d73f762eebb60e912ea2baa14",
     "log": "work/harness/roundtrip-matrix/logs/physics_case_snap4.compile.log",
-    "stdout_tail": "[17:51:08] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_physics_case_snap4_stage/5193a315d012df5233c8389366f845407fbc959ed3290ff1c8daafa99c6701f6.mxc\ndiagnostics=0\nms=2147\n",
+    "toolchain": "ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)",
+    "stdout_tail": "[18:17:42] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:f7e60079e43be73d02bbd5d89ebb18779a04b232e214079de5e016eb888eadc5\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_physics_case_snap4_stage/375c82a794b9e3142fa873408e6b16975e0f179c3d351c19797aebb37145d9ca.mxc\ndiagnostics=0\nms=4224\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -61,13 +62,13 @@
     ]
   },
   "b": {
-    "size": 370575,
-    "sha256": "826d9a47558c5bad029c8dd13bd8fd84e7bbbf1fae43477bce10efaf2599105f",
-    "modelId": "hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad",
-    "containerId": "6aead72dd23ba3b79b4ccdf9f4483d661ebf95378cfc3707432a2b4e873acac6",
+    "size": 371049,
+    "sha256": "f610f97246418e90f4242875da8f58ebcb60e79d73f762eebb60e912ea2baa14",
+    "modelId": "hash:f7e60079e43be73d02bbd5d89ebb18779a04b232e214079de5e016eb888eadc5",
+    "containerId": "633221c83e794554b93441ea87aedeb1e5f5897ed6e094c2a627283d0a467ed3",
     "verification_ok": true,
     "chunk_count": 28,
-    "programs": 1388,
+    "programs": 1391,
     "targets": [
       "player",
       "projectile/0000",
@@ -83,8 +84,8 @@
     "container": {
       "verification_ok": true,
       "size_a": 368555,
-      "size_b": 370575,
-      "size_delta": 2020,
+      "size_b": 371049,
+      "size_delta": 2494,
       "chunk_count_a": 28,
       "chunk_count_b": 28,
       "chunk_count_equal": true,
@@ -112,9 +113,9 @@
       "thumbnail_source_a": null,
       "thumbnail_source_b": null,
       "modelId_a": "hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972",
-      "modelId_b": "hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad",
+      "modelId_b": "hash:f7e60079e43be73d02bbd5d89ebb18779a04b232e214079de5e016eb888eadc5",
       "containerId_a": "117ce2a27cc6fbd5ae1f925bb7df0e1e3cbac9b1010215f23a5d6e1e130d16ef",
-      "containerId_b": "6aead72dd23ba3b79b4ccdf9f4483d661ebf95378cfc3707432a2b4e873acac6",
+      "containerId_b": "633221c83e794554b93441ea87aedeb1e5f5897ed6e094c2a627283d0a467ed3",
       "modelId_changed": true,
       "containerId_changed": true,
       "summary_a": "Default",
@@ -163,59 +164,47 @@
         "programs": {
           "raw": {
             "a": 1389,
-            "b": 1386,
-            "common": 1386,
-            "missing_in_b": [
-              "physics main.sources[0](LINEAR_DAMPING)",
-              "physics main.sources[1](MIN_DISTANCE)",
-              "physics main.sources[2](MAX_DISTANCE)"
-            ],
-            "missing_count": 3,
+            "b": 1389,
+            "common": 1389,
+            "missing_in_b": [],
+            "missing_count": 0,
             "extra_in_b": [],
             "extra_count": 0,
-            "text_equal": 1386,
-            "sexpr_equal": 1386,
-            "bytecode_equal": 1386,
+            "text_equal": 1389,
+            "sexpr_equal": 1389,
+            "bytecode_equal": 1389,
             "diff_locs_sample": [],
-            "all_equal": false
+            "all_equal": true
           },
           "a": 1389,
-          "b": 1386,
-          "common": 1386,
-          "missing_in_b": [
-            "physics main.sources[0](LINEAR_DAMPING)",
-            "physics main.sources[1](MIN_DISTANCE)",
-            "physics main.sources[2](MAX_DISTANCE)"
-          ],
-          "missing_count": 3,
+          "b": 1389,
+          "common": 1389,
+          "missing_in_b": [],
+          "missing_count": 0,
           "extra_in_b": [],
           "extra_count": 0,
-          "text_equal": 1386,
-          "sexpr_equal": 1386,
-          "bytecode_equal": 1386,
+          "text_equal": 1389,
+          "sexpr_equal": 1389,
+          "bytecode_equal": 1389,
           "diff_locs_sample": [],
-          "raw_all_equal": false,
+          "raw_all_equal": true,
           "semantic_a": 1389,
-          "semantic_b": 1386,
-          "semantic_text_equal": 1386,
-          "semantic_sexpr_equal": 1386,
-          "semantic_bytecode_equal": 1386,
-          "semantic_missing": [
-            "physics main.sources[0](LINEAR_DAMPING)",
-            "physics main.sources[1](MIN_DISTANCE)",
-            "physics main.sources[2](MAX_DISTANCE)"
-          ],
-          "semantic_missing_count": 3,
+          "semantic_b": 1389,
+          "semantic_text_equal": 1389,
+          "semantic_sexpr_equal": 1389,
+          "semantic_bytecode_equal": 1389,
+          "semantic_missing": [],
+          "semantic_missing_count": 0,
           "semantic_extra": [],
           "semantic_extra_count": 0,
           "empty_placeholders_a": 0,
           "empty_placeholders_b": 0,
           "nonanim_a": 1385,
-          "nonanim_b": 1382,
+          "nonanim_b": 1385,
           "anim_programs_a": 4,
           "anim_programs_b": 4,
           "semantic_diff_locs_sample": [],
-          "all_equal": false
+          "all_equal": true
         },
         "animation_files_raw": {
           "count": 0,
@@ -266,22 +255,17 @@
         "controller_keys_a": [],
         "controller_keys_b": [],
         "physics": {
-          "count": 1,
+          "count": 0,
           "max_numeric_diff": 0.0,
-          "samples": [
-            {
-              "path": "physics/main",
-              "reason": "missing_in_b",
-              "a": "{'gravity': [0.0, -9.8100004196167, 0.0], 'rigid_bodies': [{'name': 'anchor_torso', 'mode': 0, 'mode",
-              "b": null
-            }
-          ]
+          "samples": []
         },
-        "physics_equal": false,
+        "physics_equal": true,
         "physics_keys_a": [
           "main"
         ],
-        "physics_keys_b": [],
+        "physics_keys_b": [
+          "main"
+        ],
         "user_functions": {
           "count": 0,
           "max_numeric_diff": 0.0,
@@ -342,8 +326,8 @@
           },
           "all_equal": true
         },
-        "all_equal": false,
-        "raw_all_equal": false
+        "all_equal": true,
+        "raw_all_equal": true
       },
       "projectile/0000": {
         "programs": {
@@ -1240,24 +1224,24 @@
       "targets_missing_in_b": [],
       "targets_extra_in_b": [],
       "programs_a": 1391,
-      "programs_b": 1388,
-      "programs_text_equal": 1388,
-      "programs_sexpr_equal": 1388,
-      "programs_bytecode_equal": 1388,
-      "programs_missing": 3,
+      "programs_b": 1391,
+      "programs_text_equal": 1391,
+      "programs_sexpr_equal": 1391,
+      "programs_bytecode_equal": 1391,
+      "programs_missing": 0,
       "programs_extra": 0,
       "raw_programs_a": 1391,
-      "raw_programs_b": 1388,
-      "raw_programs_missing": 3,
+      "raw_programs_b": 1391,
+      "raw_programs_missing": 0,
       "raw_programs_extra": 0,
       "empty_placeholders_a": 0,
       "empty_placeholders_b": 0,
-      "program_targets_equal": 7,
-      "raw_program_targets_equal": 7,
+      "program_targets_equal": 8,
+      "raw_program_targets_equal": 8,
       "animation_targets_equal": 8,
       "raw_animation_targets_equal": 8,
       "controller_targets_equal": 8,
-      "physics_targets_equal": 7,
+      "physics_targets_equal": 8,
       "user_function_targets_equal": 8,
       "geo_targets_equal": 8,
       "bones_total": 89,
@@ -1265,20 +1249,16 @@
       "cubes_total": 419,
       "cubes_semantic_hit": 419,
       "cubes_raw_equal": 112,
-      "targets_equal": 7,
-      "raw_targets_equal": 7
+      "targets_equal": 8,
+      "raw_targets_equal": 8
     },
-    "all_equal": false,
-    "raw_all_equal": false
+    "all_equal": true,
+    "raw_all_equal": true
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 6070,
-  "drift_categories": [
-    "programs_count",
-    "programs_content",
-    "physics"
-  ],
-  "overall_semantic_equal": false,
-  "strict_semantic_equal": false
+  "elapsed_ms": 8527,
+  "drift_categories": [],
+  "overall_semantic_equal": true,
+  "strict_semantic_equal": true
 }

@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 461,
+    "ms": 431,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding/wine_fox_18_wedding",
     "project_name": "wine_fox_18_wedding",
     "ysm_json_metadata_name": "Sakura Wine Fox（花嫁酒狐）",
@@ -22,14 +22,14 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_18_wedding.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n  Time      0.45s\n  Speed     2.2 files/s, 3.76 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-5aclmmj5\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_18_wedding.mxc  v4    1.70 MB    0.43s\n        parse 0.23s | export 0.19s | container 0.1.2-unstable, schema mixel/character, 48 chunks\n        45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n  Time      0.42s\n  Speed     2.4 files/s, 4.03 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-yn00xq8o\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_18_wedding\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_18_wedding.mxc  v4    1.70 MB    0.41s\n        parse 0.22s | export 0.17s | container 0.1.2-unstable, schema mixel/character, 48 chunks\n        45 files: models 5, animations 9, textures 4, sounds 9, avatar 6, functions 9, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 5954,
-    "compiler_ms": 5626,
+    "wall_ms": 6201,
+    "compiler_ms": 5876,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7",
@@ -38,7 +38,8 @@
     "size": 1804749,
     "sha256": "091256b2e3129a0e9a177f579b2d4aeb67a40e37770c929388c0cc2114a67f76",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_18_wedding.compile.log",
-    "stdout_tail": "[17:49:48] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_18_wedding_stage/559c820d1852809e0d4e6f6b5e456c01ec292de7a4e3eb58a3a2170f42f1e535.mxc\ndiagnostics=0\nms=5626\n",
+    "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
+    "stdout_tail": "[18:16:21] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:5e8987333059fc99f9f6f285391f562af134585412e42be90ecb1fcdfbaa4fb7\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_18_wedding_stage/559c820d1852809e0d4e6f6b5e456c01ec292de7a4e3eb58a3a2170f42f1e535.mxc\ndiagnostics=0\nms=5876\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -947,7 +948,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 11762,
+  "elapsed_ms": 12080,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": false

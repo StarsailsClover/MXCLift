@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 252,
+    "ms": 220,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_14_momo/wine_fox_14_momo",
     "project_name": "wine_fox_14_momo",
     "ysm_json_metadata_name": "MoMo Wine Fox",
@@ -22,14 +22,14 @@
       "controller": 2
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_14_momo.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  21 files: models 2, animations 6, textures 2, sounds 4, controller 2, avatar 2, lang 2\n  Time      0.24s\n  Speed     4.2 files/s, 13.5 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_14_momo\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-paoqxqar\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_14_momo\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_14_momo.mxc  v4    3.25 MB    0.21s\n        parse 0.10s | export 0.10s | container 0.1.2-unstable, schema mixel/character, 85 chunks\n        21 files: models 2, animations 6, textures 2, sounds 4, controller 2, avatar 2, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  21 files: models 2, animations 6, textures 2, sounds 4, controller 2, avatar 2, lang 2\n  Time      0.21s\n  Speed     4.7 files/s, 15.4 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_14_momo\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-js6pxjtm\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_14_momo\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_14_momo.mxc  v4    3.25 MB    0.21s\n        parse 0.10s | export 0.10s | container 0.1.2-unstable, schema mixel/character, 85 chunks\n        21 files: models 2, animations 6, textures 2, sounds 4, controller 2, avatar 2, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 5729,
-    "compiler_ms": 5409,
+    "wall_ms": 5679,
+    "compiler_ms": 5381,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:319b463ba2a941ffd805712df32dca139e1187893fffced248c466d7916e1059",
@@ -38,7 +38,8 @@
     "size": 3415472,
     "sha256": "ee05bf6ff20c455d4056fa22dac8e3cce40a0425c373aa5e67c2dbea6ca9a174",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_14_momo.compile.log",
-    "stdout_tail": "[17:49:22] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:319b463ba2a941ffd805712df32dca139e1187893fffced248c466d7916e1059\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_14_momo_stage/186fabc30293e06a831cf25e8faf4b9af9a99bb45f38630e250ce5eb27d372f0.mxc\ndiagnostics=0\nms=5409\n",
+    "toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
+    "stdout_tail": "[18:15:55] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:319b463ba2a941ffd805712df32dca139e1187893fffced248c466d7916e1059\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_14_momo_stage/186fabc30293e06a831cf25e8faf4b9af9a99bb45f38630e250ce5eb27d372f0.mxc\ndiagnostics=0\nms=5381\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -480,7 +481,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 8020,
+  "elapsed_ms": 7893,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": false
