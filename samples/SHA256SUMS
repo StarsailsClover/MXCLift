@@ -35,4 +35,4 @@ fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e  samples/mxc-ca
 e355bb976de3b1f556f0bbd368fe3fb6b7f53c370a00c03c7936c744151a3583  samples/mxc-cases/preview_case.mxc
 2e199bb92487acd217304613ce5841461c32dec52c9b8f71ed412adf22af277e  samples/ysm-3.0-snap2-forge+mc1.20.1.jar
 8cc33236dbf8f447337b1f5ef51d124e3621d0c0483b73dd1c446aadb0263a2e  samples/mxc-cases/opcode_case.mxc
-c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471  samples/mxc-cases/roundtrip_case.mxc
+e5dea7610e36ac030593f573d4800ebd397a1c2b1ce546c343b77a7db27c1107  samples/mxc-cases/roundtrip_case.mxc

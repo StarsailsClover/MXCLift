@@ -5,15 +5,15 @@ YSMParser 0.4.1
   Format    blockbench
   Files     1  (1 thread)
 
-  ok    default.mxc   v4     359 KB    0.39s
-        parse 0.16s | export 0.21s | container 0.1.2-unstable, schema mixel/character, 28 chunks
+  ok    default.mxc   v4     359 KB    0.32s
+        parse 0.13s | export 0.17s | container 0.1.2-unstable, schema mixel/character, 28 chunks
         44 files: models 9, animations 15, textures 11, avatar 6, lang 2
 
   Total     1
   Success   1
   Failed    0
   Exported  44 files: models 9, animations 15, textures 11, avatar 6, lang 2
-  Time      0.40s
-  Speed     2.5 files/s, 907 KB/s
+  Time      0.33s
+  Speed     3.0 files/s, 1.05 MB/s
   Output    /home/user/Doubao/chats/38460589109225474/work/ysmp-roundtrip-tmp/out
 prepared /home/user/Doubao/chats/38460589109225474/work/cases/roundtrip_case

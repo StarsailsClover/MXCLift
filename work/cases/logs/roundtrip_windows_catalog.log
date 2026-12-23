@@ -1,38 +1,43 @@
-# MXCLift roundtrip_case — Windows 实机 Catalog 接收证据
-日期：2026-12-21（UTC+8）
+# MXCLift roundtrip_case v2 — Windows 实机 Catalog 接收证据
+日期：2026-12-23（UTC+8）
 环境：Windows / Minecraft Forge 1.20.1 / YSM 3.0-snap2-forge+mc1.20.1
 实例：C:\Users\Sails\AppData\Roaming\mdl\instances\ysm-trace-1201
 启动方式：mdl launch ysm-trace-1201 --detach --no-queue --username Player --width 1280 --height 720 --no-idle-timeout
-游戏 Java PID：37596（窗口标题 Minecraft Forge* 1.20.1；结束前正常 Save and Quit to Title / Quit Game）
+游戏 Java PID：39956（窗口标题 Minecraft Forge* 1.20.1；会话结束时区块已保存、BCDebug-Shutdown 正常导出，进程已退出）
 
 ## 输入文件
-ysm/model/roundtrip_case.mxc：387665 bytes
-sha256=c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471
+ysm/model/roundtrip_case.mxc：387789 bytes
+sha256=e5dea7610e36ac030593f573d4800ebd397a1c2b1ce546c343b77a7db27c1107
 
 ## Catalog 扫描结果（进程退出后读取 catalog.sqlite）
-sources 总数=29；directories 总数=2
+sources 总数=29；directories 总数=3
+（directories 中 676ae49a... 为 preview_case、d8643618... 为上一轮 v1 roundtrip_case 的旧缓存，仍被保留；本轮新写入的是 e78c8e9b...。）
 source=models/preview_case.mxc
   model=hash:cbb73569f0e44fa5f0978273c3a2273b5e0faed0d2a7aafef7a235752e391634
   container=676ae49acbdc41bc762a2570e68cf6de76c7cd16c285bd1d014aa48feb550e4f
 source=models/roundtrip_case.mxc
-  model=hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf
-  container=d8643618c0b2251ef61b5205c84c3f18fd9e2f7d8285a8c4f6a9b6c0fae84686
-directory=direct-inline-2/d8643618c0b2251ef61b5205c84c3f18fd9e2f7d8285a8c4f6a9b6c0fae84686
-  blob_size=7183 sha256=2a7bf431e14b7d8692471ec2c2f1e85d299fcbf05bc76aaeaaa9aa33535b51d6
+  model=hash:061daba68f78b9eb302bacaef968300e16705fdf3be8bc0e717f13fe347bbc68
+  container=e78c8e9b92209d2b95f45bb0c79dd4f52884c99d8af8e841a3dff9898795c06c
+directory=direct-inline-2/e78c8e9b92209d2b95f45bb0c79dd4f52884c99d8af8e841a3dff9898795c06c
+  blob_size=7307 sha256=8edc786d7aec8e1ba1bb63561342976c8ddc937f22ee58898182dbe2bbb89aa9
   header=b'\xef\xbb\xbfYSGP2\n\nRoundtripCase\x00@\x00\x00\x01\x00\x02\x00unstable\x00\x00\x00\x00\x00mixel/character\x00\x00\x00\x00\x00'
   contains_RoundtripCase=True contains_thumb-button=True
 
 ## 启动日志校验
 latest.log 中 'Model source failed' 共 8 行：
-  [2112月2026 21:17:52.174] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:default.mxc
-  [2112月2026 21:17:52.174] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_01_taisho_maid.mxc
-  [2112月2026 21:17:52.174] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_07_jk.mxc
-  [2112月2026 21:17:52.174] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_22_elf.mxc
-  [2112月2026 21:23:58.449] [YSM Catalog Scan 2/ERROR] [ysm/]: Model source failed location=local:default.mxc
-  [2112月2026 21:23:58.555] [YSM Catalog Scan 2/ERROR] [ysm/]: Model source failed location=local:wine_fox_01_taisho_maid.mxc
-  [2112月2026 21:23:58.562] [YSM Catalog Scan 2/ERROR] [ysm/]: Model source failed location=local:wine_fox_07_jk.mxc
-  [2112月2026 21:23:58.582] [YSM Catalog Scan 2/ERROR] [ysm/]: Model source failed location=local:wine_fox_22_elf.mxc
+  [2312月2026 19:22:35.923] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_07_jk.mxc
+  [2312月2026 19:22:35.923] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:default.mxc
+  [2312月2026 19:22:35.923] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_01_taisho_maid.mxc
+  [2312月2026 19:22:36.046] [YSM Catalog Scan 1/ERROR] [ysm/]: Model source failed location=local:wine_fox_22_elf.mxc
+  [2312月2026 19:28:04.220] [YSM Catalog Scan 2/ERROR] [ysm/]: Model source failed location=local:wine_fox_01_taisho_maid.mxc
+  [2312月2026 19:28:04.234] [YSM Catalog Scan 2/ERROR] [ysm/]: Model source failed location=local:wine_fox_07_jk.mxc
+  [2312月2026 19:28:04.244] [YSM Catalog Scan 2/ERROR] [ysm/]: Model source failed location=local:default.mxc
+  [2312月2026 19:28:04.267] [YSM Catalog Scan 2/ERROR] [ysm/]: Model source failed location=local:wine_fox_22_elf.mxc
 launch_detached.log 中 'Model source failed' 共 8 行；内容一致（时间戳无毫秒）。
 latest.log 中包含 'roundtrip' 的行数=0；launch_detached.log 中包含 'roundtrip' 的行数=0。
-未出现 roundtrip_case 的 Model source failed / ERROR，说明 roundtrip_case.mxc 通过 DirectContainerAdmission（含内嵌预览）并被 Catalog 收录。
+未出现 roundtrip_case 的 Model source failed / ERROR，说明 roundtrip_case.mxc v2 通过 DirectContainerAdmission（含内嵌预览）并被 Catalog 收录。
 其余 4 个 MXC（default / wine_fox_01_taisho_maid / wine_fox_07_jk / wine_fox_22_elf）被拒绝的原因仍是 DirectContainerAdmission.requireEmbeddedPreview：Direct model container has no embedded preview，属于既有已知情况，与本轮 roundtrip_case 无关。
+
+## v2 变更核对
+- 输入大小 387789 B、modelId hash:061daba6...、container e78c8e9b... 均与 VM 侧 MxcCompile / 独立解码 / admission 探针输出的 v2 值一致。
+- 目录内联 blob 头部为 YSGP2 且直接包含 RoundtripCase；thumb-button 存在，说明更新后的 lang/en_us.json 与 lang/zh_cn.json 已随工程重新打包进容器。

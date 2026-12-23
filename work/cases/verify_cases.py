@@ -431,6 +431,7 @@ def verify_roundtrip(name: str = "roundtrip_case") -> dict:
             "textures/blue.png -> lime ramp (alpha-preserving)",
             "avatar/roundtrip.png -> custom 256x256 thumbnail",
             "ysm.json metadata.name/tips + properties.thumbnail",
+            "lang/en_us.json + lang/zh_cn.json metadata.name/tips -> RoundtripCase / custom tips",
         ],
     }
 
@@ -501,6 +502,7 @@ def verify_roundtrip(name: str = "roundtrip_case") -> dict:
     shots = {}
     for label, fn in (
         ("search", "roundtrip_case_search.png"),
+        ("tooltip", "roundtrip_case_tooltip.png"),
         ("shift_tooltip", "roundtrip_case_shift_tooltip.png"),
         ("selected_gui", "roundtrip_case_selected_gui.png"),
         ("world", "roundtrip_case_world.png"),
@@ -524,10 +526,14 @@ def verify_roundtrip(name: str = "roundtrip_case") -> dict:
         "method_counters": stats,
         "aot_generated_v5_classes_loaded": int(aot_m.group(1)) if aot_m else None,
         "aot_generated_v5_class_loads_logged": int(aot_total_m.group(1)) if aot_total_m else None,
+        "title_and_tips_visible_in_ui": "RoundtripCase" in render_text
+        and "YSMParser 0.4.1 restored project" in render_text,
         "render_thread_stack_has_custom_player_renderer":
-            "renderReplacement" in render_text and "Render thread" in render_text,
+            "Render thread stack captured with CustomPlayerRenderer.renderReplacement" in render_text,
         "worker_stack_has_animation_pass":
-            "animationPassProjected" in render_text and "YSM Worker" in render_text,
+            "YSM Worker stack captured with animationPassProjected" in render_text,
+        "render_thread_stack_has_animation_parallel_ticker":
+            "AnimationParallelTicker.renderWorld" in render_text and "Render thread" in render_text,
         "live_render_chain_verified": bool(
             render_log.exists()
             and (stats["PlayerModelScreen.selectModel"] or 0) >= 1
@@ -575,35 +581,36 @@ def verify_roundtrip(name: str = "roundtrip_case") -> dict:
             "YSMParser 0.4.1 将真实 samples/mxc/default.mxc 还原为 Blockbench/YSM 源工程："
             "v4 359 KB，44 files（models 9 / animations 15 / textures 11 / avatar 6 / lang 2），"
             "容器 0.1.2-unstable，schema mixel/character，28 chunks（日志 work/cases/logs/roundtrip_prepare.log）。",
-            "源工程改色 textures/default.png 与 textures/blue.png 为亮 lime 渐变（保留 alpha），"
-            "新增 256x256 自定义缩略图 avatar/roundtrip.png，并在 ysm.json 设置 metadata.name/tips 与 properties.thumbnail；"
-            "用官方 snap2 无头链 MxcCompile 编译 diagnostics=0、ms=3371，modelId=" + str(info["modelId"]) + "。",
-            "容器解码：387,665 B，sha256 c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471，"
-            "verification.ok=true，29 chunks；manifest.info.thumbnail_source=1，thumb-button AVIF 17,325 B"
-            "（decode=10,223,772，hash=36886bcf...）。",
+            "v2 源工程改色 textures/default.png 与 textures/blue.png 为亮 lime 渐变（保留 alpha），"
+            "新增 256x256 自定义缩略图 avatar/roundtrip.png；ysm.json 设置 metadata.name/tips 与 properties.thumbnail；"
+            "并同步重写 lang/en_us.json 与 lang/zh_cn.json 的 metadata.name=RoundtripCase、metadata.tips=自定义 tips。"
+            "用官方 snap2 无头链 MxcCompile 编译 diagnostics=0、ms=2394，modelId=" + str(info["modelId"]) + "。",
+            "容器解码：387,789 B，sha256 e5dea7610e36ac030593f573d4800ebd397a1c2b1ce546c343b77a7db27c1107，"
+            "verification.ok=true，29 chunks；manifest.info.thumbnail_source=1，manifest metadata.name=RoundtripCase，"
+            "thumb-button AVIF 17,325 B（decode=10,223,772，hash=36886bcf...）。",
             "本地 DirectContainerAdmission 探针：roundtrip_case.mxc 与 preview_case.mxc 均 ADMITTED，"
             "default.mxc 以 'Direct model container has no embedded preview' 被拒（日志 work/cases/logs/roundtrip_admission_probe.log）。",
-            "Windows 实机 ysm-trace-1201（MC 1.20.1 + Forge 47.3.0 + YSM snap2）Catalog Scan：sources=29、directories=2；"
-            "models/roundtrip_case.mxc -> hash:351578... -> container d8643618...，directories 含 "
-            "direct-inline-2/d8643618...（blob 7183 B，含 YSGP2/RoundtripCase/thumb-button）；"
+            "Windows 实机 ysm-trace-1201（MC 1.20.1 + Forge 47.3.0 + YSM snap2）Catalog Scan：sources=29、directories=3；"
+            "models/roundtrip_case.mxc -> hash:061daba6... -> container e78c8e9b...，directories 含 "
+            "direct-inline-2/e78c8e9b...（blob 7307 B，含 YSGP2/RoundtripCase/thumb-button）；"
             "Model source failed 仍只有旧 4 个无 preview 样本，无 roundtrip_case 错误（日志 work/cases/logs/roundtrip_windows_catalog.log）。",
-            "Windows 实机游戏内：搜索 roundtrip 返回 1 张亮绿色缩略图卡片，Shift tooltip 显示 File: local:roundtrip_case.mxc、"
-            "Hash: hash:35157880...；点击后左预览变亮 lime 绿色；Esc 回到世界后左上角玩家模型与第一人称手臂均为亮绿色"
-            "（screenshots/runtime/roundtrip_case_world.png）。",
-            "BCDebug 统计（PID 37596）：PlayerModelScreen.selectModel=1、ClientSelectionOwner.selectModel=1、begin=1、"
-            "CurrentSelection.<init>=2、closePage=1；CustomPlayerRenderer.renderReplacement=18513、"
-            "AnimatableEntity.updatePose=18513、EntityExpressionRuntime.animationPassProjected=53051；"
-            "选择窗口新增 17 个 generated/v5/* AOT 类加载；jstack 同时捕获 Render thread 与 YSM Worker 渲染/动画调用链"
-            "（work/cases/logs/roundtrip_windows_render.log）。",
+            "Windows 实机游戏内：搜索返回 1 张 `RoundtripCase` 亮绿色缩略图卡片；普通 tooltip 显示 `RoundtripCase` + "
+            "`YSMParser 0.4.1 restored project, recolored and repacked via MxcCompile`；Shift tooltip 还显示 "
+            "File: local:roundtrip_case.mxc、Hash: hash:061daba6...；点击后左预览为亮 lime 绿色；Esc 回到世界后"
+            "左上角玩家模型与第一人称手臂均为亮绿色（screenshots/runtime/roundtrip_case_world.png）。",
+            "BCDebug 统计（PID 39956）：PlayerModelScreen.selectModel=1、ClientSelectionOwner.selectModel=1、begin=1、"
+            "CurrentSelection.<init>=2、closePage=1；CustomPlayerRenderer.renderReplacement=12071、"
+            "AnimatableEntity.updatePose=12071、EntityExpressionRuntime.animationPassProjected=33721；"
+            "选择窗口新增 17 个 generated/v5/* AOT 类加载；jstack 捕获 Render thread 的 AnimationParallelTicker.renderWorld "
+            "世界渲染路径（work/cases/logs/roundtrip_windows_render.log）。",
         ],
         "notes": [
-            "roundtrip_case 完成了从真实 .mxc → YSMParser 0.4.1 还原 → 视觉改色 → 官方 MxcCompile 重打包 → "
+            "roundtrip_case v2 完成了从真实 .mxc → YSMParser 0.4.1 还原 → 视觉改色 → 官方 MxcCompile 重打包 → "
             "admission → Windows Catalog → 游戏内选择 → 实际世界渲染的可区分外观闭环。",
-            "界面显示名/提示仍为 Default / Default Model：还原工程保留 lang/en_us.json 与 lang/zh_cn.json，"
-            "其中 metadata.name / metadata.tips 翻译覆盖了 ysm.json 的 metadata.name/tips；容器 manifest 的 metadata.name 已是 RoundtripCase。"
-            "身份以 Shift tooltip 的 File/Hash 和容器目录为准；若要 UI 显示新名字，需同步更新 lang 翻译表。",
-            "截图均为 Windows 实机 PrintWindow 捕获（1298x767，含窗口边框）；模型左上角 HUD 与第一人称手臂均为亮 lime 绿色，"
-            "与 Default/preview_case 的粉发红色外观可明显区分。",
+            "界面显示名/提示已修复：v2 同时更新 lang/en_us.json、lang/zh_cn.json 的 metadata.name/tips，"
+            "游戏内卡片、普通 tooltip 与 Shift tooltip 均显示 RoundtripCase 与自定义 tips，不再回落到 Default。",
+            "截图均为 Windows 实机 PrintWindow 捕获（1298x767，含窗口边框）；世界截图处于游戏内夜晚（未改存档时间/未开作弊），"
+            "左上角 HUD 与第一人称手臂均为亮 lime 绿色，与 Default/preview_case 的粉发红色外观可明显区分。",
         ],
     }
 

@@ -5,13 +5,11 @@ Pipeline:
   1. Run YSMParser 0.4.1 on samples/mxc/default.mxc
   2. Copy the restored YSM source project to work/cases/roundtrip_case/
   3. Apply an unmistakable visual signature (lime recolor + custom thumbnail)
-  4. Set metadata.name and properties.thumbnail so the card is easy to identify
+  4. Set metadata.name, properties.thumbnail and lang overrides so the card shows RoundtripCase
 
-Note: YSM UI card title/tooltip localization reads lang/en_us.json and
-lang/zh_cn.json (metadata.name / metadata.tips keys). The restored project keeps
-these translations pointing at "Default" / "Default Model", so the in-game UI
-label remains Default even though container metadata says RoundtripCase.
-The identity of the selected sample is verified via Shift tooltip File/Hash.
+YSM UI card title/tooltip localization reads lang/en_us.json and lang/zh_cn.json
+(metadata.name / metadata.tips keys), so those translations are rewritten to
+RoundtripCase / the custom tips string as well.
 """
 from __future__ import annotations
 
@@ -109,11 +107,19 @@ def main() -> None:
     ysm_path = CASE_DIR / "ysm.json"
     data = json.loads(ysm_path.read_text(encoding="utf-8"))
     data["metadata"]["name"] = "RoundtripCase"
-    data["metadata"]["tips"] = "YSMParser 0.4.1 restored project, recolored and repacked via MxcCompile"
+    tips = "YSMParser 0.4.1 restored project, recolored and repacked via MxcCompile"
+    data["metadata"]["tips"] = tips
     data["properties"]["thumbnail"] = "avatar/roundtrip.png"
-    # lang/*.json still carry metadata.name=Default / 默认模型; leave them intact to
-    # keep the verified roundtrip_case.mxc hash stable (UI shows the lang translation).
     ysm_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Rewrite the restored translations too, otherwise the in-game card title and
+    # tooltip still show Default / Default Model even though manifest metadata says RoundtripCase.
+    for lang_name in ("en_us.json", "zh_cn.json"):
+        lang_path = CASE_DIR / "lang" / lang_name
+        lang = json.loads(lang_path.read_text(encoding="utf-8"))
+        lang["metadata.name"] = "RoundtripCase"
+        lang["metadata.tips"] = tips
+        lang_path.write_text(json.dumps(lang, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"prepared {CASE_DIR}")
 
 

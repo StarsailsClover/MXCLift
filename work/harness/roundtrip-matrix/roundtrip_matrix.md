@@ -1,6 +1,6 @@
 # YSM 3.0 `.mxc` roundtrip fidelity matrix
 
-> 生成时间：2026-12-23T19:03:31+08:00（Asia/Shanghai）
+> 生成时间：2026-12-23T19:47:28+08:00（Asia/Shanghai）
 > 工具链：YSMParser 0.4.1 + radio-value fix + physics restore + WEBP avatar passthrough（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`；`physics_case_snap4` 使用本地 snap4 raw 编译子集 `dev/1.20 9f11443`
 > 口径：A = 原始 `.mxc`；B = YSMParser 还原工程经 `MxcCompile` 重打包的 `.mxc`；数值容差 `0.001`；manifest settings（config_forms read/write/label 程序）逐项对账
 
@@ -39,8 +39,8 @@
 | cases | 7 | 7 | 7 | 7 | 7 |
 | misc | 4 | 4 | 4 | 4 | 4 |
 | wine_fox | 22 | 22 | 22 | 6 | 22 |
-<!-- Git Hu b@ Star sa i l sC lo v e r -->
 
+<!-- Git Hu b@ Star sa i l sC lo v e r -->
 ## 2. 逐模型矩阵
 
 | model | group | A→B bytes (Δ) | YSMP files | compile ms/diag | raw slots A→B | effective progs A→B (text/sexpr/bc) | bones | cubes sem/raw | images | thumb | manifest | strict | norm | drift |
@@ -56,7 +56,7 @@
 | physics_case | cases | 368082→370575 (+2493) | 44 | 2225/0 | 1388→1388 | 1388→1388 (1388/1388/1388) | 89/89 ✓ | 419/419 ✓ / 112 | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | physics_case_snap4 | cases | 368555→371049 (+2494) | 45 | 4224/0 | 1391→1391 | 1391→1391 (1391/1391/1391) | 89/89 ✓ | 419/419 ✓ / 112 | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | preview_case | cases | 372815→375308 (+2493) | 45 | 2215/0 | 1388→1388 | 1388→1388 (1388/1388/1388) | 89/89 ✓ | 419/419 ✓ / 112 | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| roundtrip_case | cases | 387665→388304 (+639) | 45 | 2139/0 | 1388→1388 | 1388→1388 (1388/1388/1388) | 89/89 ✓ | 419/419 ✓ / 222 | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| roundtrip_case | cases | 387789→388428 (+639) | 45 | 2068/0 | 1388→1388 | 1388→1388 (1388/1388/1388) | 89/89 ✓ | 419/419 ✓ / 222 | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | wine_fox_01_taisho_maid | wine_fox | 1546432→1549169 (+2737) | 46 | 4947/0 | 881→867 | 867→867 (867/867/867) | 416/416 ✓ | 1855/1855 ✓ / 257 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_02_new_year | wine_fox | 122153→124353 (+2200) | 12 | 1632/0 | 786→772 | 772→772 (772/772/772) | 149/149 ✓ | 356/356 ✓ / 78 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_03_astronaut | wine_fox | 135470→140396 (+4926) | 16 | 1783/0 | 624→624 | 624→624 (624/624/624) | 160/160 ✓ | 572/572 ✓ / 73 | ✓ | ✓ | ✓ | ✓ | ✓ | — |
@@ -79,8 +79,8 @@
 | wine_fox_20_survivor | wine_fox | 895867→903018 (+7151) | 16 | 2989/0 | 706→692 | 692→692 (692/692/692) | 208/208 ✓ | 1375/1375 ✓ / 115 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_21_saint | wine_fox | 1634168→1633386 (-782) | 42 | 4371/0 | 1176→1162 | 1162→1162 (1162/1162/1162) | 212/212 ✓ | 818/818 ✓ / 43 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 | wine_fox_22_elf | wine_fox | 1507739→1505541 (-2198) | 30 | 4346/0 | 1449→1435 | 1435→1435 (1435/1435/1435) | 247/247 ✓ | 565/565 ✓ / 91 | ✓ | ✓ | ✓ | ✗ | ✓ | — |
-<!-- Git Hu b@ Star sa i l sC lo v e r -->
 
+<!-- Git Hu b@ Star sa i l sC lo v e r -->
 > 编译路径说明：`physics_case_snap4` 的 B 由本地 snap4 raw 编译子集重打包，因为公开 snap2 jar 不包含 `Player ModelData.physics` 字段；该模型 physics 结构、3 个 source 程序与 bytecode 均逐项一致，其余模型仍使用官方 snap2 jar。
 
 ## 3. 归一化明细：空占位程序被 YSMParser 去除
@@ -124,8 +124,8 @@ python3 work/harness/snap4_compiler.py          # 首次或强制重建 snap4 �
 python3 work/harness/roundtrip_matrix.py run
 python3 work/harness/roundtrip_matrix.py summary
 ```
-<!-- Git Hu b@ Star sa i l sC lo v e r -->
 
+<!-- Git Hu b@ Star sa i l sC lo v e r -->
 先决条件：YSMParser v0.4.1 依次应用补丁 `work/harness/patches/ysmp-radio-value.patch`、`work/harness/patches/ysmp-physics-restore.patch`、`work/harness/patches/ysmp-webp-avatar.patch` 并重建（见 `work/harness/README.md`）；`physics_case_snap4` 的 snap4 编译器由 `work/harness/snap4_compiler.py` 从 `recon/ysm-src` 的 `9f11443` 构建，需要 `work/libs/*.jar` 与 `samples/ysm-3.0-snap2-forge+mc1.20.1.jar`（均不入库）。
 
 脚本路径：`work/harness/roundtrip_matrix.py`；汇总：`work/harness/roundtrip-matrix/roundtrip_matrix.md` / `.json`；逐模型原始记录：`work/harness/roundtrip-matrix/models/*.json`。

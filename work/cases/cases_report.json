@@ -1,8 +1,8 @@
 {
   "cases": {
     "physics_case": {
-      "source_dir": "./work/cases/physics_case",
-      "mxc": "./samples/mxc-cases/physics_case.mxc",
+      "source_dir": "/home/user/Doubao/chats/38460589109225474/work/cases/physics_case",
+      "mxc": "/home/user/Doubao/chats/38460589109225474/samples/mxc-cases/physics_case.mxc",
       "modelId": "hash:43e9ee6ec5af44c1265e2fdbf2954a7e349376ecd3716bd656da1d9482ea69b5",
       "size_bytes": 368082,
       "sha256": "d2234260b022d6bc4804dcd9bfb431d7fcbe723379a01854199af4c4d72fd076",
@@ -89,8 +89,8 @@
       ]
     },
     "physics_case_snap4": {
-      "source_dir": "./work/cases/physics_case",
-      "mxc": "./samples/mxc-cases/physics_case_snap4.mxc",
+      "source_dir": "/home/user/Doubao/chats/38460589109225474/work/cases/physics_case",
+      "mxc": "/home/user/Doubao/chats/38460589109225474/samples/mxc-cases/physics_case_snap4.mxc",
       "modelId": "hash:7733420e13c0a9868c9284f6b3f0389717a2eb128aac872f29f9752154bfb972",
       "size_bytes": 368555,
       "sha256": "fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e",
@@ -290,8 +290,8 @@
       ]
     },
     "preview_case": {
-      "source_dir": "./work/cases/preview_case",
-      "mxc": "./samples/mxc-cases/preview_case.mxc",
+      "source_dir": "/home/user/Doubao/chats/38460589109225474/work/cases/preview_case",
+      "mxc": "/home/user/Doubao/chats/38460589109225474/samples/mxc-cases/preview_case.mxc",
       "modelId": "hash:cbb73569f0e44fa5f0978273c3a2273b5e0faed0d2a7aafef7a235752e391634",
       "size_bytes": 372815,
       "sha256": "e355bb976de3b1f556f0bbd368fe3fb6b7f53c370a00c03c7936c744151a3583",
@@ -377,15 +377,15 @@
       ]
     },
     "roundtrip_case": {
-      "source_dir": "./work/cases/roundtrip_case",
-      "mxc": "./samples/mxc-cases/roundtrip_case.mxc",
-      "modelId": "hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf",
-      "size_bytes": 387665,
-      "sha256": "c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471",
+      "source_dir": "/home/user/Doubao/chats/38460589109225474/work/cases/roundtrip_case",
+      "mxc": "/home/user/Doubao/chats/38460589109225474/samples/mxc-cases/roundtrip_case.mxc",
+      "modelId": "hash:061daba68f78b9eb302bacaef968300e16705fdf3be8bc0e717f13fe347bbc68",
+      "size_bytes": 387789,
+      "sha256": "e5dea7610e36ac030593f573d4800ebd397a1c2b1ce546c343b77a7db27c1107",
       "compile": {
         "status": "ok",
         "diagnostics": 0,
-        "ms": 3371
+        "ms": 2394
       },
       "preparation": {
         "log": "work/cases/logs/roundtrip_prepare.log",
@@ -407,7 +407,8 @@
           "textures/default.png -> lime ramp (alpha-preserving)",
           "textures/blue.png -> lime ramp (alpha-preserving)",
           "avatar/roundtrip.png -> custom 256x256 thumbnail",
-          "ysm.json metadata.name/tips + properties.thumbnail"
+          "ysm.json metadata.name/tips + properties.thumbnail",
+          "lang/en_us.json + lang/zh_cn.json metadata.name/tips -> RoundtripCase / custom tips"
         ]
       },
       "decode": {
@@ -446,12 +447,12 @@
         "log": "work/cases/logs/roundtrip_windows_catalog.log",
         "present": true,
         "sources_total": 29,
-        "directories_total": 2,
-        "roundtrip_model": "hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf",
-        "roundtrip_container": "d8643618c0b2251ef61b5205c84c3f18fd9e2f7d8285a8c4f6a9b6c0fae84686",
-        "directory_key": "direct-inline-2/d8643618c0b2251ef61b5205c84c3f18fd9e2f7d8285a8c4f6a9b6c0fae84686",
-        "directory_blob_size": 7183,
-        "directory_blob_sha256": "2a7bf431e14b7d8692471ec2c2f1e85d299fcbf05bc76aaeaaa9aa33535b51d6",
+        "directories_total": 3,
+        "roundtrip_model": "hash:061daba68f78b9eb302bacaef968300e16705fdf3be8bc0e717f13fe347bbc68",
+        "roundtrip_container": "e78c8e9b92209d2b95f45bb0c79dd4f52884c99d8af8e841a3dff9898795c06c",
+        "directory_key": "direct-inline-2/e78c8e9b92209d2b95f45bb0c79dd4f52884c99d8af8e841a3dff9898795c06c",
+        "directory_blob_size": 7307,
+        "directory_blob_sha256": "8edc786d7aec8e1ba1bb63561342976c8ddc937f22ee58898182dbe2bbb89aa9",
         "directory_contains_RoundtripCase": true,
         "directory_contains_thumb_button": true,
         "failed_sources": [
@@ -468,7 +469,7 @@
         "present": true,
         "selection_card_identity": {
           "file": "local:roundtrip_case.mxc",
-          "hash": "hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf",
+          "hash": "hash:061daba68f78b9eb302bacaef968300e16705fdf3be8bc0e717f13fe347bbc68",
           "verified_in_shift_tooltip": true
         },
         "method_counters": {
@@ -477,20 +478,22 @@
           "ClientSelectionOwner.begin": 1,
           "ClientSelectionOwner$CurrentSelection.<init>": 2,
           "PlayerModelScreen.closePage": 1,
-          "CustomPlayerRenderer.renderReplacement": 18513,
-          "AnimatableEntity.updatePose": 18513,
-          "EntityExpressionRuntime.animationPassProjected": 53051
+          "CustomPlayerRenderer.renderReplacement": 12071,
+          "AnimatableEntity.updatePose": 12071,
+          "EntityExpressionRuntime.animationPassProjected": 33721
         },
         "aot_generated_v5_classes_loaded": 17,
-        "aot_generated_v5_class_loads_logged": 96,
-        "render_thread_stack_has_custom_player_renderer": true,
-        "worker_stack_has_animation_pass": true,
+        "aot_generated_v5_class_loads_logged": 2720,
+        "title_and_tips_visible_in_ui": true,
+        "render_thread_stack_has_custom_player_renderer": false,
+        "worker_stack_has_animation_pass": false,
+        "render_thread_stack_has_animation_parallel_ticker": true,
         "live_render_chain_verified": true,
         "world_screenshot": {
           "path": "screenshots/runtime/roundtrip_case_world.png",
           "present": true,
-          "size_bytes": 783638,
-          "sha256": "8b04be66a619440d834c03033f558b95d2217b66391a7c8dd57b4ecb1f9d0496"
+          "size_bytes": 437976,
+          "sha256": "d72f2731441f3f80a27396b81c9bf0cef92cda53a09a4b65023331c190254935"
         },
         "appearance_distinct_in_world": true
       },
@@ -498,46 +501,52 @@
         "search": {
           "path": "screenshots/runtime/roundtrip_case_search.png",
           "present": true,
-          "size_bytes": 70070,
-          "sha256": "8b963b081252b8ca085db932bdab99000e8430dd55e6817c2d971a1aadf00384"
+          "size_bytes": 66726,
+          "sha256": "52a3263ace0f3844ae0961d01c5788dbc2337d26a11e17baf1a3f595b21b4163"
+        },
+        "tooltip": {
+          "path": "screenshots/runtime/roundtrip_case_tooltip.png",
+          "present": true,
+          "size_bytes": 82160,
+          "sha256": "e28b87f769f7a44cf69f2124464efaa06e3f32f7bc34f12e0f62862f45c229ec"
         },
         "shift_tooltip": {
           "path": "screenshots/runtime/roundtrip_case_shift_tooltip.png",
           "present": true,
-          "size_bytes": 94735,
-          "sha256": "10e5376b9130e557bbdb5b05aa68cdf9adf2fcc46b0d9ae1b9078dda56e7d3ef"
+          "size_bytes": 90763,
+          "sha256": "959e4361a9a469a6640669fb839d89beb00442cf8d4a48c9ee96153231ac3df7"
         },
         "selected_gui": {
           "path": "screenshots/runtime/roundtrip_case_selected_gui.png",
           "present": true,
-          "size_bytes": 85647,
-          "sha256": "ef5e8c4026ed9c8dabdcf7b60f11a9d02c1237551a4eeaeaf513d761b8c19147"
+          "size_bytes": 64632,
+          "sha256": "69945e4c83144f2f6f55ea0fa27129a75e041cd1a9614e71df6d131c40beec2c"
         },
         "world": {
           "path": "screenshots/runtime/roundtrip_case_world.png",
           "present": true,
-          "size_bytes": 783638,
-          "sha256": "8b04be66a619440d834c03033f558b95d2217b66391a7c8dd57b4ecb1f9d0496"
+          "size_bytes": 437976,
+          "sha256": "d72f2731441f3f80a27396b81c9bf0cef92cda53a09a4b65023331c190254935"
         }
       },
       "evidence": [
         "YSMParser 0.4.1 将真实 samples/mxc/default.mxc 还原为 Blockbench/YSM 源工程：v4 359 KB，44 files（models 9 / animations 15 / textures 11 / avatar 6 / lang 2），容器 0.1.2-unstable，schema mixel/character，28 chunks（日志 work/cases/logs/roundtrip_prepare.log）。",
-        "源工程改色 textures/default.png 与 textures/blue.png 为亮 lime 渐变（保留 alpha），新增 256x256 自定义缩略图 avatar/roundtrip.png，并在 ysm.json 设置 metadata.name/tips 与 properties.thumbnail；用官方 snap2 无头链 MxcCompile 编译 diagnostics=0、ms=3371，modelId=hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf。",
-        "容器解码：387,665 B，sha256 c965ba090992d5197d76bbbc2162ed62a5c7110b2629d661355ba771e7e11471，verification.ok=true，29 chunks；manifest.info.thumbnail_source=1，thumb-button AVIF 17,325 B（decode=10,223,772，hash=36886bcf...）。",
+        "v2 源工程改色 textures/default.png 与 textures/blue.png 为亮 lime 渐变（保留 alpha），新增 256x256 自定义缩略图 avatar/roundtrip.png；ysm.json 设置 metadata.name/tips 与 properties.thumbnail；并同步重写 lang/en_us.json 与 lang/zh_cn.json 的 metadata.name=RoundtripCase、metadata.tips=自定义 tips。用官方 snap2 无头链 MxcCompile 编译 diagnostics=0、ms=2394，modelId=hash:061daba68f78b9eb302bacaef968300e16705fdf3be8bc0e717f13fe347bbc68。",
+        "容器解码：387,789 B，sha256 e5dea7610e36ac030593f573d4800ebd397a1c2b1ce546c343b77a7db27c1107，verification.ok=true，29 chunks；manifest.info.thumbnail_source=1，manifest metadata.name=RoundtripCase，thumb-button AVIF 17,325 B（decode=10,223,772，hash=36886bcf...）。",
         "本地 DirectContainerAdmission 探针：roundtrip_case.mxc 与 preview_case.mxc 均 ADMITTED，default.mxc 以 'Direct model container has no embedded preview' 被拒（日志 work/cases/logs/roundtrip_admission_probe.log）。",
-        "Windows 实机 ysm-trace-1201（MC 1.20.1 + Forge 47.3.0 + YSM snap2）Catalog Scan：sources=29、directories=2；models/roundtrip_case.mxc -> hash:351578... -> container d8643618...，directories 含 direct-inline-2/d8643618...（blob 7183 B，含 YSGP2/RoundtripCase/thumb-button）；Model source failed 仍只有旧 4 个无 preview 样本，无 roundtrip_case 错误（日志 work/cases/logs/roundtrip_windows_catalog.log）。",
-        "Windows 实机游戏内：搜索 roundtrip 返回 1 张亮绿色缩略图卡片，Shift tooltip 显示 File: local:roundtrip_case.mxc、Hash: hash:35157880...；点击后左预览变亮 lime 绿色；Esc 回到世界后左上角玩家模型与第一人称手臂均为亮绿色（screenshots/runtime/roundtrip_case_world.png）。",
-        "BCDebug 统计（PID 37596）：PlayerModelScreen.selectModel=1、ClientSelectionOwner.selectModel=1、begin=1、CurrentSelection.<init>=2、closePage=1；CustomPlayerRenderer.renderReplacement=18513、AnimatableEntity.updatePose=18513、EntityExpressionRuntime.animationPassProjected=53051；选择窗口新增 17 个 generated/v5/* AOT 类加载；jstack 同时捕获 Render thread 与 YSM Worker 渲染/动画调用链（work/cases/logs/roundtrip_windows_render.log）。"
+        "Windows 实机 ysm-trace-1201（MC 1.20.1 + Forge 47.3.0 + YSM snap2）Catalog Scan：sources=29、directories=3；models/roundtrip_case.mxc -> hash:061daba6... -> container e78c8e9b...，directories 含 direct-inline-2/e78c8e9b...（blob 7307 B，含 YSGP2/RoundtripCase/thumb-button）；Model source failed 仍只有旧 4 个无 preview 样本，无 roundtrip_case 错误（日志 work/cases/logs/roundtrip_windows_catalog.log）。",
+        "Windows 实机游戏内：搜索返回 1 张 `RoundtripCase` 亮绿色缩略图卡片；普通 tooltip 显示 `RoundtripCase` + `YSMParser 0.4.1 restored project, recolored and repacked via MxcCompile`；Shift tooltip 还显示 File: local:roundtrip_case.mxc、Hash: hash:061daba6...；点击后左预览为亮 lime 绿色；Esc 回到世界后左上角玩家模型与第一人称手臂均为亮绿色（screenshots/runtime/roundtrip_case_world.png）。",
+        "BCDebug 统计（PID 39956）：PlayerModelScreen.selectModel=1、ClientSelectionOwner.selectModel=1、begin=1、CurrentSelection.<init>=2、closePage=1；CustomPlayerRenderer.renderReplacement=12071、AnimatableEntity.updatePose=12071、EntityExpressionRuntime.animationPassProjected=33721；选择窗口新增 17 个 generated/v5/* AOT 类加载；jstack 捕获 Render thread 的 AnimationParallelTicker.renderWorld 世界渲染路径（work/cases/logs/roundtrip_windows_render.log）。"
       ],
       "notes": [
-        "roundtrip_case 完成了从真实 .mxc → YSMParser 0.4.1 还原 → 视觉改色 → 官方 MxcCompile 重打包 → admission → Windows Catalog → 游戏内选择 → 实际世界渲染的可区分外观闭环。",
-        "界面显示名/提示仍为 Default / Default Model：还原工程保留 lang/en_us.json 与 lang/zh_cn.json，其中 metadata.name / metadata.tips 翻译覆盖了 ysm.json 的 metadata.name/tips；容器 manifest 的 metadata.name 已是 RoundtripCase。身份以 Shift tooltip 的 File/Hash 和容器目录为准；若要 UI 显示新名字，需同步更新 lang 翻译表。",
-        "截图均为 Windows 实机 PrintWindow 捕获（1298x767，含窗口边框）；模型左上角 HUD 与第一人称手臂均为亮 lime 绿色，与 Default/preview_case 的粉发红色外观可明显区分。"
+        "roundtrip_case v2 完成了从真实 .mxc → YSMParser 0.4.1 还原 → 视觉改色 → 官方 MxcCompile 重打包 → admission → Windows Catalog → 游戏内选择 → 实际世界渲染的可区分外观闭环。",
+        "界面显示名/提示已修复：v2 同时更新 lang/en_us.json、lang/zh_cn.json 的 metadata.name/tips，游戏内卡片、普通 tooltip 与 Shift tooltip 均显示 RoundtripCase 与自定义 tips，不再回落到 Default。",
+        "截图均为 Windows 实机 PrintWindow 捕获（1298x767，含窗口边框）；世界截图处于游戏内夜晚（未改存档时间/未开作弊），左上角 HUD 与第一人称手臂均为亮 lime 绿色，与 Default/preview_case 的粉发红色外观可明显区分。"
       ]
     },
     "functions_case": {
-      "source_dir": "./work/cases/functions_case",
-      "mxc": "./samples/mxc-cases/functions_case.mxc",
+      "source_dir": "/home/user/Doubao/chats/38460589109225474/work/cases/functions_case",
+      "mxc": "/home/user/Doubao/chats/38460589109225474/samples/mxc-cases/functions_case.mxc",
       "modelId": "hash:02a2b3dfad05e82cacb7a38127b4a64692b4861f07620077017604e419953eb1",
       "size_bytes": 368362,
       "sha256": "7cefd1e6990b292d75634fdbdc9da4c81bc8a2f39a7cfd55b6d605559c16c22e",
@@ -600,8 +609,8 @@
       ]
     },
     "controller_case": {
-      "source_dir": "./work/cases/controller_case",
-      "mxc": "./samples/mxc-cases/controller_case.mxc",
+      "source_dir": "/home/user/Doubao/chats/38460589109225474/work/cases/controller_case",
+      "mxc": "/home/user/Doubao/chats/38460589109225474/samples/mxc-cases/controller_case.mxc",
       "modelId": "hash:788c85227cda2e2fee9fab19084bf231f7da5479bb78ebcddbb0c7397162b5ef",
       "size_bytes": 368449,
       "sha256": "a71ad2f1b14fadd68d82fdf9867cca7c0d927f4fdfb9929236b4fc94b5bd84ac",
@@ -824,8 +833,8 @@
       }
     },
     "opcode_case": {
-      "source_dir": "./work/cases/opcode_case",
-      "mxc": "./samples/mxc-cases/opcode_case.mxc",
+      "source_dir": "/home/user/Doubao/chats/38460589109225474/work/cases/opcode_case",
+      "mxc": "/home/user/Doubao/chats/38460589109225474/samples/mxc-cases/opcode_case.mxc",
       "modelId": "hash:d645621ecf35d794adffb0e9aac513a852fac494b2076f2d6a6bc525393bfb2b",
       "size_bytes": 368863,
       "sha256": "8cc33236dbf8f447337b1f5ef51d124e3621d0c0483b73dd1c446aadb0263a2e",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:03:31+08:00",
+  "generated_at": "2026-12-23T19:47:28+08:00",
   "tool_versions": {
     "ysmp": "0.4.1+radio-value-fix+physics-restore+webp-avatar-passthrough",
     "official_jar": "ysm-3.0-snap2-forge+mc1.20.1.jar",
@@ -1146,14 +1146,14 @@
       "group": "cases",
       "mxc_a": "samples/mxc-cases/roundtrip_case.mxc",
       "mxc_b": "work/harness/roundtrip-matrix/recompiled/roundtrip_case.mxc",
-      "size_a": 387665,
-      "size_b": 388304,
+      "size_a": 387789,
+      "size_b": 388428,
       "size_delta": 639,
-      "modelId_a": "hash:35157880f5c9b7b76cdcc64dbba6a23733fd53a567e9c1fef2bbdeff92f01baf",
-      "modelId_b": "hash:d79363061b475286ac0062002eb266fc1da31681ee9bbf3316efeaedf91e5b20",
+      "modelId_a": "hash:061daba68f78b9eb302bacaef968300e16705fdf3be8bc0e717f13fe347bbc68",
+      "modelId_b": "hash:cecbff23677064d83e6f29b5c5fab765faff4b05037490fb634053555d262f44",
       "modelId_changed": true,
       "ysmp_ok": true,
-      "ysmp_ms": 340,
+      "ysmp_ms": 342,
       "ysmp_files": 45,
       "ysmp_breakdown": {
         "models": 9,
@@ -1165,8 +1165,8 @@
         "controller": 0
       },
       "compile_ok": true,
-      "compile_ms": 2139,
-      "wall_ms": 2437,
+      "compile_ms": 2068,
+      "wall_ms": 2331,
       "compile_toolchain": "ysm-3.0-snap2-forge+mc1.20.1.jar",
       "diagnostics": 0,
       "diag_messages": [],
@@ -1221,7 +1221,7 @@
       "strict_semantic_equal": true,
       "drift_categories": [],
       "error": null,
-      "elapsed_ms": 5897,
+      "elapsed_ms": 6046,
       "physics_keys_a": [],
       "physics_keys_b": []
     },
