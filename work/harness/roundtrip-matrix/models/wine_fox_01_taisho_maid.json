@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 401,
+    "ms": 370,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_01_taisho_maid/wine_fox_01_taisho_maid",
     "project_name": "wine_fox_01_taisho_maid",
     "ysm_json_metadata_name": "Wine Fox（酒狐）",
@@ -22,14 +22,14 @@
       "controller": 1
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_01_taisho_maid.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  46 files: models 8, animations 9, textures 10, sounds 5, controller 1, avatar 10, lang 2\n  Time      0.39s\n  Speed     2.6 files/s, 3.77 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_01_taisho_maid\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-lwrdt5i6\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_01_taisho_maid\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_01_taisho_maid.mxc  v4    1.47 MB    0.37s\n        parse 0.14s | export 0.21s | container 0.1.2-unstable, schema mixel/character, 58 chunks\n        46 files: models 8, animations 9, textures 10, sounds 5, controller 1, avatar 10, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  46 files: models 8, animations 9, textures 10, sounds 5, controller 1, avatar 10, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 4.08 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_01_taisho_maid\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-o45c8kfw\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_01_taisho_maid\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_01_taisho_maid.mxc  v4    1.47 MB    0.35s\n        parse 0.14s | export 0.19s | container 0.1.2-unstable, schema mixel/character, 58 chunks\n        46 files: models 8, animations 9, textures 10, sounds 5, controller 1, avatar 10, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 5517,
-    "compiler_ms": 5177,
+    "wall_ms": 5213,
+    "compiler_ms": 4915,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:3d5215ea60d91af2ae24644ba785e8b7977d71ef031e78a7550d968c3f045b79",
@@ -38,7 +38,7 @@
     "size": 1549169,
     "sha256": "5f4eff7f2ed884490867a1877f6869b27b9e054d426b9edd8221c293d991b674",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_01_taisho_maid.compile.log",
-    "stdout_tail": "[17:31:40] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:3d5215ea60d91af2ae24644ba785e8b7977d71ef031e78a7550d968c3f045b79\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_01_taisho_maid_stage/acc42b5b997e007288155beeb0383f1828465489d5b8c6f9e18750121d1971c3.mxc\ndiagnostics=0\nms=5177\n",
+    "stdout_tail": "[17:48:16] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:3d5215ea60d91af2ae24644ba785e8b7977d71ef031e78a7550d968c3f045b79\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_01_taisho_maid_stage/acc42b5b997e007288155beeb0383f1828465489d5b8c6f9e18750121d1971c3.mxc\ndiagnostics=0\nms=4915\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -145,6 +145,12 @@
       },
       "stats_equal": true,
       "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "settings_equal": true,
+      "settings_diff": {
         "count": 0,
         "max_numeric_diff": 0.0,
         "samples": []
@@ -1246,7 +1252,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 9283,
+  "elapsed_ms": 8980,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": false

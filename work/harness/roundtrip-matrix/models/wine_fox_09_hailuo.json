@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 133,
+    "ms": 161,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_09_hailuo/wine_fox_09_hailuo",
     "project_name": "wine_fox_09_hailuo",
     "ysm_json_metadata_name": "星屑海螺",
@@ -22,14 +22,14 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_09_hailuo.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  12 files: models 2, animations 2, textures 1, avatar 4, lang 2\n  Time      0.12s\n  Speed     8.3 files/s, 1.17 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_09_hailuo\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-1ahkys4p\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_09_hailuo\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_09_hailuo.mxc  v4     145 KB    0.12s\n        parse 0.04s | export 0.06s | container 0.1.2-unstable, schema mixel/character, 9 chunks\n        12 files: models 2, animations 2, textures 1, avatar 4, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  12 files: models 2, animations 2, textures 1, avatar 4, lang 2\n  Time      0.15s\n  Speed     6.6 files/s, 962 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_09_hailuo\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-xsplyxw9\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_09_hailuo\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_09_hailuo.mxc  v4     145 KB    0.12s\n        parse 0.06s | export 0.05s | container 0.1.2-unstable, schema mixel/character, 9 chunks\n        12 files: models 2, animations 2, textures 1, avatar 4, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 2153,
-    "compiler_ms": 1817,
+    "wall_ms": 1990,
+    "compiler_ms": 1675,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:dc36b4aa01d9313ed4cc5c3642eb3d7aee2d67d961286341136c136fc5bcb1dc",
@@ -38,7 +38,7 @@
     "size": 151818,
     "sha256": "27bbf3107c839db7e7ce3c2217e848333d0504ad47e5878f0ee0b2401534e7ef",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_09_hailuo.compile.log",
-    "stdout_tail": "[17:32:25] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:dc36b4aa01d9313ed4cc5c3642eb3d7aee2d67d961286341136c136fc5bcb1dc\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_09_hailuo_stage/6c0e9bb55763b548d477313a70bb949438dfc4ebed33e8f2ff9952f19cae7111.mxc\ndiagnostics=0\nms=1817\n",
+    "stdout_tail": "[17:48:59] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:dc36b4aa01d9313ed4cc5c3642eb3d7aee2d67d961286341136c136fc5bcb1dc\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_09_hailuo_stage/6c0e9bb55763b548d477313a70bb949438dfc4ebed33e8f2ff9952f19cae7111.mxc\ndiagnostics=0\nms=1675\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -133,6 +133,12 @@
       },
       "stats_equal": true,
       "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "settings_equal": true,
+      "settings_diff": {
         "count": 0,
         "max_numeric_diff": 0.0,
         "samples": []
@@ -325,7 +331,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 3224,
+  "elapsed_ms": 3038,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": true

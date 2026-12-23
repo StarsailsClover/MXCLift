@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 131,
+    "ms": 130,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/misc_4_default_controllers/misc_4_default_controllers",
     "project_name": "misc_4_default_controllers",
     "ysm_json_metadata_name": "Default Controllers Model",
@@ -22,14 +22,14 @@
       "controller": 1
     },
     "log": "work/harness/roundtrip-matrix/logs/misc_4_default_controllers.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  12 files: models 2, animations 3, textures 1, controller 1, avatar 2, lang 2\n  Time      0.12s\n  Speed     8.3 files/s, 673 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_4_default_controllers\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-tgvn1iii\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_4_default_controllers\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    misc_4_default_controllers.mxc  v4    81.2 KB    0.11s\n        parse 0.03s | export 0.06s | container 0.1.2-unstable, schema mixel/character, 7 chunks\n        12 files: models 2, animations 3, textures 1, controller 1, avatar 2, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  12 files: models 2, animations 3, textures 1, controller 1, avatar 2, lang 2\n  Time      0.12s\n  Speed     8.3 files/s, 674 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_4_default_controllers\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-ur2_ddgs\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/misc_4_default_controllers\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    misc_4_default_controllers.mxc  v4    81.2 KB    0.10s\n        parse 0.03s | export 0.06s | container 0.1.2-unstable, schema mixel/character, 7 chunks\n        12 files: models 2, animations 3, textures 1, controller 1, avatar 2, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 2157,
-    "compiler_ms": 1829,
+    "wall_ms": 2076,
+    "compiler_ms": 1750,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:20db75f261d51a29cd90c03bee48c2a77376ad403eed545545868f035426751d",
@@ -38,7 +38,7 @@
     "size": 84519,
     "sha256": "8c68f27947db7e81f9690db1c3e67adcd545746b80fadce97d1d4ca41765f866",
     "log": "work/harness/roundtrip-matrix/logs/misc_4_default_controllers.compile.log",
-    "stdout_tail": "[17:34:07] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:20db75f261d51a29cd90c03bee48c2a77376ad403eed545545868f035426751d\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_misc_4_default_controllers_stage/d19740e8ceec5965a7756ec6115ad48136201b8c2692c91f146700e84f3c9587.mxc\ndiagnostics=0\nms=1829\n",
+    "stdout_tail": "[17:50:40] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:20db75f261d51a29cd90c03bee48c2a77376ad403eed545545868f035426751d\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_misc_4_default_controllers_stage/d19740e8ceec5965a7756ec6115ad48136201b8c2692c91f146700e84f3c9587.mxc\ndiagnostics=0\nms=1750\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -133,6 +133,12 @@
       },
       "stats_equal": true,
       "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "settings_equal": true,
+      "settings_diff": {
         "count": 0,
         "max_numeric_diff": 0.0,
         "samples": []
@@ -331,7 +337,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 2994,
+  "elapsed_ms": 2875,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": true

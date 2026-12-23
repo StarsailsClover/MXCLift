@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 401,
+    "ms": 371,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/physics_case_snap4/physics_case_snap4",
     "project_name": "physics_case_snap4",
     "ysm_json_metadata_name": "Default",
@@ -22,14 +22,14 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/physics_case_snap4.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n  Time      0.39s\n  Speed     2.6 files/s, 920 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/physics_case_snap4\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-_b2q0m6k\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/physics_case_snap4\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    physics_case_snap4.mxc  v4     360 KB    0.37s\n        parse 0.15s | export 0.21s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 997 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/physics_case_snap4\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-p67c3uyp\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/physics_case_snap4\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    physics_case_snap4.mxc  v4     360 KB    0.34s\n        parse 0.15s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 2560,
-    "compiler_ms": 2227,
+    "wall_ms": 2459,
+    "compiler_ms": 2147,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad",
@@ -38,7 +38,7 @@
     "size": 370575,
     "sha256": "826d9a47558c5bad029c8dd13bd8fd84e7bbbf1fae43477bce10efaf2599105f",
     "log": "work/harness/roundtrip-matrix/logs/physics_case_snap4.compile.log",
-    "stdout_tail": "[17:34:37] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_physics_case_snap4_stage/5193a315d012df5233c8389366f845407fbc959ed3290ff1c8daafa99c6701f6.mxc\ndiagnostics=0\nms=2227\n",
+    "stdout_tail": "[17:51:08] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_physics_case_snap4_stage/5193a315d012df5233c8389366f845407fbc959ed3290ff1c8daafa99c6701f6.mxc\ndiagnostics=0\nms=2147\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -147,6 +147,12 @@
       },
       "stats_equal": true,
       "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "settings_equal": true,
+      "settings_diff": {
         "count": 0,
         "max_numeric_diff": 0.0,
         "samples": []
@@ -1267,7 +1273,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 6579,
+  "elapsed_ms": 6070,
   "drift_categories": [
     "programs_count",
     "programs_content",

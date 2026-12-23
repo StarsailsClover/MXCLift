@@ -74,21 +74,22 @@
 
 ### 2.5 34 模型 `.mxc` roundtrip 保真度矩阵
 
-第二轮回归在全部 **34 个唯一 `.mxc` 样本**（default + wine_fox 22 + misc 4 + cases 7）上跑通 **原始 `.mxc`（A）→ YSMParser 0.4.1 还原 → `MxcCompile` 重打包（B）** 闭环。独立解码 A/B 后逐个渲染目标对账：容器/chunk 布局、图片 chunk/缩略图、manifest 元数据/目标/纹理层/统计、骨骼、cube 角点+UV 语义签名、有效 Semaweave 程序、动画、controller、physics、user_functions。
+第二轮回归在全部 **34 个唯一 `.mxc` 样本**（default + wine_fox 22 + misc 4 + cases 7）上跑通 **原始 `.mxc`（A）→ YSMParser 0.4.1 还原 → `MxcCompile` 重打包（B）** 闭环。独立解码 A/B 后逐个渲染目标对账：容器/chunk 布局、图片 chunk/缩略图、manifest 元数据/目标/纹理层/统计与完整 `info.settings`（按钮 `config_forms` 读写/标签程序、extra animation、分类、GUI 图）、骨骼、cube 角点+UV 语义签名、有效 Semaweave 程序、动画、controller、physics、user_functions。
 
 | 指标 | 结果 |
 |---|---:|
 | 还原 → 重打包 → 解码 | **34 / 34** |
-| `MxcCompile` 干净重编译（`diagnostics=0`） | **33 / 34**（`wine_fox_08_sta` 有 2 条 `MOLANG_SYNTAX_DEGRADED`，但 B 数据仍与 A 语义一致） |
-| 严格逐项语义一致（原始槽位/原始动画结构） | **15 / 34** |
-| 归一化语义一致（折叠空 instruction 占位程序） | **29 / 34** |
+| `MxcCompile` 干净重编译（`diagnostics=0`） | **34 / 34**（应用本地 YSMParser radio-value 修复后） |
+| 严格逐项语义一致（原始槽位/原始动画结构） | **16 / 34** |
+| 归一化语义一致（折叠空 instruction 占位程序） | **30 / 34** |
 | 程序槽位 A → B / 剔除空占位后的有效程序 | **34,823 → 34,428** / **34,431 → 34,428** |
 | 有效程序反编译文本 / S-expr / bytecode 一致 | 各 **34,428 / 34,431** |
 | 空 instruction 占位程序（`format=1`、bytecode `01 04`，解码为 `(unset)`） | **392 → 0**（16 个 wine_fox 模型，语义中性） |
 | 骨骼一致 / cube 语义一致（角点+UV，容差 `1e-3`，忽略顶点序） | **6,665 / 6,665** / **29,517 / 29,517** |
-| 其余未完全一致 | 3 个辅助图片 chunk WEBP→AVIF 有损重编码（PSNR 40.05–41.23 dB，`decode_size` 不变）；`physics_case_snap4` 丢失 physics（3 个 source 程序缺失）；`wine_fox_08_sta` 仅编译诊断 |
+| Manifest `info.settings` 一致 | **34 / 34**（含 `config_forms` 读/写/标签程序） |
+| 其余未完全一致 | 3 个辅助图片 chunk WEBP→AVIF 有损重编码（PSNR 40.05–41.23 dB，`decode_size` 不变）；`physics_case_snap4` 丢失 physics（3 个 source 程序缺失） |
 
-> YSMParser 会去掉 392 个空 `(unset)` 的 instruction keyframe 占位程序，`MxcCompile` 重打包时写回紧凑序列；有效程序序列、动画、几何与 manifest 仍保持一致。逐模型表与漂移明细见 [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md)，机器可读汇总见 [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json)。
+> YSMParser 会去掉 392 个空 `(unset)` 的 instruction keyframe 占位程序，`MxcCompile` 重打包时写回紧凑序列；有效程序序列、动画、几何与 manifest 仍保持一致。本地 YSMParser 0.4.1 radio-value 修复（[`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)）把 action-only radio `config_forms` 的 `value` 从错误默认值 `"0"` 改回 `""`，消除 `wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 并恢复其 `return;` 写程序。逐模型表与漂移明细见 [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md)，机器可读汇总见 [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json)。
 
 ## 3 仓库地图
 
@@ -114,6 +115,7 @@ MXCLift/
 │   ├── harness/                  一条命令：编译 → 解码 → YSMParser 还原 → 对账（含 summary）；`roundtrip_matrix.py` 做 34 模型 A→B 保真度
 │   ├── cases/                    复杂用例（functions / controller / physics / opcode / preview / roundtrip）、CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
 │   ├── roundtrip-matrix/         34 模型 A→B 保真度记录（`models/*.json`）
+│   ├── patches/                  YSMParser v0.4.1 radio-value 修复（`ysmp-radio-value.patch`）
 │   └── out/                      首轮解码报告、编译统计
 ├── windows/                      Windows 侧原始数据与脚本
 │   ├── data/                     4 份 method-stats 快照 + 2 份运行日志
@@ -122,6 +124,7 @@ MXCLift/
 └── samples/                      SHA256SUMS + MANIFEST.md（.mxc 与官方 jar 不入库）
 ```
 
+<!-- G   i  t Hu   b@   S t  ar  sa   i  ls C  l  o v   e  r -->
 ### 3.1 关键数据文件
 
 <!-- Git   Hu   b@S   tarsa  i  lsC   lo   v  er -->
@@ -132,6 +135,7 @@ MXCLift/
 | `work/harness/out/<name>.json` | 单模型 compile / decode / ysmp / compare 全量结果（30 个） |
 | `work/harness/roundtrip-matrix/roundtrip_matrix.md` / `roundtrip_matrix.json` | 34 模型 A→B roundtrip 保真度矩阵：严格/归一化一致、空占位、漂移明细、图片像素统计 |
 | `work/harness/roundtrip-matrix/models/<name>.json` | 单模型 A/B 解码与对账记录（34 个） |
+| `work/harness/patches/ysmp-radio-value.patch` | YSMParser v4 writer 修复：action-only radio 的 `value` 置空（修复 `wine_fox_08_sta`） |
 | `work/out/decode_report.json`、`work/out/compile_all_winefox.md` | 首轮 4 样本解码报告、wine_fox 22 个编译统计 |
 | `route-53-semaweave/verify-report.json`、`results.json` | 48 例引擎往返逐例判定、真实用例编译结果 |
 | `route-3-artifacts/cube_compare.json`、`route-4-artifacts/stats.json` | 几何逐 cube 比对、语料统计 |

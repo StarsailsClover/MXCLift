@@ -292,6 +292,113 @@ def _texture_map_for_target(rf, chunk_by_type: dict) -> dict:
     return out
 
 
+def _program_snapshot(pb) -> dict | None:
+    """Normalize a common.Program protobuf into a comparable dict."""
+    if pb is None:
+        return None
+    p = M.parse_program(pb)
+    fmt = p.get("format") or 0
+    bc = p.get("bytecode")
+    if bc is None:
+        return {"format": fmt, "source": p.get("source") or ""}
+    bc = bytes(bc)
+    try:
+        text, sexpr = S.decompile(bc)
+    except Exception as e:
+        text, sexpr = f"DECODE_ERROR: {e}", ""
+    return {
+        "format": fmt,
+        "bytecode_len": len(bc),
+        "bytecode_sha256": sha256_bytes(bc),
+        "text": text,
+        "sexpr": sexpr,
+    }
+
+
+def _string_pair_snapshot(pb) -> dict:
+    f = M.pb_fields(pb)
+    return {"key": M.pb_text(M.pb_first(f, 1)) or "",
+            "value": M.pb_text(M.pb_first(f, 2)) or ""}
+
+
+def _image_ref_snapshot(pb, chunk_by_type: dict) -> dict | None:
+    if pb is None:
+        return None
+    f = M.pb_fields(pb)
+    bid = M.pb_first(f, 1)
+    ch = chunk_by_type.get(f"blob-{bid}") if bid is not None else None
+    return {
+        "format": M.pb_text(M.pb_first(f, 2)) or "",
+        "width": M.pb_first(f, 3) or 0,
+        "height": M.pb_first(f, 4) or 0,
+        "frame_count": M.pb_first(f, 5) or 0,
+        "content_sha256": ch.hash.hex() if ch is not None else None,
+    }
+
+
+def snapshot_manifest_settings(raw_manifest: bytes, chunk_by_type: dict) -> dict:
+    """Decode info.settings (buttons/config_forms programs, extras, classify, GUI images)."""
+    info = M.pb_first(M.pb_fields(raw_manifest), 3)
+    if info is None:
+        return {}
+    settings = M.pb_first(M.pb_fields(info), 3)
+    if settings is None:
+        return {}
+    sf = M.pb_fields(settings)
+    extra = [_string_pair_snapshot(x) for x in M.pb_all(sf, 1)]
+    buttons = []
+    for b in M.pb_all(sf, 2):
+        bf = M.pb_fields(b)
+        forms = []
+        for fb in M.pb_all(bf, 4):
+            ff = M.pb_fields(fb)
+            labels = []
+            for lb in M.pb_all(ff, 8):
+                lf = M.pb_fields(lb)
+                labels.append({
+                    "name": M.pb_text(M.pb_first(lf, 1)) or "",
+                    "action_program": _program_snapshot(M.pb_first(lf, 2)),
+                })
+            def _f32(no):
+                v = M.pb_first(ff, no)
+                return round(M.pb_float(v), 6) if v is not None else 0.0
+            forms.append({
+                "type": M.pb_text(M.pb_first(ff, 1)) or "",
+                "title": M.pb_text(M.pb_first(ff, 2)) or "",
+                "description": M.pb_text(M.pb_first(ff, 3)) or "",
+                "step": _f32(5),
+                "min": _f32(6),
+                "max": _f32(7),
+                "read_program": _program_snapshot(M.pb_first(ff, 4)),
+                "write_program": _program_snapshot(M.pb_first(ff, 9)),
+                "labels": labels,
+            })
+        buttons.append({
+            "id": M.pb_text(M.pb_first(bf, 1)) or "",
+            "name": M.pb_text(M.pb_first(bf, 2)) or "",
+            "sound": M.pb_text(M.pb_first(bf, 3)) or "",
+            "config_forms": forms,
+        })
+    classify = []
+    for c in M.pb_all(sf, 3):
+        cf = M.pb_fields(c)
+        classify.append({
+            "id": M.pb_text(M.pb_first(cf, 1)) or "",
+            "extra_animation": [_string_pair_snapshot(x) for x in M.pb_all(cf, 2)],
+        })
+    out = {
+        "extra_animation": extra,
+        "extra_animation_buttons": buttons,
+        "extra_animation_classify": classify,
+        "default_texture": M.pb_text(M.pb_first(sf, 4)) or None,
+        "preview_animation": M.pb_text(M.pb_first(sf, 5)) or None,
+        "disable_preview_rotation": bool(M.pb_first(sf, 6) or 0),
+        "gui_foreground": _image_ref_snapshot(M.pb_first(sf, 7), chunk_by_type),
+        "gui_background": _image_ref_snapshot(M.pb_first(sf, 8), chunk_by_type),
+    }
+    return out
+
+
 def snapshot_container(path: Path) -> dict:
     raw = path.read_bytes()
     c = M.parse_container(raw)
@@ -374,6 +481,7 @@ def snapshot_container(path: Path) -> dict:
         "thumbnails": thumbs,
         "manifest_info": info,
         "manifest_targets": raw_targets,
+        "manifest_settings": snapshot_manifest_settings(raw_manifest, chunk_by_type),
         "modelId_property": (man.get("info", {}).get("properties") or [None])[0],
         "common": man.get("common"),
         "user_functions_data": uf_data,
@@ -803,6 +911,7 @@ def compare_manifest(ca: dict, cb: dict) -> dict:
 
     dtarget = diff_values(norm_targets(ca), norm_targets(cb))
     dstat = diff_values(norm_stats(ca), norm_stats(cb))
+    dsettings = diff_values(ca.get("manifest_settings") or {}, cb.get("manifest_settings") or {})
     return {
         "info_a": info_a,
         "info_b": info_b,
@@ -812,6 +921,8 @@ def compare_manifest(ca: dict, cb: dict) -> dict:
         "targets_diff": dtarget.as_dict(),
         "stats_equal": dstat.count == 0,
         "stats_diff": dstat.as_dict(),
+        "settings_equal": dsettings.count == 0,
+        "settings_diff": dsettings.as_dict(),
     }
 
 
@@ -1139,7 +1250,7 @@ def compare_mxc(la: dict, lb: dict) -> dict:
 
     common_ok = (
         totals["targets_missing_in_b"] == [] and totals["targets_extra_in_b"] == []
-        and man["info_equal"] and man["targets_equal"] and man["stats_equal"]
+        and man["info_equal"] and man["targets_equal"] and man["stats_equal"] and man["settings_equal"]
         and ca["image_multiset_equal"] and ca["thumbnails_equal"]
         and ca["verification_ok"]
     )
@@ -1177,6 +1288,8 @@ def drift_categories(result: dict) -> list[str]:
         out.append("manifest_targets")
     if not man["stats_equal"]:
         out.append("manifest_stats")
+    if not man.get("settings_equal", True):
+        out.append("manifest_settings")
     if not ca["thumbnails_equal"] or ca["thumbnail_count_a"] != ca["thumbnail_count_b"]:
         out.append("thumbnails")
     if not ca["image_multiset_equal"]:
@@ -1389,6 +1502,8 @@ def row_from_result(r: dict) -> dict:
         "manifest_info_equal": man.get("info_equal"),
         "manifest_targets_equal": man.get("targets_equal"),
         "manifest_stats_equal": man.get("stats_equal"),
+        "manifest_settings_equal": man.get("settings_equal"),
+        "manifest_settings_diff": (man.get("settings_diff") if not man.get("settings_equal", True) else None),
         "targets_a": t.get("targets_a"), "targets_b": t.get("targets_b"),
         "programs_a": t.get("programs_a"), "programs_b": t.get("programs_b"),
         "programs_text_equal": t.get("programs_text_equal"),
@@ -1432,7 +1547,8 @@ def summarize(out_root: Path) -> dict:
         g = row["group"]
         for key in ("ysmp_ok", "compile_ok", "overall_semantic_equal", "strict_semantic_equal",
                     "images_equal", "thumbnails_equal", "manifest_info_equal",
-                    "manifest_targets_equal", "manifest_stats_equal", "chunk_count_equal"):
+                    "manifest_targets_equal", "manifest_stats_equal", "manifest_settings_equal",
+                    "chunk_count_equal"):
             if row.get(key):
                 by_group[g][key] += 1
         for key in ("ysmp_ok", "compile_ok", "overall_semantic_equal", "strict_semantic_equal",
@@ -1441,7 +1557,7 @@ def summarize(out_root: Path) -> dict:
                     "raw_programs_a", "raw_programs_b", "raw_programs_missing", "raw_programs_extra",
                     "empty_placeholders_a", "empty_placeholders_b",
                     "bones_equal", "bones_total", "cubes_semantic_hit", "cubes_total",
-                    "cubes_raw_equal", "targets_a", "targets_b"):
+                    "cubes_raw_equal", "targets_a", "targets_b", "manifest_settings_equal"):
             if row.get(key) is not None:
                 totals[key] += row[key]
         totals["models"] += 1
@@ -1460,7 +1576,7 @@ def summarize(out_root: Path) -> dict:
     agg = {
         "generated_at": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "tool_versions": {
-            "ysmp": "0.4.1",
+            "ysmp": "0.4.1+radio-value-fix",
             "official_jar": "ysm-3.0-snap2-forge+mc1.20.1.jar",
             "tolerance": TOL,
         },
@@ -1488,8 +1604,8 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append("# YSM 3.0 `.mxc` roundtrip fidelity matrix")
     lines.append("")
     lines.append(f"> 生成时间：{agg['generated_at']}（Asia/Shanghai）")
-    lines.append("> 工具链：YSMParser 0.4.1（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`")
-    lines.append(f"> 口径：A = 原始 `.mxc`；B = YSMParser 还原工程经 `MxcCompile` 重打包的 `.mxc`；数值容差 `{TOL}`")
+    lines.append("> 工具链：YSMParser 0.4.1 + radio-value fix（OpenYSM） + 官方 `ysm-3.0-snap2-forge+mc1.20.1.jar` 无头 `MxcCompile`")
+    lines.append(f"> 口径：A = 原始 `.mxc`；B = YSMParser 还原工程经 `MxcCompile` 重打包的 `.mxc`；数值容差 `{TOL}`；manifest settings（config_forms read/write/label 程序）逐项对账")
     lines.append("")
     lines.append("## 1. 总览")
     lines.append("")
@@ -1513,6 +1629,7 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append(f"| 骨骼一致 | {t.get('bones_equal', 0)} / {t.get('bones_total', 0)} |")
     lines.append(f"| cube 语义一致（含 UV 角点，忽略顶点序） | {t.get('cubes_semantic_hit', 0)} / {t.get('cubes_total', 0)} |")
     lines.append(f"| cube 原始 protobuf 逐字节一致 | {t.get('cubes_raw_equal', 0)} / {t.get('cubes_total', 0)} |")
+    lines.append(f"| Manifest settings 一致（按钮 config_forms 读写/标签程序、分类、GUI 图） | {t.get('manifest_settings_equal', 0)} / {models} |")
     lines.append("")
     lines.append("### 漂移类别计数（归一化后）")
     lines.append("")
@@ -1549,7 +1666,7 @@ def write_markdown(agg: dict, path: Path) -> None:
         raw_slots = (f"{r.get('raw_programs_a')}→{r.get('raw_programs_b')}"
                      if r.get("raw_programs_a") is not None else "-")
         comp = f"{r.get('compile_ms')}/{r.get('diagnostics')}" if r.get("compile_ms") is not None else "-"
-        man_ok = "-" if r.get("manifest_info_equal") is None else ("✓" if r.get("manifest_info_equal") and r.get("manifest_targets_equal") and r.get("manifest_stats_equal") else "✗")
+        man_ok = "-" if r.get("manifest_info_equal") is None else ("✓" if r.get("manifest_info_equal") and r.get("manifest_targets_equal") and r.get("manifest_stats_equal") and r.get("manifest_settings_equal") else "✗")
         drift = ",".join(r.get("drift_categories") or []) or "—"
         lines.append(
             f"| {r['name']} | {r['group']} | {size} | {r.get('ysmp_files') or '-'} | {comp} | {raw_slots} | {progs} | "
@@ -1598,6 +1715,9 @@ def write_markdown(agg: dict, path: Path) -> None:
             lines.append(f"- 注：B 产物仍生成；数据语义对账结果见 `roundtrip_matrix.json`。")
         if r.get("physics_keys_a") is not None:
             lines.append(f"- physics keys A={r.get('physics_keys_a')} B={r.get('physics_keys_b')}")
+        if r.get("manifest_settings_diff"):
+            sd = r["manifest_settings_diff"]
+            lines.append(f"- manifest settings diff: count={sd.get('count')}; samples={json.dumps(sd.get('samples', [])[:4], ensure_ascii=False)}")
         if r.get("programs_missing") or r.get("programs_extra") or r.get("programs_a") != r.get("programs_b"):
             lines.append(f"- 有效程序: A={r.get('programs_a')} B={r.get('programs_b')}, missing={r.get('programs_missing')}, extra={r.get('programs_extra')}, text_eq={r.get('programs_text_equal')}, sexpr_eq={r.get('programs_sexpr_equal')}, bc_eq={r.get('programs_bytecode_equal')}")
         if r.get("image_diffs"):
@@ -1620,11 +1740,16 @@ def write_markdown(agg: dict, path: Path) -> None:
         lines.append("")
     lines.append("## 5. 结论")
     lines.append("")
-    lines.append(f"- **{t.get('ysmp_ok', 0)}/{models}** 模型可被 YSMParser 0.4.1 还原；**{t.get('compile_ok', 0)}/{models}** 可被 MxcCompile 无诊断重编译（`wine_fox_08_sta` 有 2 条 `MOLANG_SYNTAX_DEGRADED`，但 B 产物数据仍与 A 语义一致）。")
+    compile_note = "（YSMParser 0.4.1 + radio-value fix；`wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 已消除）" if t.get("compile_ok", 0) == models else ""
+    lines.append(f"- **{t.get('ysmp_ok', 0)}/{models}** 模型可被 YSMParser 0.4.1 还原；**{t.get('compile_ok', 0)}/{models}** 可被 MxcCompile 无诊断重编译{compile_note}。")
     lines.append(f"- 严格逐项一致 **{t.get('strict_full_semantic_parity', 0)}/{models}**；归一化后 **{t.get('full_semantic_parity', 0)}/{models}**。差异集中在：")
     lines.append("  1. **空占位程序规范化**（16 个 winefox 模型）：YSMParser 去除动画 instruction keyframe 中的空 `(unset)` 占位程序，有效程序序列完全一致（详见 §3）。")
-    lines.append("  2. **图片重编码损耗**（3 个模型）：辅助图片 chunk（非 render-target 纹理或未变纹理层）由 WEBP 重编码为 AVIF，解码像素有损但 PSNR ≈ 40–41 dB，`decode_size` 一致；见 §4 明细。")
-    lines.append("  3. **physics 模型丢失**（`physics_case_snap4`）：YSMParser 还原工程不包含 physics 配置，B 的 physics 为空，缺失 3 个 physics sources 程序；其它字段一致。")
+    if t.get("drift_images"):
+        lines.append(f"  2. **图片重编码损耗**（{t.get('drift_images')} 个模型）：辅助图片 chunk（非 render-target 纹理或未变纹理层）由 WEBP 重编码为 AVIF，解码像素有损但 PSNR ≈ 40–41 dB，`decode_size` 一致；见 §4 明细。")
+    if t.get("drift_physics"):
+        lines.append(f"  3. **physics 模型丢失**（`physics_case_snap4`）：YSMParser 还原工程不包含 physics 配置，B 的 physics 为空，缺失 3 个 physics sources 程序；其它字段一致。")
+    if t.get("drift_compile_diagnostics") or t.get("drift_manifest_settings"):
+        lines.append(f"  4. 仍有 compile_diagnostics={t.get('drift_compile_diagnostics', 0)}、manifest_settings={t.get('drift_manifest_settings', 0)}，见 §4 明细。")
     lines.append(f"- 全库 **{t.get('bones_equal', 0)}/{t.get('bones_total', 0)}** 骨骼、**{t.get('cubes_semantic_hit', 0)}/{t.get('cubes_total', 0)}** cube 语义（容差 `{TOL}`，忽略顶点/索引顺序）、**{t.get('programs_text_equal', 0)}/{t.get('programs_a', 0)}** 有效程序文本一致；几何与 Molang 语义保真度极高。")
     lines.append("")
     lines.append("## 6. 复现")
@@ -1633,6 +1758,8 @@ def write_markdown(agg: dict, path: Path) -> None:
     lines.append("python3 work/harness/roundtrip_matrix.py run")
     lines.append("python3 work/harness/roundtrip_matrix.py summary")
     lines.append("```")
+    lines.append("")
+    lines.append("先决条件：YSMParser v0.4.1 需先应用补丁 `work/harness/patches/ysmp-radio-value.patch` 并重建（见 `work/harness/README.md`）。")
     lines.append("")
     lines.append("脚本路径：`work/harness/roundtrip_matrix.py`；汇总：`work/harness/roundtrip-matrix/roundtrip_matrix.md` / `.json`；逐模型原始记录：`work/harness/roundtrip-matrix/models/*.json`。")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

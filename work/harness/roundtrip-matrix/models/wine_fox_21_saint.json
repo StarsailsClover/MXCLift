@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 371,
+    "ms": 373,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_21_saint/wine_fox_21_saint",
     "project_name": "wine_fox_21_saint",
     "ysm_json_metadata_name": "圣女酒狐",
@@ -23,13 +23,13 @@
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_21_saint.ysmp.log",
     "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  42 files: models 4, animations 8, textures 11, sounds 11, controller 2, avatar 2, functions 1, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 4.32 MB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_21_saint\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-pfui5gpk\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_21_saint\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_21_saint.mxc  v4    1.56 MB    0.34s\n        parse 0.14s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 55 chunks\n        42 files: models 4, animations 8, textures 11, sounds 11, controller 2, avatar 2, functions 1, lang 2\n"
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-kqg64q_y\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_21_saint\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_21_saint.mxc  v4    1.56 MB    0.34s\n        parse 0.14s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 55 chunks\n        42 files: models 4, animations 8, textures 11, sounds 11, controller 2, avatar 2, functions 1, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 5350,
-    "compiler_ms": 5026,
+    "wall_ms": 5355,
+    "compiler_ms": 5049,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:b89701405ddb9b2a642582cb1927ba0ba8779d05d8901a1fa16cb1d3526548cc",
@@ -38,7 +38,7 @@
     "size": 1636679,
     "sha256": "b33b8f09e11943bb42cbbb6de5c8447acf096580ef0bda38838506bd437589e9",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_21_saint.compile.log",
-    "stdout_tail": "[17:33:42] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:b89701405ddb9b2a642582cb1927ba0ba8779d05d8901a1fa16cb1d3526548cc\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_21_saint_stage/fe574791020eddb02ffc3d2b1ac84b8b80e67f92cc8dcb2661dca8d7b7959eae.mxc\ndiagnostics=0\nms=5026\n",
+    "stdout_tail": "[17:50:15] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:b89701405ddb9b2a642582cb1927ba0ba8779d05d8901a1fa16cb1d3526548cc\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_21_saint_stage/fe574791020eddb02ffc3d2b1ac84b8b80e67f92cc8dcb2661dca8d7b7959eae.mxc\ndiagnostics=0\nms=5049\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -159,6 +159,12 @@
       },
       "stats_equal": true,
       "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "settings_equal": true,
+      "settings_diff": {
         "count": 0,
         "max_numeric_diff": 0.0,
         "samples": []
@@ -782,7 +788,7 @@
     }
   ],
   "error": null,
-  "elapsed_ms": 8859,
+  "elapsed_ms": 8805,
   "drift_categories": [
     "images"
   ],

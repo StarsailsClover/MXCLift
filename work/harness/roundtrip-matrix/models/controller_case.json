@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 580,
+    "ms": 371,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/controller_case/controller_case",
     "project_name": "controller_case",
     "ysm_json_metadata_name": "Default",
@@ -22,14 +22,14 @@
       "controller": 1
     },
     "log": "work/harness/roundtrip-matrix/logs/controller_case.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 9, animations 15, textures 11, controller 1, avatar 6, lang 2\n  Time      0.55s\n  Speed     1.8 files/s, 649 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/controller_case\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-gsdvuxh_\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/controller_case\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    controller_case.mxc  v4     360 KB    0.54s\n        parse 0.18s | export 0.35s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        45 files: models 9, animations 15, textures 11, controller 1, avatar 6, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  45 files: models 9, animations 15, textures 11, controller 1, avatar 6, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 997 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/controller_case\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-2xyyaepx\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/controller_case\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    controller_case.mxc  v4     360 KB    0.35s\n        parse 0.15s | export 0.19s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        45 files: models 9, animations 15, textures 11, controller 1, avatar 6, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 2624,
-    "compiler_ms": 2265,
+    "wall_ms": 2564,
+    "compiler_ms": 2247,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:0e64968fc61cd913e34e214c1a5112d225419330af82f950011e6eb8c827c643",
@@ -38,7 +38,7 @@
     "size": 370941,
     "sha256": "5a1929c71d7ba49a8b0c53a048e392a63002f3499412456ceb40fc9479594939",
     "log": "work/harness/roundtrip-matrix/logs/controller_case.compile.log",
-    "stdout_tail": "[17:34:11] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:0e64968fc61cd913e34e214c1a5112d225419330af82f950011e6eb8c827c643\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_controller_case_stage/16b5aeb5a62b8c51b0622a50529dbb306b9b6abd04f47da13c61bc7ccebcddb5.mxc\ndiagnostics=0\nms=2265\n",
+    "stdout_tail": "[17:50:43] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:0e64968fc61cd913e34e214c1a5112d225419330af82f950011e6eb8c827c643\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_controller_case_stage/16b5aeb5a62b8c51b0622a50529dbb306b9b6abd04f47da13c61bc7ccebcddb5.mxc\ndiagnostics=0\nms=2247\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -147,6 +147,12 @@
       },
       "stats_equal": true,
       "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "settings_equal": true,
+      "settings_diff": {
         "count": 0,
         "max_numeric_diff": 0.0,
         "samples": []
@@ -1250,7 +1256,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 6668,
+  "elapsed_ms": 6188,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": true

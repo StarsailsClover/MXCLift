@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 342,
+    "ms": 223,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/wine_fox_17_mini/wine_fox_17_mini",
     "project_name": "wine_fox_17_mini",
     "ysm_json_metadata_name": "小小酒狐",
@@ -22,13 +22,13 @@
       "controller": 0
     },
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_17_mini.ysmp.log",
-    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  17 files: models 4, animations 4, textures 4, avatar 2, lang 2\n  Time      0.33s\n  Speed     3.0 files/s, 525 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_17_mini\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-imajvlta\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_17_mini\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_17_mini.mxc  v4     174 KB    0.32s\n        parse 0.15s | export 0.15s | container 0.1.2-unstable, schema mixel/character, 12 chunks\n        17 files: models 4, animations 4, textures 4, avatar 2, lang 2\n"
+    "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  17 files: models 4, animations 4, textures 4, avatar 2, lang 2\n  Time      0.21s\n  Speed     4.7 files/s, 825 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_17_mini\n",
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-wt19lgjg\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/wine_fox_17_mini\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    wine_fox_17_mini.mxc  v4     174 KB    0.19s\n        parse 0.10s | export 0.08s | container 0.1.2-unstable, schema mixel/character, 12 chunks\n        17 files: models 4, animations 4, textures 4, avatar 2, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 2298,
+    "wall_ms": 2308,
     "compiler_ms": 1956,
     "diagnostics": 0,
     "diag_messages": [],
@@ -38,7 +38,7 @@
     "size": 180562,
     "sha256": "20d0ddfe18b2fd064e80342f7689da0e3358bc0e8bbfca33a8ca65c32563f9d2",
     "log": "work/harness/roundtrip-matrix/logs/wine_fox_17_mini.compile.log",
-    "stdout_tail": "[17:33:10] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:03f60ff2bab82659ecbf9a98b77afeb9bc1a48b780b6be599343e98a869546e5\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_17_mini_stage/99701adb39d23c768c8665555b9f0d9c4c28cd5084520e09de1b5b65e117b78c.mxc\ndiagnostics=0\nms=1956\n",
+    "stdout_tail": "[17:49:44] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:03f60ff2bab82659ecbf9a98b77afeb9bc1a48b780b6be599343e98a869546e5\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_wine_fox_17_mini_stage/99701adb39d23c768c8665555b9f0d9c4c28cd5084520e09de1b5b65e117b78c.mxc\ndiagnostics=0\nms=1956\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -137,6 +137,12 @@
       },
       "stats_equal": true,
       "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "settings_equal": true,
+      "settings_diff": {
         "count": 0,
         "max_numeric_diff": 0.0,
         "samples": []
@@ -585,7 +591,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 4306,
+  "elapsed_ms": 4132,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": true

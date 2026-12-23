@@ -72,21 +72,23 @@ The starting point is cubk's article [*Lifting the Yes Steve Model 3.0 MXC Forma
 
 ### 2.5 34-model `.mxc` roundtrip fidelity matrix
 
-A second regression closes the **original `.mxc` (A) → YSMParser 0.4.1 restore → `MxcCompile` repack (B)** loop on all 34 unique `.mxc` samples (default + wine_fox 22 + misc 4 + cases 7). A and B are independently decoded and compared per render target: container/chunk layout, image chunks/thumbnails, manifest metadata/targets/texture layers/stats, bones, cube corner+UV signatures, effective Semaweave programs, animations, controllers, physics and user functions.
+A second regression closes the **original `.mxc` (A) → YSMParser 0.4.1 restore → `MxcCompile` repack (B)** loop on all 34 unique `.mxc` samples (default + wine_fox 22 + misc 4 + cases 7). A and B are independently decoded and compared per render target: container/chunk layout, image chunks/thumbnails, manifest metadata/targets/texture layers/stats and full `info.settings` (button `config_forms` read/write/label programs, extra animations, classify, GUI images), bones, cube corner+UV signatures, effective Semaweave programs, animations, controllers, physics and user functions.
 
 | Metric | Result |
 |---|---:|
 | Restored → repacked → decoded | **34 / 34** |
-| Clean `MxcCompile` (`diagnostics=0`) | **33 / 34** (`wine_fox_08_sta` emits 2 `MOLANG_SYNTAX_DEGRADED` diagnostics but its data still matches A) |
-| Strict semantic parity (raw slots / raw animation layout) | **15 / 34** |
-| Normalized semantic parity (empty instruction placeholders collapsed) | **29 / 34** |
+| Clean `MxcCompile` (`diagnostics=0`) | **34 / 34** (after the local YSMParser radio-value fix) |
+| Strict semantic parity (raw slots / raw animation layout) | **16 / 34** |
+| Normalized semantic parity (empty instruction placeholders collapsed) | **30 / 34** |
 | Program slots A → B / effective programs after stripping placeholders | **34,823 → 34,428** / **34,431 → 34,428** |
 | Effective programs with equal decompiled text / S-expr / bytecode | **34,428 / 34,431** each |
 | Empty instruction placeholders (`format=1`, bytecode `01 04`, decoded `(unset)`) | **392 → 0** (16 wine_fox models; semantically neutral) |
 | Bones equal / cube semantic hits (corner + UV, tolerance `1e-3`, order-insensitive) | **6,665 / 6,665** / **29,517 / 29,517** |
-| Remaining non-parity | 3 auxiliary image chunks re-encoded WEBP→AVIF (PSNR 40.05–41.23 dB, same `decode_size`); `physics_case_snap4` loses physics (3 source programs missing); `wine_fox_08_sta` diagnostics only |
+| Manifest `info.settings` equal | **34 / 34** (includes `config_forms` read/write/label programs) |
+| Remaining non-parity | 3 auxiliary image chunks re-encoded WEBP→AVIF (PSNR 40.05–41.23 dB, same `decode_size`); `physics_case_snap4` loses physics (3 source programs missing) |
 
-> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
+<!-- Gi t   H u   b@St a r s  a   i   l   s   C   lo  v e  r -->
+> YSMParser strips 392 empty `(unset)` instruction-keyframe placeholders and MxcCompile writes them back densely; the effective program sequence, animations, geometry and manifest remain equal. The local YSMParser 0.4.1 radio-value fix ([`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)) emits `value: ""` for action-only radio `config_forms` instead of `"0"`, eliminating `wine_fox_08_sta`'s 2 `MOLANG_SYNTAX_DEGRADED` diagnostics and restoring its `return;` write program. Full per-model table and drift details: [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md); machine-readable totals: [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json).
 
 <!-- GitH  u   b@   Star  s a   ilsCl o ve   r -->
 
@@ -114,6 +116,7 @@ MXCLift/
 │   ├── harness/                  One command: compile → decode → YSMParser restore → reconcile (with summary); `roundtrip_matrix.py` for 34-model A→B fidelity
 │   ├── cases/                    Complex cases (functions / controller / physics / opcode / preview / roundtrip), CASES.md + CASES-physics-snap4.md + CASES-preview.md + CASES-roundtrip.md
 │   ├── roundtrip-matrix/        34-model A→B fidelity records (`models/*.json`)
+│   ├── patches/                  YSMParser v0.4.1 radio-value fix (`ysmp-radio-value.patch`)
 │   └── out/                      Round 1 decode report, compile statistics
 ├── windows/                      Raw Windows-side data and scripts
 │   ├── data/                     4 method-stats snapshots + 2 run logs
@@ -130,11 +133,13 @@ MXCLift/
 | `work/harness/out/<name>.json` | Full compile / decode / ysmp / compare results for one model (30 files) |
 | `work/harness/roundtrip-matrix/roundtrip_matrix.md` / `roundtrip_matrix.json` | 34-model A→B roundtrip fidelity matrix: strict/normalized parity, placeholders, drift details, image pixel stats |
 | `work/harness/roundtrip-matrix/models/<name>.json` | Per-model A/B decode + parity record (34 files) |
+| `work/harness/patches/ysmp-radio-value.patch` | YSMParser v4 writer fix: empty `value` for action-only radio forms (fixes `wine_fox_08_sta`) |
 | `work/out/decode_report.json`, `work/out/compile_all_winefox.md` | Round-1 4-sample decode report; wine_fox 22 compile statistics |
 | `route-53-semaweave/verify-report.json`, `results.json` | 48 engine round-trip verdicts; real-case compile results |
 | `route-3-artifacts/cube_compare.json`, `route-4-artifacts/stats.json` | Per-cube geometry comparison; corpus statistics |
 | `windows/data/stats-*.json` | Raw method-stats snapshots (startup / in-game / after restart) |
 
+<!-- G  i t   H ub@   S   t   a  r s  a   i  l  s   C   l   o  ve   r -->
 ## 4 Reproducing the results
 
 <!-- Git  H  ub   @Sta   rs a   il   s Clover -->

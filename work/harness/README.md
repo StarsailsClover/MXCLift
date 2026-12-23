@@ -81,11 +81,22 @@ python3 work/harness/roundtrip_matrix.py summary                # 只重算汇�
 
 口径：
 
-- **A/B 独立解码**：容器/chunks/images/thumbnails；manifest metadata/targets/纹理三层描述符/stats；各 target 的 `ModelData`；bones/cubes；有效 Semaweave 程序（反编译文本、S-expr、bytecode hash）；动画（raw 与归一化）；controller；physics；user functions。
+- **A/B 独立解码**：容器/chunks/images/thumbnails；manifest metadata/targets/纹理三层描述符/stats 与完整 `info.settings`（`extra_animation`、`extra_animation_buttons` 的 `config_forms` 读/写/标签程序、`extra_animation_classify`、`default_texture`、`preview_animation`、GUI 图）；各 target 的 `ModelData`；bones/cubes；有效 Semaweave 程序（反编译文本、S-expr、bytecode hash）；动画（raw 与归一化）；controller；physics；user functions。
 - **数值容差** `TOL = 1e-3`；颜色/字符串/bytes 精确比较。
 - **cube 语义一致**：`faceCount` + 角点 `(x,y,z,u,v)` 多重集做容差二分匹配，允许顶点/索引重排；每个 cube 内部角点也做二分匹配。
 - **空 instruction 占位归一**：YSMParser 会去掉 `format=1` 且 bytecode 为 `01 04`（解码 `''` / `(unset)`）的 keyframe 占位程序；报告同时保留 raw 槽位对比与剔除空占位后的 dense 有效程序序列对比，`strict_semantic_equal` 与 `overall_semantic_equal` 分开统计。
 - **图片**：先按 `(encoding, hash)` 多重集配对，忽略 blob id 重排；真正内容替换才记入 `image_diffs`，并用 Pillow / ImageMagick `convert` 解码比对像素（`image_pixel_diffs`，含 diff_pixels / max_abs_diff / mean_abs_diff / RMSE / PSNR）。
 - **诊断**：`MxcCompile` 非零 diagnostics 记录为 `compile_diagnostics` 漂移；若 B 仍生成则继续解码对账。
 
-最终汇总（2026-12-23）：还原 34/34，干净重编译 33/34（`wine_fox_08_sta` 2 条 `MOLANG_SYNTAX_DEGRADED`），严格一致 15/34，归一化一致 29/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,428 / 34,431` 一致（仅 `physics_case_snap4` 缺 3 个 physics sources 程序）；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个辅助图片 chunk WEBP→AVIF 重编码（PSNR ≈ 40–41 dB，`decode_size` 相同）。
+最终汇总（2026-12-23，YSMParser + radio-value fix）：还原 34/34，干净重编译 34/34，严格一致 16/34，归一化一致 30/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,428 / 34,431` 一致（仅 `physics_case_snap4` 缺 3 个 physics sources 程序）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个辅助图片 chunk WEBP→AVIF 重编码（PSNR ≈ 40–41 dB，`decode_size` 相同）。
+
+### YSMParser radio-value patch
+
+`wine_fox_08_sta` 之前的 2 条 `MOLANG_SYNTAX_DEGRADED` 来自 YSMParser v4 writer：对 action-only radio `config_forms`（write program 为裸 `return;`）把 `value` 写成 `"0"` 而非 `""`，YSM 编译器会把它当成非法赋值目标并丢掉写程序。补丁 [`work/harness/patches/ysmp-radio-value.patch`](patches/ysmp-radio-value.patch) 在 `YSMParser/parsers/v4/YSMParserV4.cpp` 把默认值改回空字符串，重编译后 diagnostics 归零且 `write_program` 与 A 一致。
+
+```bash
+# 在 OpenYSM/YSMParser v0.4.1 源码根目录应用并重建
+git apply work/harness/patches/ysmp-radio-value.patch
+cmake -S <YSMParser-src> -B <build-dir> -DCMAKE_BUILD_TYPE=Release
+cmake --build <build-dir> -j
+```

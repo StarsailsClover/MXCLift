@@ -7,7 +7,7 @@
   "ysmp": {
     "ok": true,
     "returncode": 0,
-    "ms": 371,
+    "ms": 373,
     "project_dir": "work/harness/roundtrip-matrix/ysmp/default/default",
     "project_name": "default",
     "ysm_json_metadata_name": "Default",
@@ -23,13 +23,13 @@
     },
     "log": "work/harness/roundtrip-matrix/logs/default.ysmp.log",
     "stdout_tail": "\n  Total     1\n  Success   1\n  Failed    0\n  Exported  44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n  Time      0.36s\n  Speed     2.8 files/s, 996 KB/s\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/default\n",
-    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-h808ocql\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/default\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    default.mxc   v4     359 KB    0.35s\n        parse 0.15s | export 0.19s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n"
+    "stderr_tail": "YSMParser 0.4.1\n\n  Input     /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/rt-in-oic3frl4\n  Output    /home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/ysmp/default\n  Format    blockbench\n  Files     1  (1 thread)\n\n  ok    default.mxc   v4     359 KB    0.34s\n        parse 0.15s | export 0.18s | container 0.1.2-unstable, schema mixel/character, 28 chunks\n        44 files: models 9, animations 15, textures 11, avatar 6, lang 2\n"
   },
   "compile": {
     "ok": true,
     "returncode": 0,
-    "wall_ms": 2627,
-    "compiler_ms": 2299,
+    "wall_ms": 2491,
+    "compiler_ms": 2149,
     "diagnostics": 0,
     "diag_messages": [],
     "modelId": "hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad",
@@ -38,7 +38,7 @@
     "size": 370575,
     "sha256": "826d9a47558c5bad029c8dd13bd8fd84e7bbbf1fae43477bce10efaf2599105f",
     "log": "work/harness/roundtrip-matrix/logs/default.compile.log",
-    "stdout_tail": "[17:31:34] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_default_stage/5193a315d012df5233c8389366f845407fbc959ed3290ff1c8daafa99c6701f6.mxc\ndiagnostics=0\nms=2299\n",
+    "stdout_tail": "[17:48:10] [YSM Native/INFO] [cpu.cc:40]: Simd type: AVX2\nnative loaded: /home/user/Doubao/chats/38460589109225474/work/native/META-INF/native/libysm.so\nmodelId=hash:02c4ea62b21c2d47bbc06f150c8a49252183b637cde511e80ac020f99efa61ad\nstaged=/home/user/Doubao/chats/38460589109225474/work/harness/roundtrip-matrix/recompiled/_default_stage/5193a315d012df5233c8389366f845407fbc959ed3290ff1c8daafa99c6701f6.mxc\ndiagnostics=0\nms=2149\n",
     "stderr_tail": "SLF4J: No SLF4J providers were found.\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.\n"
   },
   "a": {
@@ -147,6 +147,12 @@
       },
       "stats_equal": true,
       "stats_diff": {
+        "count": 0,
+        "max_numeric_diff": 0.0,
+        "samples": []
+      },
+      "settings_equal": true,
+      "settings_diff": {
         "count": 0,
         "max_numeric_diff": 0.0,
         "samples": []
@@ -1246,7 +1252,7 @@
   },
   "image_pixel_diffs": [],
   "error": null,
-  "elapsed_ms": 6659,
+  "elapsed_ms": 6121,
   "drift_categories": [],
   "overall_semantic_equal": true,
   "strict_semantic_equal": true
