@@ -13,7 +13,9 @@ For every sample .mxc (A):
          physics, user functions
 
 Usage:
-  python3 work/harness/roundtrip_matrix.py run [--only name1,name2] [--out work/harness/roundtrip-matrix]
+  python3 work/harness/roundtrip_matrix.py run [--only name1,name2] [--sample path.mxc ...] [--out work/harness/roundtrip-matrix]
+  (--sample accepts repeatable external .mxc paths; the model name is the file stem;
+   this is intended for private validation without copying binaries into samples/)
   python3 work/harness/roundtrip_matrix.py summary [--out work/harness/roundtrip-matrix]
 
 Artifacts (not committed):
@@ -53,6 +55,7 @@ import semaw_dec as S  # noqa: E402
 import snap4_compiler as SNAP4  # noqa: E402
 
 JDK_JAVA = ROOT / "tools/jdk-21.0.13.1+2/bin/java"
+JDK_JAVAC = ROOT / "tools/jdk-21.0.13.1+2/bin/javac"
 DRIVER_OUT = WORK / "driver/out"
 YSM_JAR = ROOT / "samples/ysm-3.0-snap2-forge+mc1.20.1.jar"
 LIBS = WORK / "libs"
@@ -672,6 +675,114 @@ def parse_controllers_full(blob: bytes) -> dict:
     return base
 
 
+_LEGACY_SOURCE_CACHE: dict[str, bytes] = {}
+_LEGACY_HARNESS_STATE: dict | None = None
+
+
+def _is_program_dict(obj) -> bool:
+    """True for mxc_tool.parse_program dicts ({format, bytecode, source})."""
+    return (isinstance(obj, dict) and "format" in obj
+            and set(obj.keys()) <= {"format", "bytecode", "source"}
+            and ("bytecode" in obj or "source" in obj))
+
+
+def _iter_program_dicts(obj):
+    if _is_program_dict(obj):
+        yield obj
+        return
+    if isinstance(obj, dict):
+        for v in obj.values():
+            yield from _iter_program_dicts(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _iter_program_dicts(v)
+
+
+def _legacy_harness_cp() -> tuple[str | None, str | None]:
+    """Return classpath for route-53 SemaweaveHarness, compiling it on demand."""
+    global _LEGACY_HARNESS_STATE
+    if _LEGACY_HARNESS_STATE is not None:
+        return _LEGACY_HARNESS_STATE.get("cp"), _LEGACY_HARNESS_STATE.get("error")
+    jars = sorted((ROOT / "route-53-semaweave/libs").glob("semaweave-engine-*.jar"))
+    if not jars:
+        _LEGACY_HARNESS_STATE = {"cp": None, "error": "route-53-semaweave/libs/semaweave-engine-*.jar not found"}
+        return None, _LEGACY_HARNESS_STATE["error"]
+    semjar = jars[0]
+    class_dir = None
+    for cand in (ROOT / "route-53-semaweave/build", WORK / "harness/semaweave-build"):
+        if (cand / "SemaweaveHarness.class").exists():
+            class_dir = cand
+            break
+    if class_dir is None:
+        class_dir = WORK / "harness/semaweave-build"
+        class_dir.mkdir(parents=True, exist_ok=True)
+        src = ROOT / "route-53-semaweave/harness/SemaweaveHarness.java"
+        cp_build = ":".join([str(semjar), str(YSM_JAR)] + [str(x) for x in sorted(LIBS.glob("*.jar"))])
+        proc = subprocess.run([str(JDK_JAVAC), "-cp", cp_build, "-d", str(class_dir), str(src)],
+                              capture_output=True, text=True, timeout=120)
+        if proc.returncode != 0:
+            _LEGACY_HARNESS_STATE = {"cp": None, "error": f"javac SemaweaveHarness failed: {proc.stderr[-400:]}"}
+            return None, _LEGACY_HARNESS_STATE["error"]
+    cp = ":".join([str(class_dir), str(semjar), str(YSM_JAR)]
+                  + [str(x) for x in sorted(LIBS.glob("*.jar"))])
+    _LEGACY_HARNESS_STATE = {"cp": cp, "error": None}
+    return cp, None
+
+
+def _compile_legacy_sources(sources: list[str]) -> dict[str, bytes]:
+    """Compile legacy format=0 Molang sources with the official snap2 frontend.
+
+    The resulting Semaweave payloads (EXPRESSION mode) are byte-identical to the
+    snap2 MxcCompile output for the restored project, allowing format 0 -> 1
+    migration to be compared exactly rather than treated as decode drift.
+    """
+    missing = sorted({src for src in sources if src not in _LEGACY_SOURCE_CACHE})
+    if missing:
+        cp, err = _legacy_harness_cp()
+        if cp is None:
+            raise RuntimeError(err)
+        with tempfile.TemporaryDirectory(prefix="mxclift-legacy-", dir=str(WORK)) as td:
+            inp = Path(td) / "cases.json"
+            outp = Path(td) / "out.json"
+            inp.write_text(json.dumps(
+                [{"id": str(i), "source": src, "mode": "EXPRESSION"} for i, src in enumerate(missing)],
+                ensure_ascii=False), encoding="utf-8")
+            proc = subprocess.run(
+                [str(JDK_JAVA), "-cp", cp, "SemaweaveHarness", "compile", str(inp), str(outp)],
+                capture_output=True, text=True, timeout=180)
+            if proc.returncode != 0 or not outp.exists():
+                raise RuntimeError(f"SemaweaveHarness compile failed: {proc.stderr[-400:]}")
+            data = json.loads(outp.read_text(encoding="utf-8"))
+            for rec in data.get("results", []):
+                idx = int(rec["id"])
+                if not rec.get("ok"):
+                    raise RuntimeError(f"legacy source compile failed for {missing[idx]!r}: {rec.get('error')}")
+                _LEGACY_SOURCE_CACHE[missing[idx]] = bytes.fromhex(rec["hex"])
+    return {src: _LEGACY_SOURCE_CACHE[src] for src in sources}
+
+
+def _canonical_program_value(prog: dict, source_bytes: dict[str, bytes]) -> dict:
+    """Normalize format=0 source programs to snap2-compiled bytecode for structural diffs.
+
+    Keeping the canonical bytes (not just a hash) preserves the existing
+    empty-instruction-placeholder detection and semantic instruction extraction.
+    """
+    bc = prog.get("bytecode")
+    if not bc and prog.get("source") is not None:
+        bc = source_bytes.get(prog["source"], b"")
+    return {"format": 1, "bytecode": bytes(bc or b""), "source": None}
+
+
+def _canonicalize_program_tree(obj, source_bytes: dict[str, bytes]):
+    if _is_program_dict(obj):
+        return _canonical_program_value(obj, source_bytes)
+    if isinstance(obj, dict):
+        return {k: _canonicalize_program_tree(v, source_bytes) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_canonicalize_program_tree(v, source_bytes) for v in obj]
+    return obj
+
+
 def load_mxc(path: Path) -> dict:
     """Load container + per-target semantic snapshots (A or B)."""
     cs = snapshot_container(path)
@@ -713,11 +824,23 @@ def load_mxc(path: Path) -> dict:
             ctrl_full = {}
             for fn in md["animation_controllers"]:
                 ctrl_full[fn] = parse_controllers_full(raw_ctrl[fn]) if fn in raw_ctrl else md["animation_controllers"][fn]
+            prog_raw = dict(B.iter_programs(md))
+            legacy_sources = sorted({
+                p["source"] for p in prog_raw.values()
+                if not p.get("bytecode") and p.get("source") is not None
+            })
+            source_bytes = _compile_legacy_sources(legacy_sources) if legacy_sources else {}
             progs = {}
-            for loc, prog in B.iter_programs(md):
-                bc = prog.get("bytecode") or b""
-                if not isinstance(bc, (bytes, bytearray)):
-                    bc = b""
+            legacy_count = 0
+            for loc, prog in prog_raw.items():
+                if not prog.get("bytecode") and prog.get("source") is not None:
+                    bc = source_bytes.get(prog["source"], b"")
+                    legacy_count += 1
+                else:
+                    bc = prog.get("bytecode") or b""
+                    if not isinstance(bc, (bytes, bytearray)):
+                        bc = b""
+                    bc = bytes(bc)
                 try:
                     text, sexpr = S.decompile(bytes(bc))
                 except Exception as e:
@@ -727,20 +850,28 @@ def load_mxc(path: Path) -> dict:
                     "bytecode_len": len(bc),
                     "text": text,
                     "sexpr": sexpr,
+                    "source_format": bool(prog.get("format") == 0 and not prog.get("bytecode")),
                 }
+            anim_canon = _canonicalize_program_tree(anim_full, source_bytes)
+            ctrl_canon = _canonicalize_program_tree(ctrl_full, source_bytes)
+            physics_canon = _canonicalize_program_tree(md.get("physics") or {}, source_bytes)
+            uf_canon = _canonicalize_program_tree(uf, source_bytes)
             md_entries[tid] = {
                 "error": None,
                 "geo": geo,
-                "animation_files": anim_full,
-                "animation_controllers": ctrl_full,
-                "physics": md.get("physics") or {},
-                "user_functions": uf,
+                "animation_files": anim_canon,
+                "animation_controllers": ctrl_canon,
+                "physics": physics_canon,
+                "user_functions": uf_canon,
                 "programs": progs,
                 "md_keys": sorted(md.keys()),
+                "legacy_source_programs": legacy_count,
             }
         except Exception as e:
             md_entries[tid] = {"error": repr(e)}
-    return {"container": cs, "targets": md_entries, "uf": uf}
+    legacy_total = sum(t.get("legacy_source_programs", 0) for t in md_entries.values())
+    return {"container": cs, "targets": md_entries, "uf": uf,
+            "legacy_source_programs": legacy_total}
 
 
 # --------------------------------------------------------------------------
@@ -1408,6 +1539,127 @@ def image_pixel_diffs(mxc_a: Path, mxc_b: Path, image_diffs: list[dict]) -> list
     return out
 
 
+def evaluate_legacy_compat(result: dict) -> dict | None:
+    """Classify legacy format=0 source models with expected codec/preview migrations.
+
+    Returns None for normal (already bytecode-format) models. For legacy samples,
+    ``compatible`` is true only when geometry, animations, controllers, targets,
+    programs and settings match after canonicalizing source Molang to snap2
+    bytecode, and the only remaining deltas are the expected snap2 migrations:
+    generated/raw thumbnail recompression and lossy WebP byte changes with
+    pixel-identical decoded output.
+    """
+    legacy_n = int((result.get("a") or {}).get("legacy_source_programs") or 0)
+    if legacy_n <= 0:
+        return None
+    p = result.get("parity") or {}
+    t = p.get("totals") or {}
+    ca = p.get("container") or {}
+    man = p.get("manifest") or {}
+    cats = list(result.get("drift_categories") or [])
+    unexpected = sorted(set(cats) - {"manifest_info", "manifest_targets", "thumbnails", "images"})
+    expected: list[str] = []
+    details: dict = {}
+
+    core_ok = bool(
+        result.get("ysmp", {}).get("ok")
+        and result.get("compile", {}).get("ok")
+        and (result.get("compile", {}).get("diagnostics") in (None, 0))
+        and ca.get("verification_ok")
+        and ca.get("chunk_count_equal") and ca.get("chunk_kinds_equal")
+        and not t.get("targets_missing_in_b") and not t.get("targets_extra_in_b")
+        and t.get("targets_a") == t.get("targets_b") == t.get("targets_common")
+        and t.get("programs_a") == t.get("programs_b") == t.get("programs_text_equal")
+        == t.get("programs_sexpr_equal") == t.get("programs_bytecode_equal")
+        and not t.get("programs_missing") and not t.get("programs_extra")
+        and t.get("targets_equal") == t.get("targets_common")
+        and t.get("animation_targets_equal") == t.get("targets_common")
+        and t.get("controller_targets_equal") == t.get("targets_common")
+        and t.get("physics_targets_equal") == t.get("targets_common")
+        and t.get("user_function_targets_equal") == t.get("targets_common")
+        and t.get("geo_targets_equal") == t.get("targets_common")
+        and man.get("stats_equal") and man.get("settings_equal")
+    )
+    details["legacy_source_to_bytecode_equal"] = int(t.get("programs_text_equal") or 0) == legacy_n
+
+    # manifest_info: only thumbnail_source may differ (legacy GENERATED -> restored RAW)
+    info_ok = True
+    if "manifest_info" in cats:
+        idiff = man.get("info_diff") or {}
+        samples = idiff.get("samples") or []
+        info_ok = bool(
+            idiff.get("count") == 1 and len(samples) == 1
+            and samples[0].get("path") == "/thumbnail_source"
+        )
+        if info_ok:
+            expected.append("thumbnail_source")
+            details["thumbnail_source"] = {"a": samples[0].get("a"), "b": samples[0].get("b")}
+
+    # image/thumbnail migration checks
+    image_diffs = ca.get("image_diffs") or []
+    thumb_diffs = [x for x in image_diffs if x.get("a_chunk_type") == "thumb-button" or x.get("chunk_type") == "thumb-button"]
+    nonthumb_diffs = [x for x in image_diffs if x not in thumb_diffs]
+    pixel_diffs = result.get("image_pixel_diffs") or []
+    nonthumb_pixels = [x for x in pixel_diffs if x.get("chunk_type") != "thumb-button"]
+    images_ok = True
+    if "images" in cats or nonthumb_diffs:
+        images_ok = bool(
+            nonthumb_diffs
+            and len(nonthumb_pixels) == len(nonthumb_diffs)
+            and all(x.get("diff_pixels") == 0 and not x.get("error") for x in nonthumb_pixels)
+        )
+        if images_ok:
+            expected.append("texture_reencode_pixel_identical")
+            details["texture_reencode"] = {
+                "chunks": len(nonthumb_diffs),
+                "all_pixels_identical": True,
+            }
+    thumb_ok = True
+    if "thumbnails" in cats or thumb_diffs:
+        thumb_ok = bool(
+            ca.get("thumbnail_count_a") == ca.get("thumbnail_count_b") == 1
+            and ca.get("thumbnail_source_a") is not None
+            and ca.get("thumbnail_source_b") is not None
+            and ca.get("thumbnail_source_a") != ca.get("thumbnail_source_b")
+            and len(thumb_diffs) == 1
+        )
+        if thumb_ok:
+            expected.append("thumbnail_generated_to_raw_reencode")
+            td = thumb_diffs[0]
+            details["thumbnail"] = {
+                "source_a": ca.get("thumbnail_source_a"), "source_b": ca.get("thumbnail_source_b"),
+                "encoding_a": (td.get("a") or {}).get("encoding"), "encoding_b": (td.get("b") or {}).get("encoding"),
+                "size_a": (td.get("a") or {}).get("size"), "size_b": (td.get("b") or {}).get("size"),
+                "decode_size_a": (td.get("a") or {}).get("decode_size"),
+                "decode_size_b": (td.get("b") or {}).get("decode_size"),
+            }
+
+    # manifest targets: only texture_map sha256 updates corresponding to pixel-identical images
+    targets_ok = True
+    if "manifest_targets" in cats:
+        tdiff = man.get("targets_diff") or {}
+        samples = tdiff.get("samples") or []
+        targets_ok = bool(
+            tdiff.get("count") and tdiff.get("count") == len(samples)
+            and all(re.match(r"^\[\d+\]/texture_map/.*/sha256$", str(x.get("path", ""))) for x in samples)
+            and len(nonthumb_diffs) == len(nonthumb_pixels)
+            and all(x.get("diff_pixels") == 0 and not x.get("error") for x in nonthumb_pixels)
+        )
+        if targets_ok:
+            details["manifest_targets"] = {"changed_texture_refs": len(samples)}
+
+    compatible = bool(core_ok and not unexpected and info_ok and images_ok and thumb_ok and targets_ok
+                      and details["legacy_source_to_bytecode_equal"])
+    return {
+        "legacy_source_programs": legacy_n,
+        "compatible": compatible,
+        "core_equal": core_ok,
+        "expected_diffs": expected,
+        "unexpected_drifts": unexpected,
+        "details": details,
+    }
+
+
 # --------------------------------------------------------------------------
 # run one model
 # --------------------------------------------------------------------------
@@ -1449,6 +1701,7 @@ def run_one(item: dict, out_root: Path, log_dir: Path, models_dir: Path) -> dict
                 "modelId": ca["modelId_property"], "containerId": ca["containerId"],
                 "verification_ok": ca["verification_ok"], "chunk_count": ca["chunk_count"],
                 "programs": sum(len(t.get("programs", {})) for t in la["targets"].values()),
+                "legacy_source_programs": la.get("legacy_source_programs", 0),
                 "targets": sorted(la["targets"]),
             }
         except Exception as e:
@@ -1465,6 +1718,7 @@ def run_one(item: dict, out_root: Path, log_dir: Path, models_dir: Path) -> dict
                     "modelId": cb["modelId_property"], "containerId": cb["containerId"],
                     "verification_ok": cb["verification_ok"], "chunk_count": cb["chunk_count"],
                     "programs": sum(len(t.get("programs", {})) for t in lb["targets"].values()),
+                    "legacy_source_programs": lb.get("legacy_source_programs", 0),
                     "targets": sorted(lb["targets"]),
                 }
             except Exception as e:
@@ -1478,6 +1732,9 @@ def run_one(item: dict, out_root: Path, log_dir: Path, models_dir: Path) -> dict
         result["error"] = result["error"] or f"unhandled: {e!r}"
     result["elapsed_ms"] = int((time.time() - t0) * 1000)
     result["drift_categories"] = drift_categories(result)
+    result["legacy_compat"] = evaluate_legacy_compat(result)
+    result["compat_semantic_equal"] = (
+        bool(result["legacy_compat"].get("compatible")) if result["legacy_compat"] is not None else None)
     result["overall_semantic_equal"] = bool(
         result.get("compile", {}).get("ok") and result.get("parity") and result["parity"].get("all_equal")
         and not result["drift_categories"])
@@ -1522,6 +1779,9 @@ def row_from_result(r: dict) -> dict:
         "manifest_settings_equal": man.get("settings_equal"),
         "manifest_settings_diff": (man.get("settings_diff") if not man.get("settings_equal", True) else None),
         "targets_a": t.get("targets_a"), "targets_b": t.get("targets_b"),
+        "legacy_source_programs": a.get("legacy_source_programs", 0),
+        "compat_semantic_equal": r.get("compat_semantic_equal"),
+        "legacy_compat": r.get("legacy_compat"),
         "programs_a": t.get("programs_a"), "programs_b": t.get("programs_b"),
         "programs_text_equal": t.get("programs_text_equal"),
         "programs_sexpr_equal": t.get("programs_sexpr_equal"),
@@ -1588,6 +1848,10 @@ def summarize(out_root: Path) -> dict:
             totals["strict_full_semantic_parity"] += 1
         for cat in row.get("drift_categories") or []:
             totals[f"drift_{cat}"] += 1
+    legacy_rows = [r for r in rows if (r.get("legacy_source_programs") or 0) > 0]
+    if legacy_rows:
+        totals["legacy_source_models"] = len(legacy_rows)
+        totals["legacy_compat_equal"] = sum(1 for r in legacy_rows if r.get("compat_semantic_equal"))
     totals = dict(totals)
     by_group = {g: dict(c) for g, c in by_group.items()}
     agg = {
@@ -1692,6 +1956,11 @@ def write_markdown(agg: dict, path: Path) -> None:
             f"{_fmt_ratio(r.get('cubes_semantic_hit'), r.get('cubes_total'))} / {r.get('cubes_raw_equal') or 0} | "
             f"{'✓' if r.get('images_equal') else '✗'} | {'✓' if r.get('thumbnails_equal') else '✗'} | {man_ok} | "
             f"{'✓' if r.get('strict_semantic_equal') else '✗'} | {'✓' if r.get('overall_semantic_equal') else '✗'} | {drift} |")
+    legacy_rows = [r for r in rows if (r.get("legacy_source_programs") or 0) > 0]
+    if legacy_rows:
+        lines.append("")
+        lines.append("> Legacy source-format 样本（A 中 `format=0` Molang source）会先用官方 snap2 前端按 EXPRESSION 模式规范化为 bytecode 再逐程序对账；"
+                     "兼容判定允许且仅允许 `thumbnail_source` 变化、Snap2 缩略图重编码与解码像素一致的有损图片重编码。详见各模型 JSON 的 `legacy_compat`。")
     snap4_rows = [r["name"] for r in rows if (r.get("compile_toolchain") or "").startswith("ysm-3.0-snap4")]
     if snap4_rows:
         lines.append("")
@@ -1796,6 +2065,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--only", default="", help="comma-separated model names")
+    r.add_argument("--sample", action="append", default=[],
+                   help="additional external .mxc path for private validation (repeatable; name = filename stem)")
     r.add_argument("--out", default=str(DEFAULT_OUT))
     s = sub.add_parser("summary")
     s.add_argument("--out", default=str(DEFAULT_OUT))
@@ -1808,6 +2079,21 @@ def main():
     if args.cmd == "run":
         only = {x.strip() for x in args.only.split(",") if x.strip()}
         corpus = discover_corpus()
+        external = []
+        for raw in args.sample:
+            p = Path(raw)
+            if not p.is_absolute():
+                p = (ROOT / p) if (ROOT / p).exists() else (Path.cwd() / p)
+            p = p.resolve()
+            if not p.is_file():
+                raise SystemExit(f"external sample not found: {raw}")
+            if any(it["name"] == p.stem for it in corpus + external):
+                raise SystemExit(f"external sample name collides with corpus: {p.stem}")
+            external.append({"name": p.stem, "group": "external", "mxc": str(p), "src": None})
+        if external and not only:
+            corpus = external
+        else:
+            corpus.extend(external)
         if only:
             corpus = [it for it in corpus if it["name"] in only]
         print(f"corpus models: {len(corpus)}", flush=True)
@@ -1816,10 +2102,12 @@ def main():
             res = run_one(item, out_root, log_dir, models_dir)
             (models_dir / f"{item['name']}.json").write_text(
                 json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            extra = (f" legacy={res['a'].get('legacy_source_programs')} compat={res.get('compat_semantic_equal')}"
+                     if res.get("legacy_compat") else "")
             print(f"[{idx}/{len(corpus)} {time.time()-t0:5.1f}s] {item['name']}: "
                   f"ysmp={res['ysmp'].get('ok')} compile={res['compile'].get('ok')} "
                   f"equal={res.get('overall_semantic_equal')} drift={res.get('drift_categories')} "
-                  f"err={res.get('error')}", flush=True)
+                  f"err={res.get('error')}{extra}", flush=True)
         agg = summarize(out_root)
         print("totals:", json.dumps(agg["totals"], ensure_ascii=False))
     elif args.cmd == "summary":

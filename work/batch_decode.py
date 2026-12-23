@@ -11,6 +11,10 @@ import mxc_tool as M
 import semaw_dec as S
 
 
+def _has_program_payload(p) -> bool:
+    return isinstance(p, dict) and bool(p.get("bytecode") or p.get("source") is not None)
+
+
 def iter_programs(md):
     """Yield (location, program dict) for all programs inside a ModelData."""
     for fname, af in md["animation_files"].items():
@@ -34,24 +38,24 @@ def iter_programs(md):
         for ctrl in ctrlfile["controllers"]:
             for state in ctrl["states"]:
                 for i, p in enumerate(state["on_entry"]):
-                    if p.get("bytecode"):
+                    if _has_program_payload(p):
                         yield f"ctrl {fname}/{ctrl['name']}/{state['name']}.on_entry[{i}]", p
                 for i, p in enumerate(state["on_exit"]):
-                    if p.get("bytecode"):
+                    if _has_program_payload(p):
                         yield f"ctrl {fname}/{ctrl['name']}/{state['name']}.on_exit[{i}]", p
                 for i, a in enumerate(state["animations"]):
-                    if a["condition"].get("bytecode"):
+                    if _has_program_payload(a["condition"]):
                         yield f"ctrl {fname}/{ctrl['name']}/{state['name']}.anim[{a['name']}]", a["condition"]
                 for i, t in enumerate(state["transitions"]):
-                    if t["condition"].get("bytecode"):
+                    if _has_program_payload(t["condition"]):
                         yield f"ctrl {fname}/{ctrl['name']}/{state['name']}.trans->{t['dst']}", t["condition"]
     for u in md.get("user_functions", []):
-        if u.get("body", {}).get("bytecode"):
+        if _has_program_payload(u.get("body", {})):
             yield f"fn {u['name']}", u["body"]
     for k, ph in md.get("physics", {}).items():
         for i, src in enumerate(ph.get("sources", [])):
             prog = src.get("program")
-            if prog and prog.get("bytecode"):
+            if _has_program_payload(prog):
                 yield f"physics {k}.sources[{i}]({src.get('quantity_name')})", prog
 
 

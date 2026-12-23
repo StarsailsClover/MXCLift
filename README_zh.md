@@ -166,6 +166,10 @@ python3 work/harness/snap4_compiler.py        # 可选显式构建；matrix 会�
 python3 work/harness/roundtrip_matrix.py run
 python3 work/harness/roundtrip_matrix.py summary
 
+# 2c) 私有外部 .mxc 验证（--sample 可重复；模型名取文件名，不把二进制复制进 samples/）
+python3 work/harness/roundtrip_matrix.py run --sample /path/to/model.mxc --out work/harness/external-check
+python3 work/harness/roundtrip_matrix.py summary --out work/harness/external-check
+
 # 3) 复杂用例解码验证（含 roundtrip_case 的 admission 与 Windows 证据检查）
 python3 work/cases/verify_cases.py
 

@@ -70,6 +70,10 @@ python3 work/harness/snap4_compiler.py                         # 可选；matrix
 python3 work/harness/roundtrip_matrix.py run                    # 全量 34 模型
 python3 work/harness/roundtrip_matrix.py run --only default,physics_case_snap4
 python3 work/harness/roundtrip_matrix.py summary                # 只重算汇总/报告
+
+# 私有外部样本：不入库二进制，模型名取文件名 stem，输出写入独立 --out
+python3 work/harness/roundtrip_matrix.py run --sample /path/to/external.mxc --out work/harness/external-check
+python3 work/harness/roundtrip_matrix.py summary --out work/harness/external-check
 ```
 
 输入：`samples/mxc/default.mxc`、`samples/mxc-all/wine_fox_*.mxc`（22）、`samples/mxc-misc/misc_*.mxc`（4）、`samples/mxc-cases/*.mxc`（7：`controller_case`, `functions_case`, `opcode_case`, `physics_case`, `physics_case_snap4`, `preview_case`, `roundtrip_case`）。依赖同上，另需 Python Pillow + numpy + ImageMagick `convert` 以完成 AVIF/WEBP 图片像素对账；`physics_case_snap4` 由 `snap4_compiler.py` 从 `recon/ysm-src`（`dev/1.20` `9f11443`）构建 snap4 raw 编译子集（首次下载 `protoc` 3.21.12）。
@@ -89,6 +93,7 @@ python3 work/harness/roundtrip_matrix.py summary                # 只重算汇�
 - **图片**：先按 `(encoding, hash)` 多重集配对，忽略 blob id 重排；真正内容替换才记入 `image_diffs`，并用 Pillow / ImageMagick `convert` 解码比对像素（`image_pixel_diffs`，含 diff_pixels / max_abs_diff / mean_abs_diff / RMSE / PSNR）。
 - **诊断**：`MxcCompile` 非零 diagnostics 记录为 `compile_diagnostics` 漂移；若 B 仍生成则继续解码对账。
 - **编译路径**：默认用公开 snap2 jar 的官方无头 `MxcCompile`；`physics_case_snap4` 因 snap2 jar 不含 `Player ModelData.physics` 字段，单独使用 snap4 raw 编译子集（`compile_toolchain = ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)`），记录在每个模型 JSON 与矩阵报告中。
+- **Legacy source（`format=0`）**：旧版 `0.1.0-unstable` 容器可直接存 Molang source（没有 bytecode）。矩阵会调用官方 snap2 前端（`route-53-semaweave/harness/SemaweaveHarness.java`，按需编译，需 JDK 21 与 `route-53-semaweave/libs/semaweave-engine-*.jar`）以 `EXPRESSION` 模式把 source 规范化为 bytecode，再与重编译 B 逐程序比对；`legacy_compat` 单独汇总兼容判定，只允许 `thumbnail_source` 变化、snap2 缩略图重编码与解码像素一致的有损图片重编码为预期迁移差异，其余仍按真实漂移处理。
 
 <!-- G  i  t  H  ub  @  Stars  a  i l  sC  l ov  e r -->
 
