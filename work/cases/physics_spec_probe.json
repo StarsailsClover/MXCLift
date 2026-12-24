@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "mxc": "samples/mxc-cases/physics_case_snap4.mxc",
+  "size": 368555,
+  "sha256": "fcd2060c66ac93cb04f0684d9994fe14552ed6101a2d249577eca6724eb5475e",
+  "snap4_head": "9f11443",
+  "probe": {
+    "bones": 64,
+    "dynamicBones": 2,
+    "bodies": 3,
+    "joints": 2,
+    "distanceJoints": 1,
+    "parameterSlots": 3,
+    "initialSlots": 0,
+    "gravity": [
+      0.0,
+      -9.81,
+      0.0
+    ],
+    "unanchoredMode2Bodies": 0,
+    "specBytes": 3128,
+    "slotFields": [
+      "LINEAR_DECAY_RATE#1:0",
+      "MIN_DISTANCE#0:0",
+      "MAX_DISTANCE#0:0"
+    ]
+  },
+  "expected": {
+    "bones": 64,
+    "dynamicBones": 2,
+    "bodies": 3,
+    "joints": 2,
+    "distanceJoints": 1,
+    "parameterSlots": 3,
+    "initialSlots": 0,
+    "unanchoredMode2Bodies": 0,
+    "slotFields": [
+      "LINEAR_DECAY_RATE#1:0",
+      "MIN_DISTANCE#0:0",
+      "MAX_DISTANCE#0:0"
+    ]
+  },
+  "checks": {
+    "bones": true,
+    "dynamicBones": true,
+    "bodies": true,
+    "joints": true,
+    "distanceJoints": true,
+    "parameterSlots": true,
+    "initialSlots": true,
+    "unanchoredMode2Bodies": true,
+    "slotFields": true
+  },
+  "native_jolt_executed": false,
+  "boundary": "public 3.0-snapshot1 delivery has no snap4 NativePhysics Java/JNI layer; this probe stops at the official snap4 PhysicsSpecCompiler compiled spec",
+  "note": "snap4 PhysicsParameterPlan.bind + PhysicsSpecCompiler.compileSpec probe; program binder is a compile-only placeholder because Molang runtime evaluation is not executed here"
+}

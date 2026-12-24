@@ -127,6 +127,17 @@ python3 -m unittest discover -s tests -v
 - `restore` / `repack`：分别封装 YSMParser 与官方 MxcCompile；缺少工具链时会明确报错，不会伪造产物。
 - 在仓库外运行时可设 `MXCLIFT_ROOT=/path/to/MXCLift`。
 
+### physics / Jolt 规格编译探针
+
+`work/harness/physics_spec_probe.py` 用 `recon/ysm-src` `dev/1.20` `9f11443` 的官方 `PhysicsDefinitionValidator`、`PhysicsParameterPlan`、`PhysicsSpecCompiler`，把 `physics_case_snap4` 的 `physics.main` 编译为 `CompiledPhysicsSpecProto`（Java 源码在 `work/harness/physics_spec_probe/`，结果在 `work/cases/physics_spec_probe.json`，说明见 `work/cases/CASES-physics-jolt-spec.md`）：
+
+```bash
+python3 work/harness/snap4_compiler.py       # 如 work/snap4-build/ 不存在
+python3 work/harness/physics_spec_probe.py --out work/cases/physics_spec_probe.json
+```
+
+当前结果：`ok=true`，`bones=64`、`dynamicBones=2`、`bodies=3`、`joints=2`、`distanceJoints=1`、`parameterSlots=3`、`initialSlots=0`、`unanchoredMode2Bodies=0`、`specBytes=3128`；三个 Molang source 映射到 `LINEAR_DECAY_RATE#1:0`、`MIN_DISTANCE#0:0`、`MAX_DISTANCE#0:0`。边界：只验证到 Jolt 规格编译，未执行 Jolt 求解；参数槽位绑定使用 compile-only 空程序句柄 binder；公开 snapshot1 交付没有 snap4 的 `NativePhysics*` Java/JNI 层。
+
 ### external_matrix（Tier A 真实 `.mxc` + Tier B 社区源工程烘焙验证）
 
 `work/harness/external_corpus.json` 不提交模型二进制，只记录外部样本的 `name / kind / url / sha256 / size / license / author / source / notes`（Tier B 额外记录 `baked` 的目标大小与哈希）：
