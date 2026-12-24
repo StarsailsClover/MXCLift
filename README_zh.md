@@ -61,6 +61,7 @@
 | cube `origin` 命中 | 7,648 / 23,921 = 32.0% |
 | cube per-face `uv` 命中 | 16,583 / 20,955 = 79.1%（box-uv 2,966 个 cube 无逐面信息，不计入分母） |
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 > 口径：cube 级命中为「0.1 舍入多重集命中」，是保守下界，**不等于视觉等价率**（Linux 无 GUI，未做像素级验证）。逐模型明细见 [`work/harness/out/summary.md`](work/harness/out/summary.md)，合计 JSON 见 [`work/harness/out/summary.json`](work/harness/out/summary.json)。
 
 ### 2.4 Windows 侧实机要点
@@ -94,6 +95,7 @@
 
 > YSMParser 会去掉 392 个空 `(unset)` 的 instruction keyframe 占位程序，`MxcCompile` 重打包时写回紧凑序列；有效程序序列、动画、几何与 manifest 仍保持一致。本地 YSMParser 0.4.1 radio-value 修复（[`work/harness/patches/ysmp-radio-value.patch`](work/harness/patches/ysmp-radio-value.patch)）把 action-only radio `config_forms` 的 `value` 从错误默认值 `"0"` 改回 `""`，消除 `wine_fox_08_sta` 的 2 条 `MOLANG_SYNTAX_DEGRADED` 并恢复其 `return;` 写程序。physics 还原修复（[`work/harness/patches/ysmp-physics-restore.patch`](work/harness/patches/ysmp-physics-restore.patch)）把 `Player ModelData.physics` 导出为 `physics/main.json` + `files.player.physics`；`physics_case_snap4` 由本地 snap4 raw 编译子集（`work/harness/snap4_compiler.py`，因公开 snap2 jar 不写 `physics`）重打包，其 physics 模型、3 个 physics source 程序与全部 1,391 个 player 程序均与 A 一致。WEBP 头像修复（[`work/harness/patches/ysmp-webp-avatar.patch`](work/harness/patches/ysmp-webp-avatar.patch)）让 `avatar/` 下的 WEBP 图片保留原始字节并以 `.webp` 写出，避免还原成 PNG 后被 MxcCompile 重编码为 AVIF；3 个受影响模型（`wine_fox_13_matured`、`wine_fox_21_saint`、`wine_fox_22_elf`）的图片 chunk 现已逐字节一致。音频对账按 `SoundProto.first_page + 有序 chunk_ids` 重组 Ogg 流并校验页结构/EOS，字节变化时用 `ffmpeg` 解码 PCM 对比；MxcCompile 保留低码率 Opus 字节，对高码率音轨改用更小的有损转码候选（目标约 70 kbps），只有同名同序、metadata 一致、PCM 帧数一致且 SNR ≥ 15 dB、corr ≥ 0.95 才判定为兼容迁移。逐模型表与漂移明细见 [`work/harness/roundtrip-matrix/roundtrip_matrix.md`](work/harness/roundtrip-matrix/roundtrip_matrix.md)，机器可读汇总见 [`work/harness/roundtrip-matrix/roundtrip_matrix.json`](work/harness/roundtrip-matrix/roundtrip_matrix.json)。
 
+<!-- Git Hu b@Sta rsail sCl over -->
 ## 3 仓库地图
 
 ```
@@ -101,6 +103,9 @@ MXCLift/
 ├── REPORT.md                     整合报告（四条路线 + 5.3 总览，先读这篇）
 ├── REPORT-5.3.md                 首轮 5.3 协同闭环详版（容器、字节码、交叉验证）
 ├── REPORT-round2.md              第二轮：wine_fox 全量编译、复杂用例、自动 harness
+├── mxclift/                      可安装 CLI 包（inspect / validate / diff / matrix / external / restore / repack）
+├── pyproject.toml                打包元数据与 `mxclift` 命令入口
+├── tests/                        标准库 CLI 测试（`python3 -m unittest discover -s tests -v`）
 ├── REPORT-windows.md             Windows 侧：Blockbench 验证 + MC 运行时动态追踪
 ├── route-1-pre-intercept.md      路线① 前置拦截
 ├── route-2-dynamic-tracing.md    路线② 动态运行时追踪
@@ -127,6 +132,7 @@ MXCLift/
 └── samples/                      SHA256SUMS + MANIFEST.md（.mxc 与官方 jar 不入库）
 ```
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 <!-- G   i  t Hu   b@   S t  ar  sa   i  ls C  l  o v   e  r -->
 ### 3.1 关键数据文件
 
@@ -185,6 +191,25 @@ python3 work/cases/prepare_roundtrip.py
 # 4) 5.3 Semaweave 往返验证（需官方引擎 jar 与 tools/cfr.jar，见 route-53-semaweave/REPORT.md §8）
 python3 route-53-semaweave/verify.py
 ```
+
+<!-- Git  Hu b@ Stars  ailsClov er -->
+### 4.1 `mxclift` CLI
+
+新增可选的 `mxclift` 命令行入口，封装 Python 解析器与 harness 脚本：
+
+```bash
+python3 -m pip install -e .          # 或在仓库根目录：PYTHONPATH=. python3 -m mxclift
+mxclift inspect samples/mxc/default.mxc --json
+mxclift validate samples/mxc/default.mxc
+mxclift diff a.mxc b.mxc
+mxclift matrix run --only default
+mxclift external --name hikari_zero --name megu
+mxclift restore model.mxc --out work/cli-out
+mxclift repack work/ysmp-out/default --out work/cli-out
+python3 -m unittest discover -s tests -v
+```
+
+需要 Python 3.10+ 与包含 `work/` 的仓库检出（在仓库外运行时可用 `MXCLIFT_ROOT=/path/to/MXCLift` 指定）。`inspect` / `validate` / `diff` 只需要 Python 依赖（`blake3`、`zstandard`）；`restore` / `repack` / `matrix` / `external` 还需要本地 YSMParser / MxcCompile 工具链。`validate` 统计原始程序槽位（包含空 `(unset)` 占位），并把 legacy `format=0` 的 source-only 程序单独计数而不算失败。
 
 > 说明：报告正文保留了各轮次的原始相对路径口径（如 `work/...`、`route-53-semaweave/...`），与仓库布局一一对应；[`work/harness/README.md`](work/harness/README.md) 里有完整命令行。
 

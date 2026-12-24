@@ -9,3 +9,7 @@ work/snap4-build/
 __pycache__/
 *.pyc
 .DS_Store
+*.egg-info/
+dist/
+build/
+.pytest_cache/

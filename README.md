@@ -65,6 +65,7 @@ The starting point is cubk's article [*Lifting the Yes Steve Model 3.0 MXC Forma
 
 ### 2.4 Windows live run highlights
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 - Blockbench 5.2.4: default 172 cubes / 64 groups, taisho 490 / 195, 07_jk 335 / 113, 22_elf 513 / 226 — all bedrock geometry 1.12.0 with per-face UV; textures had to be bound manually by script.
 - Runtime (45 s delta after entering the world): `EntityExpressionRuntime$Evaluation.evaluate` 1,082,150 calls; a single `generated/v5/<hash>` class reached 608,269 calls (`Root.executeFloat` 145,440); `semaweave/interpreter` = **0**.
 - 4 real `.mxc` files in `ysm/model/` were rejected by `YSM Catalog Scan` — `java.io.IOException: Direct model container has no embedded preview`. Adding `properties.thumbnail` gives `preview_case.mxc`, which passes local admission and the Windows live Catalog Scan (`catalog.sqlite`; the four controls stay rejected). It was then selected from `PlayerModelScreen` and entered the real player render chain: 17 `generated/v5/*` AOT classes loaded right after the click, `CustomPlayerRenderer.renderReplacement=80100`, `AnimatableEntity.updatePose=80100`, `EntityExpressionRuntime.animationPassProjected=231912` (45 min later), with a Render-thread jstack stack `renderReplacement -> updatePose -> tickAnimationNow -> animationPassProjected -> AnimationProcessor.tickAnimation`. Boundary: the window capture stayed on the selection screen (foreground locked by the host terminal) and the clone looks identical to Default, so the proof is runtime counters/log/stack, not a distinct screenshot.
@@ -101,6 +102,9 @@ MXCLift/
 ├── REPORT.md                     Consolidated report (four routes + 5.3 overview; read first)
 ├── REPORT-5.3.md                 Round 1: the 5.3 loop in detail (container, bytecode, cross-validation)
 ├── REPORT-round2.md              Round 2: wine_fox full compile, complex cases, automatic harness
+├── mxclift/                      Installable CLI package (inspect / validate / diff / matrix / external / restore / repack)
+├── pyproject.toml                Package metadata and `mxclift` console-script entry point
+├── tests/                        Standard-library CLI tests (`python3 -m unittest discover -s tests -v`)
 ├── REPORT-windows.md             Windows side: Blockbench verification + MC runtime tracing
 ├── route-1-pre-intercept.md      Route ① pre-export interception
 ├── route-2-dynamic-tracing.md    Route ② dynamic runtime tracing
@@ -127,6 +131,7 @@ MXCLift/
 └── samples/                      SHA256SUMS + MANIFEST.md (.mxc and official jar are not committed)
 ```
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 ### 3.1 Key data files
 
 | File | Contents |
@@ -188,6 +193,25 @@ python3 work/cases/prepare_roundtrip.py
 python3 route-53-semaweave/verify.py
 ```
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
+### 4.1 `mxclift` CLI
+
+The optional `mxclift` CLI wraps the Python parsers and harness scripts:
+
+```bash
+python3 -m pip install -e .          # or run from the checkout with: PYTHONPATH=. python3 -m mxclift
+mxclift inspect samples/mxc/default.mxc --json
+mxclift validate samples/mxc/default.mxc
+mxclift diff a.mxc b.mxc
+mxclift matrix run --only default
+mxclift external --name hikari_zero --name megu
+mxclift restore model.mxc --out work/cli-out
+mxclift repack work/ysmp-out/default --out work/cli-out
+python3 -m unittest discover -s tests -v
+```
+
+Requires Python 3.10+ and a checkout containing `work/` (`MXCLIFT_ROOT=/path/to/MXCLift` overrides root detection when running from elsewhere). `inspect` / `validate` / `diff` only need the Python dependencies (`blake3`, `zstandard`); `restore` / `repack` / `matrix` / `external` additionally need the local YSMParser / MxcCompile toolchain described above. `validate` counts raw program slots (including empty `(unset)` placeholders) and reports legacy `format=0` source-only programs separately rather than as failures.
+
 > Note: reports keep the relative-path wording of the original rounds (`work/...`, `route-53-semaweave/...`), which maps one-to-one onto this repository layout. Full command lines are in [`work/harness/README.md`](work/harness/README.md).
 
 ## 5 Scope, limits and asset policy
@@ -213,6 +237,7 @@ python3 route-53-semaweave/verify.py
 - YSM-Toolbox: <https://github.com/Asuuuuuuuuu-gpu/YSM-Toolbox>
 - Toolchain: StarsailsClover/[MCDebugLauncher](https://github.com/StarsailsClover/MCDebugLauncher) (MDL), NDBlockConnect/[BCDebugJavaAgent](https://github.com/NDBlockConnect/BCDebugJavaAgent), NDBlockConnect/[Despotes](https://github.com/NDBlockConnect/Despotes), Blockbench 5.2.4, JDK 21
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 ---
 
 <!-- GitH   u   b@Stars  a  ilsCl  ove   r -->

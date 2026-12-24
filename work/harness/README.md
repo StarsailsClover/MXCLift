@@ -39,6 +39,7 @@ python3 work/harness/harness.py summary --out work/harness/out
 
 ## corpus 清单
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 | corpus | 内容 |
 |---|---|
 | `corpus_baseline.json` | 首轮 4 样本（default + wine_fox 01/07/22），复用 `work/ysmp-out/` |
@@ -97,9 +98,34 @@ python3 work/harness/roundtrip_matrix.py summary --out work/harness/external-che
 - **编译路径**：默认用公开 snap2 jar 的官方无头 `MxcCompile`；`physics_case_snap4` 因 snap2 jar 不含 `Player ModelData.physics` 字段，单独使用 snap4 raw 编译子集（`compile_toolchain = ysm-3.0-snap4-forge+mc1.20.1 (raw subset 9f11443)`），记录在每个模型 JSON 与矩阵报告中。
 - **Legacy source（`format=0`）**：旧版 `0.1.0-unstable` 容器可直接存 Molang source（没有 bytecode）。矩阵会调用官方 snap2 前端（`route-53-semaweave/harness/SemaweaveHarness.java`，按需编译，需 JDK 21 与 `route-53-semaweave/libs/semaweave-engine-*.jar`）以 `EXPRESSION` 模式把 source 规范化为 bytecode，再与重编译 B 逐程序比对；`legacy_compat` 单独汇总兼容判定，只允许 `thumbnail_source` 变化、snap2 缩略图重编码与解码像素一致的有损图片重编码为预期迁移差异，其余仍按真实漂移处理。
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 <!-- G  i  t  H  ub  @  Stars  a  i l  sC  l ov  e r -->
 
 最终汇总（2026-12-23，YSMParser + radio-value fix + physics restore + WEBP avatar passthrough）：还原 34/34，干净重编译 34/34，严格一致 17/34，归一化一致 34/34；空占位 `392 → 0`；有效程序文本/S-expr/bytecode 各 `34,431 / 34,431` 一致（无缺失；`physics_case_snap4` 的 3 个 physics sources 已恢复）；`info.settings` 34/34 一致；骨骼 `6,665 / 6,665`，cube 语义 `29,517 / 29,517`；3 个 WEBP 头像 chunk 原始字节直通，无图片漂移；音频 Ogg/Opus 共 11 个模型 / 54 条 `SoundProto`，34/54 条流逐字节一致，9 个模型 / 20 条流被官方 MxcCompile 按 70 kbps 目标有损转码后兼容（PCM 时长 20/20 一致，min SNR 24.18 dB，min corr 0.99809）。`physics_case_snap4` 为严格一致：45 个还原文件（含 `physics/main.json`）、snap4 重编译 `diagnostics=0`、physics 全字段与 3 个 source 程序字节码一致、player 有效程序 1,391/1,391（raw 1,391/1,391）。
+
+## mxclift CLI
+
+仓库根目录新增 `mxclift/` 包与 `pyproject.toml`，提供统一命令入口（需要 Python 3.10+ 与本地 `work/`）：
+
+```bash
+python3 -m pip install -e .          # 或在仓库根目录：PYTHONPATH=. python3 -m mxclift
+mxclift inspect samples/mxc/default.mxc --json
+mxclift validate samples/mxc/default.mxc
+mxclift diff a.mxc b.mxc
+mxclift matrix run --only default
+mxclift matrix summary
+mxclift external --name hikari_zero --name megu
+mxclift restore model.mxc --out work/cli-out
+mxclift repack work/ysmp-out/default --out work/cli-out
+python3 -m unittest discover -s tests -v
+```
+
+- `inspect`：容器/目标/图片/音效/程序槽位摘要，支持 `--json`。
+- `validate`：校验容器 BLAKE3 与 manifest，逐目标解析 ModelData 并解码全部 bytecode 程序；统计原始程序槽位（含空 `(unset)` 占位），legacy `format=0` source-only 程序单独记为 `legacy_source_programs`，不计失败。
+- `diff`：加载两个 `.mxc` 的语义快照，输出 `all_equal` / `raw_all_equal` / `drift_categories`；相等时退出 0，不同时退出 1。
+- `matrix` / `external`：透传到 `roundtrip_matrix.py` / `external_matrix.py`。
+- `restore` / `repack`：分别封装 YSMParser 与官方 MxcCompile；缺少工具链时会明确报错，不会伪造产物。
+- 在仓库外运行时可设 `MXCLIFT_ROOT=/path/to/MXCLift`。
 
 ### external_matrix（Tier A 真实 `.mxc` + Tier B 社区源工程烘焙验证）
 
@@ -116,6 +142,7 @@ python3 work/harness/external_matrix.py --name sekka_ysm_q --out work/harness/ex
 python3 work/harness/external_matrix.py --name hikari_zero --name megu --out work/harness/external-check-tier-b
 ```
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 当前清单：
 
 - **Tier A**：`Nopsil/ysm-models` 的 3 个真实发布版 `.mxc`（`sekka-v1.4`、`v1.3`、`v1.2b`，均 CC-BY-NC-SA-4.0）：3/3 通过 YSMParser 还原、snap2 `MxcCompile` `diagnostics=0`、`legacy_compat=true`、`unexpected_drifts=[]`。三个版本分别是 legacy `format=0` source 程序 199 / 179 / 143 条，规范化后逐程序 521/521 与重编译 B 的 text/S-expr/bytecode 全一致；骨骼 310/310、cube 语义 8,613/8,613。
@@ -161,4 +188,6 @@ python3 work/harness/roundtrip_matrix.py summary
 
 `wine_fox_13_matured`、`wine_fox_21_saint`、`wine_fox_22_elf` 的头像在原始 `.mxc` 中是作者上传的有损 WEBP 字节。此前 `YSMParserV4::writeImage` 会把 WEBP 解码为 PNG 写出，`MxcCompile` 又把 PNG 头像重编码为 AVIF，导致图片 chunk 内容变化（PSNR ≈ 40–41 dB）。补丁 [`work/harness/patches/ysmp-webp-avatar.patch`](patches/ysmp-webp-avatar.patch) 让 `avatar/` 路径下的 WEBP 直接按原始字节写为 `.webp`，MxcCompile 随之直通原始字节；其他纹理与头像路径逻辑不变。
 
+<!-- Git  Hu b@ Stars  ailsClov er -->
 校验结果：上述 3 个模型还原工程含 `avatar/*.webp`，重编译后图片 chunk 的 encoding/hash 与 A 完全一致，`image_diffs=[]`；34 模型矩阵归一化语义一致升到 34/34、严格一致 18/34（剩余 16 个 wine_fox 模型只有空 instruction 占位规范化差异）。
+<!-- Git  Hu b@ Stars  ailsClov er -->
