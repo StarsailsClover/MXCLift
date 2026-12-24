@@ -117,6 +117,7 @@ mxclift matrix summary
 mxclift external --name hikari_zero --name megu
 mxclift restore model.mxc --out work/cli-out
 mxclift repack work/ysmp-out/default --out work/cli-out
+mxclift migrate legacy.mxc --out work/cli-out
 python3 -m unittest discover -s tests -v
 ```
 
@@ -125,6 +126,7 @@ python3 -m unittest discover -s tests -v
 - `diff`：加载两个 `.mxc` 的语义快照，输出 `all_equal` / `raw_all_equal` / `drift_categories`；相等时退出 0，不同时退出 1。
 - `matrix` / `external`：透传到 `roundtrip_matrix.py` / `external_matrix.py`。
 - `restore` / `repack`：分别封装 YSMParser 与官方 MxcCompile；缺少工具链时会明确报错，不会伪造产物。
+- `migrate`：把 legacy `.mxc` 一步串到 `restore` → 官方 `MxcCompile` 重打包 → `validate`，最终产物复制到 `<out>/migrated/<name>.mxc`，报告含 source/output 容器版本、大小、SHA-256、modelId、restore/compile 日志路径、程序计数与 `checks`；可一次传入多个文件，`--json` 输出结构化结果。Nopsil v1.4 / v1.3 / v1.2b 的私有验证均通过（199 / 179 / 143 个程序全部解码，legacy source 0，failed 0）。
 - 在仓库外运行时可设 `MXCLIFT_ROOT=/path/to/MXCLift`。
 
 ### physics / Jolt 规格编译探针

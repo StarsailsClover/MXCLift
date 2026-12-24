@@ -118,3 +118,26 @@ Windows 本地归档目录：`C:\Users\Sails\Doubao\chats\2026-12-24\new-chat-15
 - `sekka_selected_tooltip.png`：选择界面、卡片与作者/许可/几何统计 tooltip；
 - `sekka_world_ingame.png` / `sekka_world_firstperson_final.png`：世界内 HUD 角色模型；
 - `sekka_world_thirdperson.png`：第三人称背面渲染（正面机位被树冠遮挡，`sekka_world_frontview.png` 仅作失败对照）。
+
+<!-- Git Hub @ Starsails Clover -->
+
+## 7. 后续：`mxclift migrate` 与三个发布版本的 VM 批量转换
+
+为把上述 `restore` → 官方 `MxcCompile` 重打包路径变成可复用入口，CLI 新增 `mxclift migrate`：依次执行 YSMParser 还原、官方 snap2 `MxcCompile` 编译与独立 `validate`，把最终产物复制到 `<out>/migrated/<name>.mxc`，并输出前后版本、大小、SHA-256、程序计数、日志路径与 `checks`。
+
+```bash
+PYTHONPATH=. MXCLIFT_ROOT=/path/to/MXCLift python3 -m mxclift migrate \
+  sekka_v1_4.mxc sekka_v1_3.mxc sekka_v1_2b.mxc --out work/cli-out --json
+```
+
+（临时私有验证输出目录为 `work/external-migrate-check/out`，验证后已清理；实际命令使用各自样本路径。）
+
+在 VM 上对 Nopsil 三个公开 legacy 发布版实跑，均经 YSMParser 0.4.1 还原 12 个文件、snap2 `MxcCompile` `diagnostics=0`、重打包为 9-chunk `0.1.2-unstable` 且 `thumbnail_source=1`，独立 `validate` 全部通过：
+
+| 发布版 | 原始样本 | restore / compile | 重打包产物 | validate |
+|---|---|---|---|---|
+| v1.4 | `0.1.0-unstable`，1,522,592 B，sha256 `961cb562a178b9b442613eb575e28a09254bbfafdf583100ac35a3397c47f926` | 12 files / 722 ms；`diagnostics=0` / 6,501 ms | 1,464,974 B，sha256 `f77fb263caae7b95dbd560807b1f1fc67e7bafe4f62b8b59dd5536a408e44ac1` | ok=true；199/199 程序解码，legacy 0，failed 0 |
+| v1.3 | `0.1.0-unstable`，1,278,728 B，sha256 `61cacf47830d2484a7ef5a5c6685e2f4097d73a522a1e2a2121f8a1f9f348d89` | 12 files / 661 ms；`diagnostics=0` / 4,928 ms | 1,220,253 B，sha256 `1ffb7a2299fd3e58cbf7268333f960a36404272d6ac2bcaa7cac0c2fc14b1c10` | ok=true；179/179 程序解码，legacy 0，failed 0 |
+| v1.2b | `0.1.0-unstable`，1,276,384 B，sha256 `6f429fc96c6bc6e36dd7d5a0580182539f178b971030fc1339100637cbf070d2` | 12 files / 666 ms；`diagnostics=0` / 4,804 ms | 1,217,929 B，sha256 `ae2519b116bcb70e969e18843d17d422fab48e2f55e8a49091c8a839eed852a1` | ok=true；143/143 程序解码，legacy 0，failed 0 |
+
+三份结果的 `checks` 均为 `validate_ok=true`、`bytecode_only=true`、`failed_zero=true`。其中 **v1.4 的 migrate 产物 sha256 `f77fb263...` 与第 3–4 节 Windows 实机验证过的重打包文件逐字节一致**，说明 CLI 串接路径复现了实机验证产物；v1.3 与 v1.2b 仅完成 VM 上的 restore→repack→validate 对账，未重复做 Windows 实机启动验证，不扩大为实机结论。私有下载、还原工程与重打包产物均在检查后删除。

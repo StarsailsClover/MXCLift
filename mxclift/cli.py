@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MXCLift CLI: inspect/validate .mxc, diff snapshots, and drive the harness scripts."""
+"""MXCLift CLI: inspect/validate/diff .mxc, migrate legacy containers, and drive harness scripts."""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,7 @@ import collections
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -476,6 +477,144 @@ def cmd_repack(args: argparse.Namespace) -> int:
     return 0 if res.get("ok") else 1
 
 
+def _resolve_reported(root: Path, value: str | None) -> Path | None:
+    if not value:
+        return None
+    p = Path(value)
+    return p if p.is_absolute() else root / p
+
+
+def _migrate_summary(res: dict) -> None:
+    status = "PASS" if res.get("ok") else "FAIL"
+    src = res.get("source") or {}
+    out = res.get("output_header") or {}
+    val = res.get("validate") or {}
+    repack = res.get("repack") or {}
+    print(f"{status} migrate {Path(res.get('file', '')).name}: "
+          f"{src.get('container_version')} -> {out.get('version')} "
+          f"files={(res.get('restore') or {}).get('files')} "
+          f"size={res.get('output_size')} validate={'ok' if val.get('ok') else 'fail'} "
+          f"programs={val.get('programs_bytecode_decoded')}/{val.get('programs')} "
+          f"failed={val.get('failed')} compile_ms={repack.get('compiler_ms')} "
+          f"output={res.get('output')}")
+    if not res.get("ok"):
+        stage = res.get("failed_stage")
+        print(f"  failed_stage={stage} error={res.get('error')!r}")
+        if stage == "restore":
+            r = res.get("restore") or {}
+            print(f"  log={r.get('log')} stderr_tail={r.get('stderr_tail')!r}")
+        elif stage == "repack":
+            r = res.get("repack") or {}
+            print(f"  log={r.get('log')} diagnostics={r.get('diagnostics')} "
+                  f"messages={r.get('diag_messages')}")
+        elif stage == "validate":
+            print(f"  validation_errors={val.get('errors')}")
+
+
+def migrate_file(path: Path, root: Path, out_root: Path) -> dict:
+    """Restore a legacy .mxc with YSMParser and repack it with official MxcCompile."""
+    RM = load_matrix_module(root)
+    src = inspect_file(path, root)
+    result: dict = {
+        "ok": False,
+        "file": str(path),
+        "source": {
+            "size": src.get("size"),
+            "sha256": src.get("sha256"),
+            "containerId": src.get("containerId"),
+            "container_version": (src.get("header") or {}).get("version"),
+            "schema": (src.get("header") or {}).get("schema"),
+            "chunk_count": src.get("chunk_count"),
+            "thumbnail_source": src.get("thumbnail_source"),
+            "modelId": src.get("modelId"),
+        },
+        "restore": None,
+        "repack": None,
+        "output": None,
+        "output_size": None,
+        "output_sha256": None,
+        "output_header": None,
+        "output_thumbnail_source": None,
+        "validate": None,
+    }
+    log_dir = out_root / "logs"
+    for d in (out_root, log_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    restore_res = RM.run_ysmp(path.stem, path, out_root, log_dir)
+    result["restore"] = restore_res
+    if not restore_res.get("ok"):
+        result.update({"failed_stage": "restore", "error": restore_res.get("stderr_tail") or "YSMParser failed"})
+        return result
+    project = _resolve_reported(root, restore_res.get("project_dir"))
+    if project is None or not (project / "ysm.json").is_file():
+        result.update({"failed_stage": "restore", "error": "restored project has no ysm.json"})
+        return result
+
+    compile_res = RM.run_compile(project.name, project, out_root, log_dir)
+    result["repack"] = compile_res
+    if not compile_res.get("ok"):
+        result.update({
+            "failed_stage": "repack",
+            "error": compile_res.get("error") or compile_res.get("stderr_tail") or "MxcCompile failed",
+        })
+        return result
+    compiled = _resolve_reported(root, compile_res.get("mxc"))
+    if compiled is None or not compiled.is_file():
+        result.update({"failed_stage": "repack", "error": "MxcCompile produced no .mxc"})
+        return result
+
+    migrated_dir = out_root / "migrated"
+    migrated_dir.mkdir(parents=True, exist_ok=True)
+    output = migrated_dir / f"{path.stem}.mxc"
+    shutil.copyfile(compiled, output)
+    out_info = inspect_file(output, root)
+    validation = validate_file(output, root)
+    result.update({
+        "output": str(output),
+        "output_size": out_info.get("size"),
+        "output_sha256": out_info.get("sha256"),
+        "output_header": out_info.get("header"),
+        "output_thumbnail_source": out_info.get("thumbnail_source"),
+        "validate": validation,
+        "checks": {
+            "validate_ok": bool(validation.get("ok")),
+            "bytecode_only": validation.get("legacy_source_programs") == 0,
+            "failed_zero": validation.get("failed") == 0,
+        },
+    })
+    if not validation.get("ok"):
+        result.update({"failed_stage": "validate", "error": "validation failed after repack"})
+        return result
+    result["ok"] = True
+    return result
+
+
+def cmd_migrate(args: argparse.Namespace) -> int:
+    root = find_repo_root()
+    out_root = Path(args.out).resolve() if args.out else root / "work/cli-out"
+    results = []
+    for raw in args.files:
+        p = Path(raw).resolve()
+        if not p.is_file():
+            results.append({"ok": False, "file": str(p), "failed_stage": "input", "error": "file not found"})
+            continue
+        try:
+            results.append(migrate_file(p, root, out_root))
+        except Exception as exc:  # noqa: BLE001
+            results.append({"ok": False, "file": str(p), "failed_stage": "exception", "error": str(exc)})
+    if args.json:
+        payload = results[0] if len(results) == 1 else results
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+    else:
+        for res in results:
+            if res.get("failed_stage") == "input":
+                print(f"FAIL migrate {res.get('file')}: {res.get('error')}")
+            else:
+                _migrate_summary(res)
+    return 0 if all(r.get("ok") for r in results) else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="mxclift", description=__doc__)
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -516,6 +655,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", default="", help="output directory")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_repack)
+
+    p = sub.add_parser("migrate", help="restore and repack legacy .mxc files into snap2-compatible containers")
+    p.add_argument("files", nargs="+")
+    p.add_argument("--out", default="", help="output directory")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_migrate)
     return ap
 
 

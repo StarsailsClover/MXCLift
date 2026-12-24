@@ -42,7 +42,7 @@ class CliTests(unittest.TestCase):
     def test_help_lists_subcommands(self):
         proc = run_cli("--help")
         self.assertEqual(proc.returncode, 0)
-        for cmd in ("inspect", "validate", "diff", "matrix", "external", "restore", "repack"):
+        for cmd in ("inspect", "validate", "diff", "matrix", "external", "restore", "repack", "migrate"):
             self.assertIn(cmd, proc.stdout)
 
     def test_inspect_invalid_container(self):
@@ -68,6 +68,19 @@ class CliTests(unittest.TestCase):
         proc = run_cli("external", "--help")
         self.assertEqual(proc.returncode, 0)
         self.assertIn("usage:", proc.stdout.lower())
+
+    def test_migrate_help(self):
+        proc = run_cli("migrate", "--help")
+        self.assertEqual(proc.returncode, 0)
+        self.assertIn("usage: mxclift migrate", proc.stdout.lower())
+        self.assertIn("--out", proc.stdout)
+
+    def test_migrate_missing_input_json(self):
+        proc = run_cli("migrate", "does-not-exist.mxc", "--json")
+        self.assertEqual(proc.returncode, 1)
+        report = json.loads(proc.stdout)
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["failed_stage"], "input")
 
     def test_inspect_validate_sample_if_available(self):
         sample = _sample()
